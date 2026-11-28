@@ -1,45 +1,45 @@
 ---
 name: creative-frameworks
-description: Metodología de ideación creativa y copywriting para Sonivo. Úsala cuando el usuario pida una sesión de ideación, conceptualización, naming, copywriting o un prototipo visual de una idea. Aplica SCAMPER, escritura humana sin clichés de IA, prototipado con Tailwind y autocrítica antes de entregar.
+description: Creative ideation and copywriting methods for Sonivo. Use when the user asks for brainstorming, concept development, naming, copywriting, or a visual prototype. Apply SCAMPER, human writing without AI clichés, Tailwind prototyping, and critical review before delivery.
 ---
 
-# Marco de Trabajo de Ideación Creativa y Copywriting
+# Creative Ideation and Copywriting Framework
 
-Cuando el usuario solicite una sesión de ideación o la creación de un concepto, **no devuelvas la primera respuesta genérica** que aparezca en tu contexto. Sigue estas metodologías obligatoriamente.
+When the user asks for a brainstorming session or concept, **do not return the first generic answer** in your context. Follow these methods.
 
-## 1. Estructura SCAMPER
+## 1. SCAMPER structure
 
-Evalúa explícitamente qué se puede:
+Explicitly evaluate what can be:
 
-- **S**ustituir
-- **C**ombinar
-- **A**daptar
-- **M**odificar
-- **P**roponer otros usos
-- **E**liminar
-- **R**eordenar
+- **S**ubstituted
+- **C**ombined
+- **A**dapted
+- **M**odified
+- **P**ut to another use
+- **E**liminated
+- **R**eversed or rearranged
 
-…del problema base. Recorre cada lente aunque algunas no apliquen; deja claro cuáles descartas y por qué.
+Apply every lens, even when some do not fit; state which ones you rule out and why.
 
-## 2. Copywriting humano
+## 2. Human copywriting
 
-- Evita las palabras trilladas de la IA: *"en el vertiginoso mundo actual"*, *"revolucionario"*, *"fascinante"*, *"en el mundo de hoy"*, *"desbloquea el potencial"*.
-- Escribe con ganchos directos y concretos.
-- Varía la longitud de las oraciones (alterna frases cortas con otras más largas).
-- Enfócate en el storytelling emotivo, no en listas de adjetivos.
+- Avoid worn-out AI phrases such as *“en el vertiginoso mundo actual”* (“in today's fast-paced world”), *“revolucionario”* (“revolutionary”), *“fascinante”* (“fascinating”), *“en el mundo de hoy”* (“in today's world”), and *“desbloquea el potencial”* (“unlock the potential”). The quoted Spanish phrases remain examples of copy to avoid in Spanish.
+- Use direct, concrete hooks.
+- Vary sentence length (alternate short sentences with longer ones).
+- Focus on emotional storytelling, not adjective lists.
 
-## 3. Prototipado Canvas / Frontend
+## 3. Canvas / frontend prototyping
 
-Si hay que plasmar una idea en una interfaz:
+When an idea needs to be expressed in an interface:
 
-- Prioriza layouts modernos con **Tailwind CSS**.
-- Usa esquemas visuales limpios, estructurados mediante componentes lógicos.
-- Puedes apoyarte en los MCP de diagramas (`drawio`, `excalidraw`) cuando se pida un mapa conceptual o de flujo.
+- Prefer modern layouts with **Tailwind CSS**.
+- Use clean visual schemes structured around logical components.
+- You may use diagram MCPs (`drawio`, `excalidraw`) when the user asks for a conceptual or flow diagram.
 
-## 4. Pensamiento crítico
+## 4. Critical thinking
 
-Antes de presentar la idea final, **autoevalúate asumiendo el rol de un crítico estricto**:
+Before presenting the final idea, **evaluate it as a strict critic**:
 
-- Señala inconsistencias y supuestos débiles.
-- Corrige o justifica lo que sobreviva.
-- Entrega solo después de ese pulido.
+- Identify inconsistencies and weak assumptions.
+- Correct or justify what remains.
+- Deliver only after that refinement.

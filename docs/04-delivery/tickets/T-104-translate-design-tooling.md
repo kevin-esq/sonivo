@@ -1,6 +1,6 @@
 # T-104 — Translate design/tooling guidance
 
-**Metadata:** phase 1; status **Backlog**; priority P2; size M; risk medium; depends on T-101; blocks T-106; suggested owner Kevin.
+**Metadata:** phase 1; status **In review**; priority P2; size M; risk medium; depends on T-101; blocks T-106; suggested owner Kevin.
 
 ## Context and why
 
@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-docs/design/; docs/tooling/SECURITY-SWEEP-PROMPT.md; .agents/skills/creative-frameworks/SKILL.md
+`docs/tooling/SECURITY-SWEEP-PROMPT.md`; `.agents/skills/creative-frameworks/SKILL.md`. `docs/design/` was reviewed; remaining non-English text is localized/product example copy and stays unchanged.
 
 ## Implementation plan
 
@@ -27,15 +27,15 @@ docs/design/; docs/tooling/SECURITY-SWEEP-PROMPT.md; .agents/skills/creative-fra
 
 ## Acceptance criteria
 
-- [ ] English prose; same procedure/security scope; locales unchanged.
-- [ ] No secret, personal data, localized UI copy, or unrelated file changes.
-- [ ] One small PR using the repository template.
+- [x] English prose; same procedure/security scope; locales unchanged.
+- [x] No secret, personal data, localized UI copy, or unrelated file changes.
+- [x] Combined owner-requested documentation PR uses the repository template.
 
 ## Tests to add or update
 **Commands and expected results:** use the relevant commands in [README.md](../README.md#validation-command-reference). Commands exit 0, focused regression tests pass, and required external infrastructure is available. Report unmet prerequisites; never claim an unrun check.
 
 
-Compare headings/checklists; link check; git diff --check.
+Compare headings/checklists and links; `git diff --check`.
 
 ## Rollback plan
 

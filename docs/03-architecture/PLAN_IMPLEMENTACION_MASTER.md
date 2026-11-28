@@ -1,76 +1,84 @@
-# Plan Maestro de Implementación — Proyecto Sonivo
+# Master Implementation Plan — Sonivo
 
-**Fecha**: 27 de Septiembre, 2026  
-**Rol**: Arquitecto Principal, Líder de QA y Orquestador General  
-**Estado de Aprobación**: ⏳ PENDIENTE DE REVISIÓN Y APROBACIÓN POR EL USUARIO
+**Historical draft:** Retained for provenance. Its proposals are not current project truth. Only ACCEPTED ADRs bind; see [`CONTEXT.md`](../00-context/CONTEXT.md), [`DECISIONS.md`](DECISIONS.md), and the proposed [delivery roadmap](../04-delivery/MASTER-PLAN.md).
 
----
-
-## 📌 Contexto e Inventario de Directrices (Indexación de Skills y Stack)
-
-De acuerdo a la indexación realizada sobre la infraestructura del proyecto:
-- **Backend**: .NET 10.0 (`Sonivo.Api`, `Sonivo.Application`, `Sonivo.Domain`, `Sonivo.Infrastructure`) con EF Core, ASP.NET Core Identity y PostgreSQL (`compose.yaml`).
-- **Frontend**: React 19 + Vite + TailwindCSS v4 (`sonivo-web`) con TypeScript 6, Lucide React, `qrcode.react`, SignalR client.
-- **Skills y Reglas Autorizadas**: 14 Habilidades Locales (`code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `impeccable`, `implement`, `prototype`, `research`, `resolving-merge-conflicts`, `tdd`, `to-spec`, `to-tickets`) y la política vinculante de [`TOOLING-AUDIT.md`](file:///p:/repos/sonivo/docs/tooling/TOOLING-AUDIT.md).
+**Date:** September 27, 2026
+**Role:** Principal Architect, QA Lead, and General Orchestrator
+**Approval status in the original draft:** Pending user review and approval
 
 ---
 
-## 🗺️ Hoja de Ruta Incremental por Fases
+## Context and directive inventory (skills and stack indexing)
+
+According to the infrastructure index:
+
+- **Backend:** .NET 10.0 (`Sonivo.Api`, `Sonivo.Application`, `Sonivo.Domain`, `Sonivo.Infrastructure`) with EF Core, ASP.NET Core Identity, and PostgreSQL (`compose.yaml`).
+- **Frontend:** React 19 + Vite + Tailwind CSS v4 (`sonivo-web`) with TypeScript 6, Lucide React, `qrcode.react`, and the SignalR client.
+- **Authorized skills and rules:** 14 local skills (`code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `impeccable`, `implement`, `prototype`, `research`, `resolving-merge-conflicts`, `tdd`, `to-spec`, and `to-tickets`) and the binding policy in [`TOOLING-AUDIT.md`](file:///p:/repos/sonivo/docs/tooling/TOOLING-AUDIT.md).
+
+---
+
+## Incremental phase roadmap
 
 ```mermaid
 graph TD
-    Phase0[Fase 0: Lectura & Plan Maestro] --> Phase1[Fase 1: Remedación & Hardening]
-    Phase1 --> Phase2[Fase 2: Infraestructura de Pagos Híbrida]
-    Phase2 --> Phase3[Fase 3: Refactorización UI/UX Frontend]
-    Phase3 --> Phase4[Fase 4: Pruebas Integrales & Browser QA]
+    Phase0[Phase 0: Reading and Master Plan] --> Phase1[Phase 1: Remediation and Hardening]
+    Phase1 --> Phase2[Phase 2: Hybrid Payments Infrastructure]
+    Phase2 --> Phase3[Phase 3: Frontend UI/UX Refactor]
+    Phase3 --> Phase4[Phase 4: Integration Tests and Browser QA]
 ```
 
 ---
 
-### 🛡️ Fase 1: Remedación de Vulnerabilidades y Hardening Backend
-- **Objetivo**: Corregir vulnerabilidades identificadas en el frontend (`npm audit`) e implementar cabeceras HSTS/CSP y Rate Limiting en el API de .NET 10.
-- **Sub-Tareas**:
-  1. `T-SEC-01` (Worker DevSecOps): Ejecutar remediación de paquetes vulnerables `pdfjs-dist` y dependencias en `web/sonivo-web/package.json` vía `npm audit fix`.
-  2. `T-SEC-02` (Worker Backend): Configurar Middleware de Cabeceras de Seguridad HSTS (`Strict-Transport-Security`), CSP (`Content-Security-Policy`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`.
-  3. `T-SEC-03` (Worker Backend): Configurar políticas de `Microsoft.AspNetCore.RateLimiting` en endpoints sensibles (`/api/auth/*`, `/api/webhooks/*`).
+### Phase 1: Vulnerability remediation and backend hardening
+
+- **Objective:** Fix frontend vulnerabilities identified by `npm audit` and implement HSTS/CSP headers and rate limiting in the .NET 10 API.
+- **Subtasks:**
+  1. `T-SEC-01` (DevSecOps worker): Remediate vulnerable packages, including `pdfjs-dist`, and dependencies in `web/sonivo-web/package.json` using `npm audit fix`.
+  2. `T-SEC-02` (Backend worker): Configure HSTS (`Strict-Transport-Security`), CSP (`Content-Security-Policy`), `X-Frame-Options: DENY`, and `X-Content-Type-Options: nosniff` security-header middleware.
+  3. `T-SEC-03` (Backend worker): Configure `Microsoft.AspNetCore.RateLimiting` policies on sensitive endpoints (`/api/auth/*`, `/api/webhooks/*`).
 
 ---
 
-### 💳 Fase 2: Infraestructura de Pagos Híbrida (Stripe + Mercado Pago)
-- **Objetivo**: Desacoplar el motor de cobros mediante el patrón Gateway/Adapter en `Sonivo.Application` e implementar controladores seguros con HMAC e Idempotencia en PostgreSQL.
-- **Sub-Tareas**:
-  1. `T-PAY-01` (Worker Backend): Crear entidades EF Core `Subscription`, `Plan`, `PaymentCustomer` y `WebhookEventLog` con sus respectivas migraciones PostgreSQL.
-  2. `T-PAY-02` (Worker Backend): Definir la interfaz `IPaymentGateway` y las clases adaptadoras `StripePaymentGateway` y `MercadoPagoPaymentGateway`.
-  3. `T-PAY-03` (Worker Backend): Implementar `WebhooksController` con verificación criptográfica HMAC SHA-256 (`Stripe-Signature` / `X-Signature`), validación temporal contra *Replay Attacks* (tolerancia de 300s) e Idempotencia en BD.
+### Phase 2: Hybrid payments infrastructure (Stripe + Mercado Pago)
 
-> **REVERTED per ADR-0042 (2026-09-28):** Fase 2 billing scaffold removed — no ADR ever authorized it; Q10 billing is Deferred.
+- **Objective:** Decouple payment processing through the Gateway/Adapter pattern in `Sonivo.Application` and implement secure controllers with HMAC and PostgreSQL idempotency.
+- **Subtasks:**
+  1. `T-PAY-01` (Backend worker): Create EF Core entities `Subscription`, `Plan`, `PaymentCustomer`, and `WebhookEventLog` with their PostgreSQL migrations.
+  2. `T-PAY-02` (Backend worker): Define the `IPaymentGateway` interface and the `StripePaymentGateway` and `MercadoPagoPaymentGateway` adapter classes.
+  3. `T-PAY-03` (Backend worker): Implement `WebhooksController` with HMAC-SHA-256 cryptographic verification (`Stripe-Signature` / `X-Signature`), timestamp validation against replay attacks (300-second tolerance), and database idempotency.
 
----
-
-### 🎨 Fase 3: Refactorización UI/UX Frontend (React 19 + Tailwind v4)
-- **Objetivo**: Rediseñar la navegación con un Sidebar colapsable persistente, desacoplar el reproductor global de audio y modularizar la ruta `/settings`.
-- **Sub-Tareas**:
-  1. `T-UI-01` (Worker Frontend): Implementar `GroupSidebar.tsx` colapsable (64px / 256px) con estado persistido en `localStorage` y posicionamiento `sticky` / `fixed` sin barras de scroll dobles.
-  2. `T-UI-02` (Worker Frontend): Crear `AudioPlayerContext.tsx` y `PersistentGlobalPlayer.tsx` para permitir reproducción ininterrumpida de ensayos durante la navegación entre rutas.
-  3. `T-UI-03` (Worker Frontend): Modularizar las rutas de `/settings` en sub-páginas limpias (`/settings/profile`, `/settings/security`, `/settings/billing`, `/settings/team`) con `SettingsLayout.tsx` y pestañas interactivas.
+> **REVERTED per ADR-0042 (2026-09-28):** Phase 2 billing scaffold removed — no ADR ever authorized it; Q10 billing is Deferred.
 
 ---
 
-### 🧪 Fase 4: Pruebas Integrales, Browser QA y Cierre
-- **Objetivo**: Garantizar el 100% de pasaje de pruebas automáticas y realizar la verificación visual e interactiva en navegador real.
-- **Sub-Tareas**:
-  1. `T-QA-01` (Worker QA Backend): Ejecutar suite completa `dotnet test` (443+ pruebas unitarias e integración en verde).
-  2. `T-QA-02` (Worker QA Frontend): Ejecutar `npm run build` (cero errores TSX/Vite) y auditar accesible WCAG 2.1 AA (atributos ARIA `aria-label`, `aria-expanded`).
-  3. `T-QA-03` (Worker Browser QA): Iniciar servidores locales (`npm run dev` y API) y realizar la auditoría de UI e interacción en navegador real con capturas de pantalla de la barra lateral, reproductor de audio y pestañas de configuración.
-  4. `T-GIT-01` (Worker Git/Orquestador): Crear Pull Requests temáticas en GitHub mediante `gh pr create` / `gh pr merge` manteniendo la historia atómica y limpia.
+### Phase 3: Frontend UI/UX refactor (React 19 + Tailwind v4)
+
+- **Objective:** Redesign navigation with a persistent collapsible sidebar, decouple the global audio player, and modularize the `/settings` route.
+- **Subtasks:**
+  1. `T-UI-01` (Frontend worker): Implement a collapsible `GroupSidebar.tsx` (64 px / 256 px) with state persisted in `localStorage` and `sticky` / `fixed` positioning without nested scrollbars.
+  2. `T-UI-02` (Frontend worker): Create `AudioPlayerContext.tsx` and `PersistentGlobalPlayer.tsx` to allow rehearsal playback to continue while navigating between routes.
+  3. `T-UI-03` (Frontend worker): Modularize `/settings` into clean subpages (`/settings/profile`, `/settings/security`, `/settings/billing`, `/settings/team`) with `SettingsLayout.tsx` and interactive tabs.
 
 ---
 
-## 🚦 Protocolo de Aprobación y Orquestación
+### Phase 4: Integration tests, browser QA, and closure
 
-Para cada sub-tarea, el Orquestador seguirá la arquitectura estricta:
+- **Objective:** Ensure all automated tests pass and perform visual and interactive verification in a real browser.
+- **Subtasks:**
+  1. `T-QA-01` (Backend QA worker): Run the full `dotnet test` suite (443+ unit and integration tests passing).
+  2. `T-QA-02` (Frontend QA worker): Run `npm run build` (zero TSX/Vite errors) and audit WCAG 2.1 AA accessibility (`aria-label`, `aria-expanded`).
+  3. `T-QA-03` (Browser QA worker): Start local servers (`npm run dev` and the API) and audit the UI and interactions in a real browser, capturing the sidebar, audio player, and settings tabs.
+  4. `T-GIT-01` (Git/orchestration worker): Create thematic GitHub pull requests with `gh pr create` / `gh pr merge`, keeping history atomic and clean.
+
+---
+
+## Approval and orchestration protocol
+
+For each subtask, the orchestrator follows this sequence:
+
 ```text
-PLAN (Fase 0) ➔ APROBACIÓN ➔ DELEGAR A WORKER ➔ AUDITAR CÓDIGO & PRUEBAS ➔ BROWSER VERIFICATION ➔ GIT CHECKPOINT / PR
+PLAN (Phase 0) ➔ APPROVAL ➔ DELEGATE TO WORKER ➔ AUDIT CODE AND TESTS ➔ BROWSER VERIFICATION ➔ GIT CHECKPOINT / PR
 ```
 
-Por favor, confirma tu **APROBACIÓN** del Plan Maestro para iniciar inmediatamente la ejecución autónoma de la **Fase 1**.
+The original draft asked the user to approve the plan before starting Phase 1. This request is historical; it is not a current authorization or instruction.

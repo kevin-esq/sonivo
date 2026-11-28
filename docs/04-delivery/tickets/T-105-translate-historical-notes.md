@@ -1,14 +1,14 @@
-# T-105 — Translate or archive historical Spanish notes
+# T-105 — Translate historical security notes
 
-**Metadata:** phase 1; status **Backlog**; priority P3; size L; risk high; depends on T-101; blocks T-106; suggested owner Kevin.
+**Metadata:** phase 1; status **In review**; priority P3; size L; risk high; depends on T-101; blocks T-106; suggested owner Kevin.
 
 ## Context and why
 
-Tracked .scratch security reports and accumulated NOW history contain Spanish/mixed prose. See [recommendation verification](../RECOMMENDATIONS-VERIFICATION.md) and [phase 1](../phases/PHASE-1-HYGIENE.md).
+Two tracked historical security reports contained Spanish prose. `.scratch/NOW.md` was reviewed and has no untranslated engineering prose; localized product labels remain unchanged. See [recommendation verification](../RECOMMENDATIONS-VERIFICATION.md) and [phase 1](../phases/PHASE-1-HYGIENE.md).
 
 ## Exact scope
 
-Owner chooses translation or English archival index. Preserve evidence, dates, severity, caveats and checkpoint fields.
+Translate the two scoped historical security reports in place. Preserve evidence, dates, severity, caveats, identifiers and checkpoint fields. Do not translate localized product copy or user-generated content.
 
 ## Out of scope
 
@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-.scratch/NOW.md; .scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md; REMEDIATION-PLAN-DEVELOP-26df6f5.md
+`.scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md`; `.scratch/security-sweep-26df6f5/REMEDIATION-PLAN-DEVELOP-26df6f5.md`; `.scratch/NOW.md` only for the current work checkpoint.
 
 ## Implementation plan
 
@@ -27,9 +27,9 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Acceptance criteria
 
-- [ ] No history lost; owner choice recorded; NOW remains usable.
-- [ ] No secret, personal data, localized UI copy, or unrelated file changes.
-- [ ] One small PR using the repository template.
+- [x] No history lost; in-place translation choice recorded; NOW remains usable.
+- [x] No secret, personal data, localized UI copy, or unrelated file changes.
+- [x] Combined owner-requested documentation PR uses the repository template.
 
 ## Tests to add or update
 **Commands and expected results:** use the relevant commands in [README.md](../README.md#validation-command-reference). Commands exit 0, focused regression tests pass, and required external infrastructure is available. Report unmet prerequisites; never claim an unrun check.
@@ -39,7 +39,7 @@ Paragraph review; links/checkpoint validation; git diff --check.
 
 ## Rollback plan
 
-Restore original notes.
+Revert the translation commit to restore original notes.
 
 ## Risks and warning signs
 

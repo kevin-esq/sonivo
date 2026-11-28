@@ -1,82 +1,82 @@
-# Revisión legal inicial: pagos de Sonivo en México
+# Initial legal review: Sonivo payments in Mexico
 
-**Fecha:** 2026-11-06
-**Estado:** revisión técnica preliminar; no es dictamen legal ni fiscal.
-**Mercado actual:** México. Estados Unidos y Brasil son expansiones futuras y no forman parte de esta revisión.
+**Date:** 2026-11-06
+**Status:** Preliminary technical review; not a legal or tax opinion.
+**Current market:** Mexico. The United States and Brazil are future expansions and are outside this review.
 
-**Titular declarado:** persona física. RFC y domicilio siguen pendientes de confirmación; son pendientes de lanzamiento, no bloquean el trabajo técnico local.
-**Clientes previstos:** consumidores individuales y organizaciones musicales que contraten para sus integrantes. El comprador contractual puede ser persona física o persona moral. La LFPC incluye algunas personas morales como consumidoras; cuándo aplica depende del uso y los requisitos legales, así que abogado debe revisar este modelo mixto.
-**Reclamaciones:** el titular solicita atenderlas dentro de Sonivo. El Help existente contiene guías y preguntas frecuentes; no se encontró recepción ni seguimiento de reclamaciones. El canal dentro de Sonivo puede ser un medio adicional, pero la LFPC exige informar antes de contratar domicilio físico, números telefónicos y medios para reclamar/aclarar. “Solo dentro de la plataforma” no cubre por sí solo ese texto legal. El canal digital también debe seguir accesible si la cuenta no puede iniciar sesión.
+**Declared account holder:** An individual. RFC and address remain unconfirmed; these are launch blockers, not blockers to local technical work.
+**Expected customers:** Individual consumers and music organizations contracting on behalf of their members. The contractual buyer may be an individual or a legal entity. The LFPC includes some legal entities as consumers; applicability depends on use and legal requirements, so counsel must review this mixed model.
+**Complaints:** The account holder asked that complaints be handled within Sonivo. Existing Help contains guides and FAQs; no complaint intake or tracking was found. An in-product channel may be an additional method, but the LFPC requires the physical address, telephone numbers, and complaint/clarification channels to be disclosed before contracting. “Solo dentro de la plataforma” (“only within the platform”) does not by itself satisfy that disclosure. The digital channel must also remain accessible if the account cannot sign in.
 
-## Conclusión
+## Conclusion
 
-**Sonivo no debe habilitar cobros Live todavía.** El flujo ya pide y registra consentimiento expreso para cobros recurrentes, pero no demuestra la fecha exacta del cargo ni un aviso de renovación enviado al menos cinco días naturales antes. También faltan decisiones y evidencia fiscal, de privacidad y de conservación. Los indicadores Live (`AllowLiveCharges`, `FiscalReady` y `FinancialRlsReady`) deben permanecer desactivados.
+**Sonivo must not enable live charges yet.** The flow already requests and records express consent for recurring charges, but does not show the exact charge date or prove that a renewal notice is sent at least five calendar days beforehand. Tax, privacy, and retention decisions and evidence are also missing. The live indicators (`AllowLiveCharges`, `FiscalReady`, and `FinancialRlsReady`) must remain disabled.
 
-La aplicación puede ofrecer cancelación de renovación desde Membresía. El Owner confirma la acción y el servidor programa la cancelación inmediata de la renovación, conservando el servicio hasta el fin del periodo pagado. La interpretación de ese acceso hasta fin de periodo frente al requisito legal de cancelar «de manera inmediata» debe confirmarse con asesoría mexicana antes de Live.
+The application can offer renewal cancellation from Membership. The Owner confirms the action, and the server schedules cancellation of the renewal immediately while preserving service through the paid period. Before live charges, Mexican counsel must confirm whether access through the end of the paid period meets the legal requirement to cancel “de manera inmediata” (“immediately”).
 
-## Evidencia del código
+## Code evidence
 
-| Requisito o control | Evidencia observada | Estado |
+| Requirement or control | Evidence observed | Status |
 | --- | --- | --- |
-| Precio y periodicidad claros | `BillingPanel` muestra el precio mensual y el texto localizado declara el cargo mensual recurrente. | Parcial: falta mostrar una fecha concreta de cobro. |
-| Consentimiento expreso | El usuario debe marcar la casilla; la API rechaza `recurringConsent=false`; el servicio vuelve a validarlo. | Implementado. |
-| Evidencia de consentimiento | `BillingAudit` registra actor, fecha y acción `recurring-consent-v1` con plan, intervalo, importe en centavos y moneda. | Implementado; conservar la versión y significado del texto asociado. |
-| Aviso previo de renovación | No se encontró proceso de avisos de facturación ni manejo de `invoice.upcoming`; el worker no crea ni envía avisos de renovación. | Pendiente; bloquea Live. |
-| Cancelación desde el producto | Membresía ofrece cancelar renovación; API envía `cancel_at_period_end=true` y conserva acceso hasta el vencimiento. | Implementado; interpretación jurídica y copy final requieren revisión. |
-| Datos fiscales | El runbook mantiene `FiscalReady=false`; el sistema de administración se limita a recibir registros contables y no hay emisión CFDI integrada. | Pendiente; confirmar obligaciones del contribuyente y flujo de CFDI. |
-| Privacidad | La búsqueda de rutas y páginas del producto no encontró aviso de privacidad integral ni mecanismo ARCO enlazado desde el flujo de pago. | Pendiente; requiere identidad y domicilio del responsable y datos reales del tratamiento. |
-| Retención y purga | La retención/purga de espacio a 90 días y papelera de Group a 30 días no están implementadas; tampoco la purga de archivos y la prevención de resurrección por respaldos. | Pendiente; separar registros financieros con obligación de conservación. |
-| Aislamiento financiero en PostgreSQL | Las políticas RLS financieras y sus pruebas negativas no están listas. | Pendiente; bloquea Live. |
+| Clear price and billing period | `BillingPanel` shows the monthly price, and localized text states that the charge recurs monthly. | Partial: an exact charge date is not shown. |
+| Express consent | The user must check the box; the API rejects `recurringConsent=false`; the service validates it again. | Implemented. |
+| Consent evidence | `BillingAudit` records the actor, date, and `recurring-consent-v1` action with plan, interval, amount in cents, and currency. | Implemented; preserve the version and meaning of the associated text. |
+| Advance renewal notice | No billing-notice process or `invoice.upcoming` handling was found; the worker does not create or send renewal notices. | Pending; blocks live charges. |
+| In-product cancellation | Membership offers renewal cancellation; the API sends `cancel_at_period_end=true` and preserves access until expiry. | Implemented; legal interpretation and final copy require review. |
+| Tax information | The runbook keeps `FiscalReady=false`; the administration system only receives accounting records, and no integrated CFDI issuance exists. | Pending; confirm taxpayer obligations and the CFDI workflow. |
+| Privacy | A search of product routes and pages found no comprehensive privacy notice or ARCO mechanism linked from checkout. | Pending; requires the controller's identity and address and actual processing details. |
+| Retention and purge | The 90-day space retention/purge and 30-day Group trash are not implemented; neither are file purge nor protection against resurrection from backups. | Pending; separate financial records subject to retention obligations. |
+| Financial isolation in PostgreSQL | Financial RLS policies and their negative tests are not ready. | Pending; blocks live charges. |
 
-Fuentes de código: `web/apps/app/src/plans/BillingPanel.tsx`, `web/apps/app/src/i18n/locales/es.ts`, `src/Sonivo.Api/Billing/BillingEndpoints.cs`, `src/Sonivo.Infrastructure/Payments/StripeBillingService.cs`, `src/Sonivo.Infrastructure/Payments/BillingWorker.cs`, `docs/03-architecture/STRIPE-BILLING-RUNBOOK.md` y `docs/03-architecture/STRIPE-BILLING-SECURITY-REVIEW.md`.
+Code sources: `web/apps/app/src/plans/BillingPanel.tsx`, `web/apps/app/src/i18n/locales/es.ts`, `src/Sonivo.Api/Billing/BillingEndpoints.cs`, `src/Sonivo.Infrastructure/Payments/StripeBillingService.cs`, `src/Sonivo.Infrastructure/Payments/BillingWorker.cs`, `docs/03-architecture/STRIPE-BILLING-RUNBOOK.md`, and `docs/03-architecture/STRIPE-BILLING-SECURITY-REVIEW.md`.
 
-## Obligaciones mexicanas revisadas
+## Mexican obligations reviewed
 
-### Renovación y cancelación
+### Renewal and cancellation
 
-La versión de la **Ley Federal de Protección al Consumidor (LFPC)** publicada por la Cámara de Diputados refleja reforma al 12-12-2025. El artículo 76 Bis, fracción VIII, exige información clara, destacada y accesible sobre periodicidad, monto y fecha de cobros recurrentes, y consentimiento expreso e informado. Si hay renovación automática, exige avisar al menos cinco días naturales antes y permitir cancelación sin penalización. La fracción IX exige un mecanismo para cancelar de manera inmediata.
+The version of the **Federal Consumer Protection Law (LFPC)** published by the Chamber of Deputies reflects amendments through 2025-12-12. Article 76 Bis, section VIII, requires clear, prominent, accessible information about the period, amount, and date of recurring charges, and express, informed consent. For automatic renewal, it requires notice at least five calendar days in advance and cancellation without penalty. Section IX requires a mechanism to cancel “de manera inmediata” (“immediately”).
 
-Aplicación a Sonivo: el texto y la casilla cubren parcialmente la divulgación y el consentimiento. Falta mostrar la fecha de cargo y evidenciar el aviso previo. La cancelación desde Membresía detiene la renovación sin asistencia humana, pero el servicio sigue disponible hasta fin del periodo. Un abogado debe confirmar si esa modalidad cumple la exigencia para la relación de consumo y revisar términos, reembolsos y renovaciones.
+Application to Sonivo: the text and checkbox partially cover disclosure and consent. The charge date and evidence of advance notice are missing. Cancellation from Membership stops renewal without human assistance, but service remains available until the end of the period. A lawyer must confirm whether that arrangement meets the consumer-law requirement and review terms, refunds, and renewals.
 
-Fuente oficial: [LFPC, Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf), artículo 76 Bis, fracciones VIII–IX.
+Official source: [LFPC, Chamber of Deputies](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf), Article 76 Bis, sections VIII–IX.
 
-El artículo 76 Bis, fracción III, también pide informar antes de contratar el domicilio físico, números telefónicos y otros medios para reclamaciones o aclaraciones. El artículo 2 incluye personas físicas y morales que compran como destinatarias finales; para ciertos usos empresariales limita la condición de consumidor a microempresas/microindustrias acreditadas. Por eso, permitir que una empresa pague no resuelve por sí solo qué régimen aplica: se debe revisar el uso y el comprador contractual. El formulario de Sonivo debe identificar si paga una persona física o moral y capturar sus datos fiscales cuando corresponda.
+Article 76 Bis, section III, also requires the physical address, telephone numbers, and other complaint or clarification channels to be disclosed before contracting. Article 2 includes individuals and legal entities that buy as end users; for certain business uses, it limits consumer status to accredited microenterprises/microindustries. Therefore, allowing a company to pay does not by itself resolve which regime applies: use and the contractual buyer must be reviewed. Sonivo's form must identify whether the payer is an individual or legal entity and collect tax details when applicable.
 
-### Datos personales
+### Personal data
 
-La **LFPDPPP**, con última reforma indicada al 14-11-2025, requiere un aviso de privacidad con identidad y domicilio del responsable, datos tratados, finalidades, opciones para limitar uso/divulgación, mecanismo ARCO y medios para informar cambios (artículos 14–16). Requiere medidas administrativas, técnicas y físicas acordes con el riesgo (artículo 18) y notificación inmediata a titulares de vulneraciones que afecten significativamente sus derechos (artículo 19). También prevé supresión cuando los datos dejan de ser necesarios, después del bloqueo que corresponda (artículo 10).
+The **Federal Law on Protection of Personal Data Held by Private Parties (LFPDPPP)**, whose latest amendment is listed as 2025-11-14, requires a privacy notice with the controller's identity and address, data processed, purposes, options to limit use/disclosure, an ARCO mechanism, and means to report changes (Articles 14–16). It requires administrative, technical, and physical safeguards proportionate to risk (Article 18) and immediate notice to data subjects of breaches that significantly affect their rights (Article 19). It also provides for deletion when data are no longer necessary, after any applicable blocking period (Article 10).
 
-La política aprobada de purga a 90 días puede coexistir con conservación selectiva cuando exista una obligación vigente, pero la implementación debe separar datos del producto, datos personales y comprobantes/registros fiscales. No se debe conservar todo indefinidamente por comodidad ni borrar registros fiscales requeridos junto con los Groups.
+The approved 90-day purge policy can coexist with selective retention where a current obligation exists, but implementation must separate product data, personal data, and tax receipts/records. Data must not be retained indefinitely for convenience, nor must required tax records be deleted with Groups.
 
-Fuente oficial: [LFPDPPP, Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf), artículos 10, 14–19 y 24.
+Official source: [LFPDPPP, Chamber of Deputies](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf), Articles 10, 14–19, and 24.
 
-### CFDI y conservación fiscal
+### CFDI and tax retention
 
-El artículo 29 del **Código Fiscal de la Federación (CFF)** exige CFDI cuando las disposiciones fiscales aplicables obliguen a expedir comprobantes; el artículo 30 regula conservación de contabilidad y documentación fiscal, generalmente por cinco años con cómputos y excepciones legales. No puede concluirse desde este repositorio cuál entidad es contribuyente, qué régimen aplica ni el tratamiento fiscal concreto de las suscripciones.
+Article 29 of the **Federal Tax Code (CFF)** requires CFDI when applicable tax provisions require receipts; Article 30 governs retention of accounting and tax documents, generally for five years subject to statutory calculations and exceptions. This repository cannot establish which entity is the taxpayer, which tax regime applies, or the specific tax treatment of subscriptions.
 
-Un recibo del proveedor de pagos y la fila propia de historial no prueban que se emitió un CFDI. El contrato actual no emite CFDI desde Sonivo. Un contador/asesor fiscal debe definir quién factura, impuestos, moneda, datos que se solicitarán al cliente, cancelación/sustitución de CFDI y conservación antes de activar `FiscalReady`.
+A payment-provider receipt and Sonivo's own history row do not prove that a CFDI was issued. The current contract does not issue CFDI from Sonivo. Before enabling `FiscalReady`, an accountant/tax adviser must define who invoices, taxes, currency, customer data to collect, CFDI cancellation/replacement, and retention.
 
-Fuentes oficiales: [CFF, Cámara de Diputados](https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf), artículos 29 y 30; [SAT: genera facturas para tu empresa](https://wwwmat.sat.gob.mx/tramites/84057/genera-facturas-para-tu-empresa).
+Official sources: [CFF, Chamber of Deputies](https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf), Articles 29 and 30; [SAT: Generate invoices for your business](https://wwwmat.sat.gob.mx/tramites/84057/genera-facturas-para-tu-empresa).
 
-## Cierre previo a Live
+## Before live charges
 
-1. Confirmar con abogado mexicano el contrato para personas físicas y morales, y cómo se aplica cancelación inmediata cuando el acceso ya pagado continúa hasta el fin del periodo.
-2. Mostrar en el checkout importe, periodicidad, fecha del primer cargo y fecha de renovación; conservar evidencia de la versión completa del consentimiento y de su aceptación.
-3. Implementar un aviso transaccional durable y localizado, programado con al menos cinco días naturales de anticipación. Registrar destinatario, periodo, monto/fecha, aceptación del transporte y fallos; definir reintentos y supervisión. Una llamada SMTP aceptada no demuestra por sí sola lectura o entrega final.
-4. Confirmar nombre legal, RFC y domicilio del responsable persona física. Publicar aviso de privacidad y términos con esos datos, finalidades, ARCO, proveedores, transferencias y retención reales.
-5. Implementar el canal de reclamaciones dentro de Sonivo con folio, estado, historial y acceso alterno cuando el usuario no pueda entrar a su cuenta. Además, publicar los datos de contacto exigidos por la LFPC antes de contratar. Definir responsable y plazo de respuesta; no presentar la sección Help actual como canal de reclamaciones.
-6. Obtener validación contable/fiscal de CFDI, IVA y conservación. Mantener comprobantes aparte de la purga de contenido.
-7. Completar RLS financiero, lifecycle/purge idempotente, eliminación de archivos y prueba de tombstones tras restauración de respaldo.
-8. Probar en Stripe sandbox un ciclo autenticado de compra, renovación, aviso, cancelación, webhook duplicado/fuera de orden y recuperación de pago; después obtener revisión legal/fiscal y autorización separada para Live.
+1. Ask Mexican counsel to confirm the contract for individuals and legal entities and how immediate cancellation applies when already-paid access continues through the end of the period.
+2. Show the amount, billing period, first-charge date, and renewal date at checkout; preserve evidence of the full consent text version and its acceptance.
+3. Implement a durable, localized transactional notice scheduled at least five calendar days in advance. Record the recipient, period, amount/date, transport acceptance, and failures; define retries and monitoring. SMTP acceptance alone does not prove that a message was read or finally delivered.
+4. Confirm the individual controller's legal name, RFC, and address. Publish privacy notice and terms with those details, actual purposes, ARCO, providers, transfers, and retention.
+5. Implement an in-product complaint channel with a reference number, status, history, and an alternate access path when the user cannot sign in. Also publish the contact details required by the LFPC before contracting. Define an owner and response time; do not present the existing Help section as a complaint channel.
+6. Obtain accounting/tax validation for CFDI, VAT, and retention. Keep receipts separate from content purge.
+7. Complete financial RLS, idempotent lifecycle/purge, file deletion, and tombstone testing after backup restoration.
+8. Test an authenticated Stripe sandbox cycle for purchase, renewal, notice, cancellation, duplicate/out-of-order webhook, and payment recovery; then obtain separate legal/tax review and authorization for live charges.
 
-## Decisiones necesarias del responsable
+## Decisions required from the responsible owner
 
-- Domicilio y RFC del responsable persona física; el titular ya confirmó su forma de operación y aportó su nombre, pero no se verificaron documentalmente.
-- Datos fiscales que se solicitarán cuando el cliente pagador sea persona física o moral; asesoría debe definir cuándo la LFPC trata a una persona moral como consumidora.
-- Domicilio físico y números telefónicos para publicar junto al canal de reclamaciones de Sonivo; “solo dentro de la plataforma” no cubre por sí solo la información exigida por LFPC.
-- Responsable y tiempos del canal de reclamaciones dentro de Sonivo, además del acceso cuando la cuenta esté bloqueada o cerrada.
-- Política y lenguaje contractual para fecha de cobro, cancelación y fin de acceso.
-- Proceso real de CFDI, tratamiento de IVA y responsable fiscal.
-- Plazos de conservación por categoría y quién autoriza solicitudes ARCO.
+- The individual controller's address and RFC; the account holder confirmed their operating model and provided their name, but the documents were not verified.
+- Tax information to request when the paying customer is an individual or legal entity; counsel must define when the LFPC treats a legal entity as a consumer.
+- Physical address and telephone numbers to publish with Sonivo's complaint channel; “solo dentro de la plataforma” (“only within the platform”) does not by itself provide the disclosure required by the LFPC.
+- Owner and response times for Sonivo's in-product complaint channel, including access when an account is blocked or closed.
+- Contract language and policy for charge dates, cancellation, and end of access.
+- Actual CFDI process, VAT treatment, and tax owner.
+- Retention periods by category and who authorizes ARCO requests.
 
-No se revisaron Estados Unidos ni Brasil; son mercados futuros y requieren una revisión separada antes de vender allí. Esta nota no certifica cumplimiento normativo.
+The United States and Brazil were not reviewed; they are future markets and require a separate review before sales there. This note does not certify regulatory compliance.

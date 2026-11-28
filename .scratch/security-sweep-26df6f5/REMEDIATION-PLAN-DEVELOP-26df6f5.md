@@ -1,96 +1,96 @@
-# REMEDIATION-PLAN-DEVELOP-26df6f5.md
+# Remediation plan — develop @ 26df6f5
 
-**Origen:** [`SECURITY-SWEEP-DEVELOP-26df6f5.md`](SECURITY-SWEEP-DEVELOP-26df6f5.md) · Repo `kevin-esq/sonivo` · `develop` @ `26df6f5`.
-**Prioridad** = f(severidad × explotabilidad × exposición × impacto en tenancy).
-
----
-
-## P0 — rompe tenancy o expone credenciales
-
-**Ninguno.** El invariante de tenancy (`groupId` de cliente ≠ autorización) se cumple: no hay hallazgos que comprometan el aislamiento entre grupos ni que expongan credenciales/sesiones.
-
-> No se crean tickets P0. Si en el futuro se habilita un despliegue multi-instancia, escalar **SWEEP-03/04** (ver P1) porque entonces el estado en memoria sí pasa a ser una brecha de correctitud de auth.
+**Source:** [`SECURITY-SWEEP-DEVELOP-26df6f5.md`](SECURITY-SWEEP-DEVELOP-26df6f5.md) · Repo `kevin-esq/sonivo` · `develop` @ `26df6f5`.
+**Priority** = f(severity × exploitability × exposure × tenancy impact).
 
 ---
 
-## P1 — hardening / correctitud relevante (Baja)
+## P0 — breaks tenancy or exposes credentials
+
+**None.** The tenancy invariant (`client groupId` ≠ authorization) holds: no finding compromises isolation between Groups or exposes credentials/sessions.
+
+> No P0 tickets are created. If a multi-instance deployment is enabled in the future, escalate **SWEEP-03/04** (see P1), because in-memory state would then become an auth-correctness gap.
+
+---
+
+## P1 — relevant hardening/correctness (Low)
 
 ### SWEEP-01 · `sec(next): strip client-supplied tenant header on apex`
-- **Archivos:** `web/sonivo-next/middleware.ts`.
-- **Estrategia:** en la rama sin tenant, `requestHeaders.delete('x-tenant-slug')` antes del `NextResponse.next`; opcionalmente borrar cualquier `x-tenant-slug` entrante **antes** de setear el resuelto (evita contaminación en hosts de tenant).
-- **Criterios de aceptación:**
-  - Una petición a `sonvo.lat/` con `x-tenant-slug: X` renderiza el shell neutral (sin branding de X).
-  - En `X.sonvo.lat`, el header entrante se ignora y prevalece el slug del host.
-- **Prueba de verificación:** test unitario del `middleware` (host apex + header malicioso ⇒ header eliminado) o E2E Playwright con header modificado.
-- **Dependencias:** ninguna. **Regresión:** baja (solo cabeceras internas). **Listo para PR:** sí.
-- **tipo(scope):** `fix(next): ignore client-supplied tenant header on apex`
+- **Files:** `web/sonivo-next/middleware.ts`.
+- **Strategy:** In the no-tenant branch, call `requestHeaders.delete('x-tenant-slug')` before `NextResponse.next`; optionally delete any incoming `x-tenant-slug` **before** setting the resolved value (prevents contamination on tenant hosts).
+- **Acceptance criteria:**
+  - A request to `sonvo.lat/` with `x-tenant-slug: X` renders the neutral shell (without X branding).
+  - On `X.sonvo.lat`, the incoming header is ignored and the host slug takes precedence.
+- **Verification test:** Unit test for `middleware` (apex host + malicious header ⇒ header removed) or Playwright E2E with a modified header.
+- **Dependencies:** none. **Regression:** low (internal headers only). **Ready for PR:** yes.
+- **type(scope):** `fix(next): ignore client-supplied tenant header on apex`
 
 ### SWEEP-02 · `chore(api): remove no-op DisableAntiforgery on google test hook`
-- **Archivos:** `src/Sonivo.Api/Auth/GoogleAuthSetup.cs`.
-- **Estrategia:** eliminar `.DisableAntiforgery()` (coherente con B3) **o** dejar comentario explícito de que es no-op frente al middleware global. Añadir un test que confirme que el hook dev sigue exigiendo `X-CSRF-TOKEN`.
-- **Criterios de aceptación:** el endpoint dev sigue devolviendo 400 sin token CSRF; no hay rastro de API engañosa.
-- **Prueba de verificación:** test de API (POST sin `X-CSRF-TOKEN` ⇒ 400) con el hook habilitado en Development.
-- **Dependencias:** ninguna. **Regresión:** baja. **Listo para PR:** sí.
-- **tipo(scope):** `chore(auth): drop no-op DisableAntiforgery from dev google callback`
+- **Files:** `src/Sonivo.Api/Auth/GoogleAuthSetup.cs`.
+- **Strategy:** Remove `.DisableAntiforgery()` (consistent with B3) **or** leave an explicit comment that it is a no-op against the global middleware. Add a test confirming the dev hook still requires `X-CSRF-TOKEN`.
+- **Acceptance criteria:** The dev endpoint still returns 400 without a CSRF token; no misleading API call remains.
+- **Verification test:** API test (POST without `X-CSRF-TOKEN` ⇒ 400) with the hook enabled in Development.
+- **Dependencies:** none. **Regression:** low. **Ready for PR:** yes.
+- **type(scope):** `chore(auth): drop no-op DisableAntiforgery from dev google callback`
 
 ### SWEEP-09 · `fix(realtime): re-authorize LeaveRoom membership`
-- **Archivos:** `src/Sonivo.Api/Realtime/PracticeRoomHub.cs`.
-- **Estrategia:** revalidar participante antes de remover de la sala (o documentar que la salida es puramente de presencia).
-- **Criterios de aceptación:** usuario expulsado no puede conservar presencia tras un heartbeat/Leave.
-- **Prueba de verificación:** test de hub. **Dependencias:** ninguna. **Regresión:** baja. **Listo para PR:** sí.
-- **tipo(scope):** `fix(realtime): re-check membership on conductor room leave`
+- **Files:** `src/Sonivo.Api/Realtime/PracticeRoomHub.cs`.
+- **Strategy:** Revalidate the participant before removing them from the room (or document that leaving is presence-only).
+- **Acceptance criteria:** A removed user cannot retain presence after a heartbeat/Leave.
+- **Verification test:** Hub test. **Dependencies:** none. **Regression:** low. **Ready for PR:** yes.
+- **type(scope):** `fix(realtime): re-check membership on conductor room leave`
 
 ---
 
-## P2 — informativos / decisiones de producto / deuda
+## P2 — informational/product decisions/technical debt
 
 ### SWEEP-03 · `chore(auth): document or externalize passkey challenge store`
-Decision + acción según apetito multi-instancia. Prueba: despliegue con 2 réplicas o test de `IDistributedCache`.
-`tipo(scope): chore(auth): shared WebAuthn challenge store for multi-instance`
+Decision and action depend on multi-instance tolerance. Test: deployment with two replicas or an `IDistributedCache` test.
+`type(scope): chore(auth): shared WebAuthn challenge store for multi-instance`
 
 ### SWEEP-04 · `chore(infra): shared rate-limit + session-handoff state`
-Misma familia que SWEEP-03. `tipo(scope): chore(infra): distributed rate-limit and handoff state`
+Same family as SWEEP-03. `type(scope): chore(infra): distributed rate-limit and handoff state`
 
 ### SWEEP-05 · `docs(product): decide member email visibility`
-Requiere ADR de producto (B15). `docs(product): member directory email visibility`
+Requires a product ADR (B15). `docs(product): member directory email visibility`
 
 ### SWEEP-06 · `feat(calendar): revocable per-group subscription token`
-Producto (B12). `feat(calendar): revocable per-group ics subscription token`
+Product decision (B12). `feat(calendar): revocable per-group ics subscription token`
 
 ### SWEEP-07 · `docs(security): align blob key scheme with design note`
-Coherencia doc↔código. `docs(security): correct blob object-key scheme in SECURITY.md`
+Documentation/code alignment. `docs(security): correct blob object-key scheme in SECURITY.md`
 
 ### SWEEP-08 · `chore(ef): refresh migration ProductVersion metadata`
-Se resolverá al generar la próxima migración. `chore(ef): regenerate migration metadata header`
+Resolve when generating the next migration. `chore(ef): regenerate migration metadata header`
 
 ### SWEEP-10 · `docs(security): record WebAuthn attestation posture`
-Documentado; decisión de endurecer. `docs(security): record attestation non-verification decision`
+Documented; hardening decision remains open. `docs(security): record attestation non-verification decision`
 
 ### SWEEP-11 · `fix(next): restrict tenant routes on apex`
-Canonicalización. `fix(next): 404 tenant routes when served from apex`
+Canonicalization. `fix(next): 404 tenant routes when served from apex`
 
 ---
 
-## Orden de ejecución recomendado
+## Recommended execution order
 
-1. **SWEEP-01** (middleware) — aislado y de mayor valor de hardening.
-2. **SWEEP-02** (no-op CSRF) — limpieza de coherencia.
-3. **SWEEP-09** (LeaveRoom) — pequeño.
-4. P2 según decisión de producto/despliegue (03/04/05/06).
+1. **SWEEP-01** (middleware) — isolated and highest hardening value.
+2. **SWEEP-02** (no-op CSRF) — consistency cleanup.
+3. **SWEEP-09** (LeaveRoom) — small.
+4. P2 according to product/deployment decisions (03/04/05/06).
 
-## Checklist de verificación post-fix
+## Post-fix verification checklist
 
-- [ ] `dotnet build Sonivo.slnx` verde (0 warnings).
-- [ ] `dotnet test Sonivo.slnx` verde (incl. integración vs PostgreSQL).
-- [ ] `npm run build` (web) verde.
-- [ ] Semgrep sin nuevos hallazgos en los archivos tocados.
+- [ ] `dotnet build Sonivo.slnx` passes (0 warnings).
+- [ ] `dotnet test Sonivo.slnx` passes (including PostgreSQL integration).
+- [ ] `npm run build` (web) passes.
+- [ ] Semgrep finds no new findings in changed files.
 - [ ] `dotnet list package --vulnerable --include-transitive` + `npm audit` = 0.
-- [ ] E2E Playwright de journeys de tenancy/CSRF en verde.
-- [ ] CI (`ci.yml`, `codeql.yml`, `security.yml`) verde.
+- [ ] Playwright E2E tenancy/CSRF journeys pass.
+- [ ] CI (`ci.yml`, `codeql.yml`, `security.yml`) passes.
 
 ---
 
-## Nota de alcance / límites de este plan
+## Plan scope and limits
 
-- P0 vacío **no** equivale a "sin riesgo": la auditoría fue **estática**; los PoC dinámicos (docker-sandbox) y Playwright **no** se ejecutaron (ver §2.4 del informe A). Recomendación: repetir con prueba dinámica cuando haya presupuesto/entorno.
-- Priorizar cualquier hallazgo dinámico nuevo por encima de esta lista si aparece.
+- Empty P0 **does not** mean “no risk”: the audit was **static**; dynamic PoCs (`docker-sandbox`) and Playwright **were not run** (see §2.4 of report A). Recommendation: repeat with dynamic testing when budget/environment are available.
+- If any new dynamic finding appears, prioritize it over this list.
