@@ -56,7 +56,7 @@ Alias rewrite must run before routing. Exclusion mistakes could alter signed web
 
 ## Definition of Done
 
-Acceptance passes; applicable checks green; docs English; BOARD.md and .scratch/NOW.md reflect actual state; PR uses .github/pull_request_template.md; owner review and Git authorization are explicit. Merge remains a separate owner action.
+Acceptance passes; applicable checks green; docs English; BOARD.md and .scratch/NOW.md reflect current status; PR uses .github/pull_request_template.md; owner review and Git authorization are explicit. Merge remains a separate owner action.
 
 ## Execution prompt
 
