@@ -7,7 +7,7 @@
 **Scope:** Add an explicit CI step for the existing OpenAPI baseline test; record the client compatibility and generator/license review. No generated clients, dependencies, API behavior, or client source changes.
 **Decision proposed for review:** Keep `tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json` as the drift artifact. Defer generation until auth, nullability, and Problem Details contracts are described and representative output is reviewed for web, Android, and iOS.
 **Validation:** `dotnet restore Sonivo.slnx` passed (10 projects, 3 existing NU1510 warnings); Release solution build passed (10 projects, 0 errors, 3 warnings); focused OpenAPI baseline test passed 1/1; API suite passed 356/356; `git diff --check` passed; English documentation check found no candidates in 63 added Markdown lines. No generated output or dependency was added. A deliberate snapshot-mutation command was blocked by execution policy before execution; no mutation occurred.
-**Implementation:** COMPLETE locally. **Human approval:** PENDING PR review. **Git checkpoint:** PENDING. **Commit:** NO. **Push:** NO. **Uncommitted changes:** YES. **CI:** NOT RUN.
+**Implementation:** COMPLETE locally. **Human approval:** PENDING PR review. **Git checkpoint:** COMMITTED (`65971dd`; checkpoint update pending). **Commit:** YES. **Push:** YES. **Uncommitted changes:** YES (this checkpoint update). **Remote:** PUSHED. **PR:** [#394](https://github.com/kevin-esq/sonivo/pull/394), open against `develop`; no merge authorized. **CI:** NOT RUN for this head.
 
 ## T-201 — Implement approved API v1 route policy (merged PR #393)
 

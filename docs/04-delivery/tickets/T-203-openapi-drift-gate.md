@@ -36,7 +36,7 @@ Reviewed only: `tests/Sonivo.Api.Tests/OpenApiBaselineTests.cs`, its snapshot, `
 - [x] The reviewed OpenAPI snapshot is the drift artifact; owner authorized T-203 and this drift-only scope. Client generation remains deferred.
 - [x] CI runs the focused baseline test; the full backend suite remains enabled.
 - [x] No secret, personal data, localized UI copy, unrelated file changes, or dependency additions.
-- [ ] One small PR using the repository template.
+- [x] One small PR using the repository template ([#394](https://github.com/kevin-esq/sonivo/pull/394)); owner review and merge remain pending.
 
 ## Tests to add or update
 **Results:** focused `OpenApiBaselineTests` passed 1/1; API suite passed 356/356; Release solution build passed (10 projects, 0 errors, 3 existing NU1510 warnings); `git diff --check` passed; English documentation check found no candidates in 63 added Markdown lines. A deliberate local snapshot mutation was blocked by execution policy before the test ran; no mutation was applied. The separate snapshot test remains enabled in the full CI suite and now has a named focused CI step.
