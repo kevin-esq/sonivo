@@ -5,9 +5,10 @@
 **Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-api-structure`. **Branch:** `feature/t-807-api-v1-route-groups`. **Base:** `origin/develop` at `9b99320` (merged PR #397).
 **Authorization:** Owner asked to implement the v1 feature/version organization recommendation and open a PR. Work remains isolated from `P:\repos\sonivo` and `P:\repos\sonivo-report`.
 **Scope:** Native `/api/v1` route groups for the 15 extracted modules, namespaces aligned to `Endpoints/V1/<Capability>`, and request DTO files moved beside the owning modules. `Program.cs` inline Auth/Group routes remain out of scope. No dependency added; ADR-0120 remains binding.
-**Implementation:** COMPLETE. **Human approval:** PENDING PR review. **Git checkpoint:** PENDING. **Remote:** NOT PUSHED. **CI:** NOT RUN.
+**Implementation:** COMPLETE. **Human approval:** PENDING PR review. **Git checkpoint:** COMMITTED (`c049a2f`). **Remote:** PUSHED. **CI:** RUNNING (1 passed, 4 pending at last query).
 **Validation:** Baseline API suite 356/356; solution build 10 projects, 0 errors, 3 existing NU1510 warnings; API suite 356/356; endpoint inventory unchanged. OpenAPI paths, operations, operation tags, and schemas unchanged; root `tags` array reordered only (6 lines), and its reviewed snapshot was updated. `git diff --check` passed.
-**Next action:** Commit, push, open T-807 PR, and report hosted checks. Do not merge.
+**PR:** [#398](https://github.com/kevin-esq/sonivo/pull/398), base `develop`, head `feature/t-807-api-v1-route-groups`; open, not merged.
+**Next action:** Wait for PR #398 checks and owner review. Do not merge.
 
 ## T-806 — Place API v1 endpoint modules under versioned feature folders
 
