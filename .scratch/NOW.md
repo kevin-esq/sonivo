@@ -4,9 +4,10 @@
 
 **Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-monorepo`. **Branch:** `chore/monorepo-restructure`. **Base:** `origin/develop` at `05a0623854f2873db2f666bb0637a795367b395a`.
 **Authorization:** Owner requested the verified monorepo plan consolidated in one reviewable PR. Scope follows the supplied Phase 0 task: update planning documents and continuity state only. Product-code moves, history rewriting, dependency installation, and infrastructure changes are outside this checkpoint.
-**Implementation:** IN PROGRESS. **Human approval:** PENDING. **Git checkpoint:** PENDING. **Remote:** NOT PUSHED. **CI:** NOT RUN.
-**Current change:** Reconcile T-203 and API versioning/OpenAPI planning status with merged PRs #393 and #394. Keep existing verified phase/ticket plan; no duplicate ticket set.
-**Next action:** Finish document/link checks, build required by the handoff instructions, then commit, push, open one PR to `develop`, and stop for review.
+**Implementation:** COMPLETE. **Human approval:** PENDING PR review. **Git checkpoint:** COMMITTED (`da12689`; checkpoint update follows). **Remote:** PUSHED. **CI:** RUNNING; English documentation check passed, four checks pending at last query.
+**Current change:** Reconciled T-203 and API versioning/OpenAPI planning status with merged PRs #393 and #394. Kept existing verified phase/ticket plan; no duplicate ticket set.
+**PR:** [#395](https://github.com/kevin-esq/sonivo/pull/395), open against `develop`; no merge authorized.
+**Next action:** Review PR #395 checks. Stop before merge or later-phase implementation.
 
 ## T-203 — Add OpenAPI drift gate and review client generation
 
