@@ -1,6 +1,6 @@
 # T-201 — Implement approved API v1 route policy
 
-**Metadata:** phase 2; status **In progress**; priority P0; size M; risk high; depends on T-202 (merged #388); blocks T-203; suggested owner Kevin.
+**Metadata:** phase 2; status **In review**; priority P0; size M; risk high; depends on T-202 (merged #388); blocks T-203; suggested owner Kevin.
 
 ## Context and why
 
@@ -33,7 +33,7 @@ Program.cs; ApiVersioning middleware; API endpoint files; API.md; DECISIONS.md; 
 - [x] OpenAPI v1 JSON is available in Development and Staging, absent in Production; no Swagger UI package is added.
 - [x] Endpoint inventory, OpenAPI baseline, route alias behavior, and relevant web/native route tests pass.
 - [x] No secret, personal data, localized UI copy, or unrelated file changes.
-- [ ] One small PR using the repository template.
+- [x] One PR opened using the repository template: #393.
 
 ## Tests to add or update
 **Commands and expected results:** use the relevant commands in [README.md](../README.md#validation-command-reference). Commands exit 0, focused regression tests pass, and required external infrastructure is available. Report unmet prerequisites; never claim an unrun check.
