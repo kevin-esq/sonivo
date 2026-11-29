@@ -1,6 +1,6 @@
 # T-107 — Define documentation taxonomy and contributor entry points
 
-**Metadata:** phase 1; status **Backlog**; priority P2; size M; risk medium; depends on T-101; blocks T-201, T-501; suggested owner Kevin.
+**Metadata:** phase 1; status **In review**; priority P2; size M; risk medium; depends on T-101; blocks T-201; suggested owner Kevin.
 
 ## Context and why
 
@@ -8,7 +8,7 @@ Architecture docs mix specs/research/audits/runbooks. Root CONTRIBUTING/CODEOWNE
 
 ## Exact scope
 
-Map types/links; propose taxonomy and ADR ledger. Add guidance only for gaps. Owner approval before moving files.
+Define canonical, proposed, historical, research, and operations labels in the knowledge index. Add a concise root contribution guide and link it from `README.md`. Add no new ADR structure and move no existing document.
 
 ## Out of scope
 
@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-docs/03-architecture/; INDEX.md; README.md; AGENTS.md; verified .github paths
+`docs/00-context/INDEX.md`; `CONTRIBUTING.md`; `README.md`; `docs/04-delivery/README.md`.
 
 ## Implementation plan
 
@@ -27,9 +27,10 @@ docs/03-architecture/; INDEX.md; README.md; AGENTS.md; verified .github paths
 
 ## Acceptance criteria
 
-- [ ] Taxonomy labels canonical/proposed/historical/research/operations; no unapproved move.
-- [ ] No secret, personal data, localized UI copy, or unrelated file changes.
-- [ ] One small PR using the repository template.
+- [x] Taxonomy defines canonical/proposed/historical/research/operations; no files moved.
+- [x] Contributor guide links existing source-of-truth, security, test, language, and Git rules.
+- [x] No secret, personal data, localized UI copy, or unrelated file changes.
+- [x] Included in the owner-requested Phase 1 hygiene PR using the repository template.
 
 ## Tests to add or update
 **Commands and expected results:** use the relevant commands in [README.md](../README.md#validation-command-reference). Commands exit 0, focused regression tests pass, and required external infrastructure is available. Report unmet prerequisites; never claim an unrun check.
