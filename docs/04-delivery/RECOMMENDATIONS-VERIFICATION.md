@@ -1,6 +1,13 @@
 # Recommendation verification
 
-**Review base:** `origin/develop` at `0357eb1a779a5e051e89a97ec6fe05cbc6e1b36c`, checked 2026-11-22. **Scope:** read-only analysis. Paths and symbols below identify repository evidence; official references are linked directly.
+**Initial review base:** `origin/develop` at `0357eb1a779a5e051e89a97ec6fe05cbc6e1b36c`, checked 2026-11-22. **Delta verified:** `origin/develop` at `05a0623854f2873db2f666bb0637a795367b395a`, checked 2026-11-29 for API versioning, OpenAPI drift, and delivery status. The full R1–R7 audit below retains its initial review date; only the dated delta is current. Paths and symbols identify repository evidence; official references are linked directly.
+
+## Verified delta — 2026-11-29
+
+- **FACT:** PR #393 merged ADR-0120's `/api/v1` route policy into `develop`. Canonical REST routes use `/api/v1`; legacy aliases remain until three months after the first public v1 release. Built-in OpenAPI JSON is limited to Development and Staging. See `docs/03-architecture/DECISIONS.md` (ADR-0120), `docs/03-architecture/API.md`, and `src/Sonivo.Api/Program.cs`.
+- **FACT:** PR #394 merged the named CI drift check for `OpenApiBaselineTests` into `develop`. `tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json` remains a reviewed snapshot, not a generated cross-client contract. No client generator or package was adopted. See `.github/workflows/ci.yml`, `tests/Sonivo.Api.Tests/OpenApiBaselineTests.cs`, and [T-203](tickets/T-203-openapi-drift-gate.md).
+- **FACT:** The GitHub PR record reports #394 merged at `05a0623854f2873db2f666bb0637a795367b395a`; the latest five visible `develop` workflow runs on 2026-11-29 were successful when checked for this update.
+- **PROPOSAL:** Keep code generation deferred until auth, nullability, stable errors, and representative web/Android/iOS consumption are reviewed. Do not reopen the accepted route policy or add a second OpenAPI generator.
 
 ## Critical finding
 
@@ -41,7 +48,7 @@
 | Recommendation | Classification | Evidence and consequence |
 |---|---|---|
 | Generated OpenAPI source of truth and generated clients | PARTIAL | `src/Sonivo.Api/Program.cs` calls `AddOpenApi` and conditionally maps `/openapi/v1.json` in Development/Staging. No committed `contracts/openapi.json` or client-generation workflow found. `web/packages/api-client`, Android `ApiEndpoints.kt`/API client, and iOS `MobileEndpoints.swift` contain hand-maintained API code. Do not make a committed contract artifact canonical until generated output, auth, errors, SignalR exclusions, and client compatibility are tested. Microsoft documents named docs; .NET 10 currently describes OpenAPI 3.2 as the default and explicit 3.1 selection. Verify the effective format from pinned package `Microsoft.AspNetCore.OpenApi` 10.0.12 before setting a contract format: [OpenAPI generation](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/aspnetcore-openapi?view=aspnetcore-10.0). |
-| Additive `/v1`, breaking `/v2`, deprecation window | PARTIAL | Current API uses `/api/...`; no global version segment was found. The repository has a proposal but no accepted versioning policy. Versioning changes public routes and mobile/web consumers; owner must approve migration, aliases, and retirement before implementation. |
+| Additive `/v1`, breaking `/v2`, deprecation window | PARTIAL; `/api/v1` policy CONFIRMED and implemented | ADR-0120 and PR #393 establish canonical `/api/v1`, temporary legacy aliases retiring three months after first public v1 release, and explicit unversioned route exclusions. A future `/v2` compatibility policy remains proposed; do not infer it as accepted from ADR-0120. |
 | Document `MobileVersionGateMiddleware` | PARTIAL, behavior already exists | `src/Sonivo.Api/Auth/MobileVersionGateMiddleware.cs` requires platform/version headers on bearer/token traffic, supports configured minimums and HTTPS store URLs, and emits `400` or `426` with stable codes. `mobile/README.md` documents the policy, but a maintained API contract and tests/docs cross-link should be assessed. |
 | OAuth PKCE and secure native token storage | PARTIAL / already adopted | ADR-0093/0094 and native projects establish OIDC Authorization Code + PKCE. `mobile/android` and `mobile/ios` are the native clients. Verify platform secure-storage details before claiming full parity; do not replace auth scheme. |
 

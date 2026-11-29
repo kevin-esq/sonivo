@@ -1,6 +1,6 @@
 # Multi-client architecture and delivery plan
 
-**Status:** PROPOSED. **Owner:** Kevin. **Planning base:** `origin/develop` at `0357eb1a779a5e051e89a97ec6fe05cbc6e1b36c`. This plan authorizes no implementation.
+**Status:** PROPOSED. **Owner:** Kevin. **Initial planning base:** `origin/develop` at `0357eb1a779a5e051e89a97ec6fe05cbc6e1b36c`; status delta verified at `05a0623854f2873db2f666bb0637a795367b395a` on 2026-11-29. This plan authorizes no implementation.
 
 ## Vision
 
@@ -72,7 +72,7 @@ The diagram is a proposal. Tickets list exact dependencies. No stage implies per
 ## Blocking pending decisions — owner Kevin
 
 1. **Domains:** approve which hosts are current vs target, whether Vercel nameservers are acceptable for wildcard tenant domains, and whether host-only session handoff remains the sole cross-host design.
-2. **OpenAPI clients:** T-203 proposes using the reviewed test snapshot as the drift-gate artifact. Client generation remains deferred until auth, nullability, and error contracts are complete and representative output is reviewed for each client. No generated client or runtime dependency is approved by this plan.
+2. **OpenAPI clients:** T-203 merged in PR #394; CI now checks the reviewed test snapshot. Client generation remains deferred until auth, nullability, and error contracts are complete and representative output is reviewed for each client. No generated client or runtime dependency is approved by this plan.
 3. **Telemetry:** choose data minimization, retention, access, and vendor only if platform logs are insufficient; avoid adding personal data capture.
 4. **Outbox:** define which emails/notifications require durable delivery and duplicate/ordering semantics. Existing best-effort email ADR remains binding until superseded.
 5. **Data recovery:** define PITR/backup retention, restore rehearsal cadence, and preview-branch cost/lifetime.
@@ -86,4 +86,4 @@ Five remaining decision drafts are under [`adr-proposals/`](adr-proposals/). The
 
 ## First recommended ticket
 
-T-201 merged in PR #393. [T-203 — add an OpenAPI drift gate and decide client generation](tickets/T-203-openapi-drift-gate.md) adds a named CI check for T-202's reproducible baseline. Keep client generation deferred until the contract and compatibility gates are met.
+T-201 merged in PR #393 and T-203 merged in PR #394. [T-204 — document native minimum-version and auth contract](tickets/T-204-mobile-version-contract.md) is the next small Phase 2 candidate; it must document existing behavior and must not change auth or minimum-version policy without owner approval.

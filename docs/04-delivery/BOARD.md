@@ -16,7 +16,7 @@
 | [T-108](tickets/T-108-ignore-scratch-shots.md) | 1 | Ignore and untrack versioned scratch screenshots | Merged (#391) | T-101 | P2 · S · Medium |
 | [T-201](tickets/T-201-api-version-policy.md) | 2 | Implement approved API v1 routes and compatibility aliases | Merged (#393) | T-202 | P0 · M · High |
 | [T-202](tickets/T-202-openapi-baseline.md) | 2 | Capture reproducible OpenAPI baseline | Merged (#388) | — | P1 · S · Low |
-| [T-203](tickets/T-203-openapi-drift-gate.md) | 2 | Add OpenAPI drift gate and client-generation decision | In review | T-201, T-202 | P1 · M · Medium |
+| [T-203](tickets/T-203-openapi-drift-gate.md) | 2 | Add OpenAPI drift gate and client-generation decision | Merged (#394) | T-201, T-202 | P1 · M · Medium |
 | [T-204](tickets/T-204-mobile-version-contract.md) | 2 | Document native minimum-version and auth contract | Backlog | T-202 | P2 · S · Medium |
 | [T-301](tickets/T-301-health-semantics.md) | 3 | Define liveness/readiness semantics | Backlog | T-501 | P1 · S · Medium |
 | [T-302](tickets/T-302-http-resilience.md) | 3 | Apply bounded resilience to approved integrations | Backlog | T-501 | P1 · M · High |
