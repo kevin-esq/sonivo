@@ -76,7 +76,7 @@ The diagram is a proposal. Tickets list exact dependencies. No stage implies per
 4. **Telemetry:** choose data minimization, retention, access, and vendor only if platform logs are insufficient; avoid adding personal data capture.
 5. **Outbox:** define which emails/notifications require durable delivery and duplicate/ordering semantics. Existing best-effort email ADR remains binding until superseded.
 6. **Data recovery:** define PITR/backup retention, restore rehearsal cadence, and preview-branch cost/lifetime.
-7. **Documentation:** choose whether historical Spanish security/legal documents should be translated in place or retained with English archival summaries. Current policy says preserve meaning; legal review remains owner-controlled.
+7. **Documentation translation:** resolved for T-103/T-104/T-105 by owner-approved in-place translation merged in PR #390. Preserve historical evidence; legal review remains owner-controlled.
 8. **Desktop:** define minimum user requirements (multi-monitor, MIDI, local audio device, offline content rights) before selecting PWA, Tauri, or Electron.
 9. **CI/release:** approve platform-specific release ownership, iOS signing boundary, required checks, and tag/version policy.
 

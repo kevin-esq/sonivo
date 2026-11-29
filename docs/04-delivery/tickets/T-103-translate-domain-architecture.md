@@ -1,6 +1,6 @@
 # T-103 — Translate domain/architecture documentation
 
-**Metadata:** phase 1; status **In review**; priority P2; size L; risk high; depends on T-101; blocks T-106; suggested owner Kevin.
+**Metadata:** phase 1; status **Merged (#390)**; priority P2; size L; risk high; depends on T-101; blocks T-106; suggested owner Kevin.
 
 ## Context and why
 

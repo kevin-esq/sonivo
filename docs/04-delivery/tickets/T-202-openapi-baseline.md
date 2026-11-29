@@ -1,6 +1,6 @@
 # T-202 — Capture reproducible OpenAPI baseline
 
-**Metadata:** phase 2; status **In review**; priority P1; size S; risk low; depends on None; blocks T-203; suggested owner Kevin.
+**Metadata:** phase 2; status **Merged (#388)**; priority P1; size S; risk low; depends on none; blocks T-203; suggested owner Kevin.
 
 ## Context and why
 

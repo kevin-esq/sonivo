@@ -1,6 +1,6 @@
 # T-501 — Resolve API host and release topology
 
-**Metadata:** phase 5; status **In review — owner confirmed Hetzner target**; priority P0; size S; risk medium; depends on T-101; blocks T-301, T-304, T-402, T-403, T-502; suggested owner Kevin.
+**Metadata:** phase 5; status **Merged (#388) — owner confirmed Hetzner target**; priority P0; size S; risk medium; depends on T-101; blocks T-301, T-304, T-402, T-403, T-502; suggested owner Kevin.
 
 ## Context and why
 
@@ -33,7 +33,7 @@ DEPLOYMENT.md; docs/04-delivery/BOARD.md; MASTER-PLAN.md; PHASE-5-DEPLOYMENT.md;
 - [x] Document Render `develop` as current and keep production cutover on `main` behind product readiness.
 - [x] Record T-502 as the remaining plan-specific verification before cutover.
 - [x] No secret, personal data, localized UI copy, or unrelated file changes.
-- [ ] One small PR using the repository template.
+- [x] One PR using the repository template.
 
 ## Validation
 
@@ -56,6 +56,8 @@ Stop on ADR/phase conflict, public contract/security change, missing evidence, o
 
 - Branch: docs/api-host-decision
 - Commit: docs(deploy): resolve API host topology
+
+**PR:** [#388](https://github.com/kevin-esq/sonivo/pull/388), merged into `develop` as `fde897d` on 2026-11-28.
 
 ## Definition of Done
 

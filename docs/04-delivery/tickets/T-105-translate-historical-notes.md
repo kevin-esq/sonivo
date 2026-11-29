@@ -1,6 +1,6 @@
 # T-105 — Translate historical security notes
 
-**Metadata:** phase 1; status **In review**; priority P3; size L; risk high; depends on T-101; blocks T-106; suggested owner Kevin.
+**Metadata:** phase 1; status **Merged (#390)**; priority P3; size L; risk high; depends on T-101; blocks T-106; suggested owner Kevin.
 
 ## Context and why
 
