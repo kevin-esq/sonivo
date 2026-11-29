@@ -3,7 +3,7 @@ using Sonivo.Application.Abstractions;
 using Sonivo.Application.Billing;
 using Sonivo.Domain.Billing;
 
-namespace Sonivo.Api.Billing;
+namespace Sonivo.Api.Endpoints.V1.Billing;
 
 internal static class BillingEndpoints
 {
@@ -18,7 +18,8 @@ internal static class BillingEndpoints
     public static void MapBillingEndpoints(this WebApplication app)
     {
         if (!string.Equals(app.Configuration["Payments:Provider"], "stripe", StringComparison.OrdinalIgnoreCase)) return;
-        var routes = app.MapGroup("/api/v1/groups/{groupId:guid}/billing").RequireAuthorization().RequireRateLimiting("billing").WithTags("Billing");
+        var v1 = app.MapGroup("/api/v1");
+        var routes = v1.MapGroup("/groups/{groupId:guid}/billing").RequireAuthorization().RequireRateLimiting("billing").WithTags("Billing");
         routes.MapGet("", (Guid groupId, ClaimsPrincipal principal, IBillingService service, CancellationToken ct)
             => service.GetAsync(UserId(principal), groupId, ct));
         routes.MapPost("/portal", (Guid groupId, OperationRequest? request, ClaimsPrincipal principal, IBillingService service, CancellationToken ct)
@@ -60,7 +61,7 @@ internal static class BillingEndpoints
         routes.MapDelete("/groups/{targetGroupId:guid}", async (Guid groupId, Guid targetGroupId, ClaimsPrincipal principal, IBillingService service, CancellationToken ct) =>
         { await service.LinkGroupAsync(UserId(principal), groupId, targetGroupId, false, ct); return Results.NoContent(); });
 
-        var accounts = app.MapGroup("/api/v1/billing/organizations").RequireAuthorization()
+        var accounts = v1.MapGroup("/billing/organizations").RequireAuthorization()
             .RequireRateLimiting("billing").WithTags("Billing");
         accounts.MapGet("", (ClaimsPrincipal principal, IBillingService service, CancellationToken ct)
             => service.GetOrganizationsAsync(UserId(principal), ct));

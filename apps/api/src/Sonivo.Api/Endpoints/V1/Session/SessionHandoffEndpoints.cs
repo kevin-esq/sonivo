@@ -4,8 +4,9 @@ using Sonivo.Application.Abstractions;
 using Sonivo.Application.Tenancy;
 using Sonivo.Domain.Tenancy;
 using Sonivo.Infrastructure.Identity;
+using Sonivo.Api.Session;
 
-namespace Sonivo.Api.Session;
+namespace Sonivo.Api.Endpoints.V1.Session;
 
 /// <summary>
 /// Host-based tenancy session handoff. The apex/app origin authenticates
@@ -25,12 +26,13 @@ public static class SessionHandoffEndpoints
 
     public static IEndpointRouteBuilder MapSessionHandoffEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/api/v1/session/handoff/start", StartAsync)
+        var v1 = app.MapGroup("/api/v1");
+        v1.MapPost("/session/handoff/start", StartAsync)
             .WithName("SessionHandoffStart")
             .RequireAuthorization()
             .RequireRateLimiting("session-handoff");
 
-        app.MapPost("/api/v1/session/handoff/redeem", RedeemAsync)
+        v1.MapPost("/session/handoff/redeem", RedeemAsync)
             .WithName("SessionHandoffRedeem")
             .AllowAnonymous()
             .RequireRateLimiting("session-handoff");

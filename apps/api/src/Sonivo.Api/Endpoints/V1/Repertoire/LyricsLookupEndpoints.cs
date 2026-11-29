@@ -8,14 +8,15 @@ using Sonivo.Application.Abstractions;
 using Sonivo.Application.Repertoire;
 using Sonivo.Infrastructure.Identity;
 
-namespace Sonivo.Api.Repertoire;
+namespace Sonivo.Api.Endpoints.V1.Repertoire;
 
 /// <summary>Explicit, review-only lookup against a fixed public lyrics provider.</summary>
 public static class LyricsLookupEndpoints
 {
     public static void MapLyricsLookup(this WebApplication app)
     {
-        app.MapGet("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/export.{format}", async (
+        var v1 = app.MapGroup("/api/v1");
+        v1.MapGet("/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/export.{format}", async (
             Guid groupId, Guid arrangementId, string format, ClaimsPrincipal principal, UserManager<ApplicationUser> users,
             GetArrangementHandler arrangements, CancellationToken cancellationToken) =>
         {
@@ -29,7 +30,7 @@ public static class LyricsLookupEndpoints
                 : Results.Text(source ?? string.Empty, "text/plain; charset=utf-8");
         }).WithName("ExportArrangementLyricsDocument").WithTags("Lyrics").RequireAuthorization();
 
-        app.MapPost("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/lookup", async (
+        v1.MapPost("/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/lookup", async (
             Guid groupId, Guid arrangementId, LyricsLookupRequest request, ClaimsPrincipal principal,
             UserManager<ApplicationUser> users, GetArrangementHandler arrangements, IGroupStore groups,
             IHttpClientFactory clients, ILoggerFactory loggerFactory, CancellationToken cancellationToken) =>

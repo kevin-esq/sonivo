@@ -23,6 +23,15 @@ using Sonivo.Application.Abstractions;
 using System.Text;
 using Sonivo.Application.Billing;
 using Sonivo.Api.Billing;
+using Sonivo.Api.Endpoints.V1.Billing;
+using Sonivo.Api.Endpoints.V1.Features;
+using Sonivo.Api.Endpoints.V1.Realtime;
+using Sonivo.Api.Endpoints.V1.Repertoire;
+using Sonivo.Api.Endpoints.V1.Reports;
+using Sonivo.Api.Endpoints.V1.Scheduling;
+using Sonivo.Api.Endpoints.V1.Session;
+using Sonivo.Api.Endpoints.V1.Tasks;
+using Sonivo.Api.Endpoints.V1.Tenancy;
 using Sonivo.Application.Billing.Payments;
 using Sonivo.Domain.Billing;
 using Sonivo.Domain.Billing.Payments;
@@ -41,8 +50,6 @@ using Sonivo.Domain.Scheduling;
 using Sonivo.Domain.Tenancy;
 using Sonivo.Domain.Notifications;
 using Sonivo.Api.Auth;
-using Sonivo.Api.Repertoire;
-using Sonivo.Api.Tenancy;
 using Sonivo.Infrastructure;
 using Sonivo.Infrastructure.Blobs;
 using Sonivo.Infrastructure.Identity;
@@ -2215,7 +2222,7 @@ app.MapGet("/api/v1/groups/{groupId:guid}/branding", async (
 
 app.MapPlanCatalogAndUsageEndpoints();
 
-Sonivo.Api.Reports.ReportEndpoints.MapReportEndpoints(app);
+ReportEndpoints.MapReportEndpoints(app);
 
 // Manual plan management (ADR-0073 placeholder; no payment gateway).
 app.MapPut("/api/v1/groups/{groupId:guid}/plan", async (
@@ -4377,7 +4384,7 @@ app.MapLyricsLookup();
 app.MapChordProEndpoints();
 app.MapArrangementLyricsEndpoints();
 
-Sonivo.Api.Features.FeatureEndpoints.MapFeatureEndpoints(app);
+FeatureEndpoints.MapFeatureEndpoints(app);
 
 app.MapArrangementDeleteEndpoint();
 

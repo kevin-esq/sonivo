@@ -9,11 +9,14 @@ using Sonivo.Application.Tenancy;
 using Sonivo.Domain.Scheduling;
 using Sonivo.Infrastructure.Identity;
 
+
+namespace Sonivo.Api.Endpoints.V1.Scheduling;
 internal static class EventEndpoints
 {
     internal static void MapEventEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/events", async (
+        var v1 = endpoints.MapGroup("/api/v1");
+        v1.MapGet("/groups/{groupId:guid}/events", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -32,7 +35,7 @@ internal static class EventEndpoints
         .WithName("ListEvents")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/v1/groups/{groupId:guid}/events", async (
+        v1.MapPost("/groups/{groupId:guid}/events", async (
             Guid groupId,
             CreateEventRequest request,
             ClaimsPrincipal principal,
@@ -60,7 +63,7 @@ internal static class EventEndpoints
         .WithName("CreateEvent")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/events/{eventId:guid}", async (
+        v1.MapGet("/groups/{groupId:guid}/events/{eventId:guid}", async (
             Guid groupId,
             Guid eventId,
             ClaimsPrincipal principal,
@@ -80,7 +83,7 @@ internal static class EventEndpoints
         .WithName("GetEvent")
         .RequireAuthorization();
 
-        endpoints.MapPatch("/api/v1/groups/{groupId:guid}/events/{eventId:guid}", async (
+        v1.MapPatch("/groups/{groupId:guid}/events/{eventId:guid}", async (
             Guid groupId,
             Guid eventId,
             UpdateEventRequest request,
@@ -111,7 +114,7 @@ internal static class EventEndpoints
         .WithName("UpdateEvent")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/v1/groups/{groupId:guid}/events/{eventId:guid}/cancel", async (
+        v1.MapPost("/groups/{groupId:guid}/events/{eventId:guid}/cancel", async (
             Guid groupId,
             Guid eventId,
             CancelEventRequest request,
@@ -135,7 +138,7 @@ internal static class EventEndpoints
         .WithName("CancelEvent")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/v1/groups/{groupId:guid}/events/{eventId:guid}/duplicate", async (
+        v1.MapPost("/groups/{groupId:guid}/events/{eventId:guid}/duplicate", async (
             Guid groupId,
             Guid eventId,
             [FromBody] DuplicateEventRequest request,
@@ -159,7 +162,7 @@ internal static class EventEndpoints
         .WithName("DuplicateEvent")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/v1/groups/{groupId:guid}/events/{eventId:guid}/apply-setlist", async (
+        v1.MapPost("/groups/{groupId:guid}/events/{eventId:guid}/apply-setlist", async (
             Guid groupId,
             Guid eventId,
             ApplySetlistRequest request,
@@ -189,7 +192,7 @@ internal static class EventEndpoints
         .WithName("ApplySetlistToEvent")
         .RequireAuthorization();
 
-        endpoints.MapPut("/api/v1/groups/{groupId:guid}/events/{eventId:guid}/rsvp", async (
+        v1.MapPut("/groups/{groupId:guid}/events/{eventId:guid}/rsvp", async (
             Guid groupId,
             Guid eventId,
             UpsertEventRsvpRequest request,
@@ -218,7 +221,7 @@ internal static class EventEndpoints
         .WithName("UpsertEventRsvp")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/events/{eventId:guid}/rsvps", async (
+        v1.MapGet("/groups/{groupId:guid}/events/{eventId:guid}/rsvps", async (
             Guid groupId,
             Guid eventId,
             ClaimsPrincipal principal,
@@ -248,7 +251,7 @@ internal static class EventEndpoints
         .RequireAuthorization();
 
         // ADR-0052: read-only per-group ICS feed. Behind Features:Notifications (default off).
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/calendar.ics", async (
+        v1.MapGet("/groups/{groupId:guid}/calendar.ics", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,

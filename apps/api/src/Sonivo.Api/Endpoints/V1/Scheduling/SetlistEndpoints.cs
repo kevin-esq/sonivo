@@ -5,11 +5,14 @@ using Microsoft.AspNetCore.Identity;
 using Sonivo.Application.Scheduling;
 using Sonivo.Infrastructure.Identity;
 
+
+namespace Sonivo.Api.Endpoints.V1.Scheduling;
 internal static class SetlistEndpoints
 {
     internal static void MapSetlistEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/setlists", async (
+        var v1 = endpoints.MapGroup("/api/v1");
+        v1.MapGet("/groups/{groupId:guid}/setlists", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -28,7 +31,7 @@ internal static class SetlistEndpoints
         .WithName("ListSetlists")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/v1/groups/{groupId:guid}/setlists", async (
+        v1.MapPost("/groups/{groupId:guid}/setlists", async (
             Guid groupId,
             CreateSetlistRequest request,
             ClaimsPrincipal principal,
@@ -51,7 +54,7 @@ internal static class SetlistEndpoints
         .WithName("CreateSetlist")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/setlists/{setlistId:guid}", async (
+        v1.MapGet("/groups/{groupId:guid}/setlists/{setlistId:guid}", async (
             Guid groupId,
             Guid setlistId,
             ClaimsPrincipal principal,
@@ -71,7 +74,7 @@ internal static class SetlistEndpoints
         .WithName("GetSetlist")
         .RequireAuthorization();
 
-        endpoints.MapPatch("/api/v1/groups/{groupId:guid}/setlists/{setlistId:guid}", async (
+        v1.MapPatch("/groups/{groupId:guid}/setlists/{setlistId:guid}", async (
             Guid groupId,
             Guid setlistId,
             UpdateSetlistRequest request,
@@ -100,7 +103,7 @@ internal static class SetlistEndpoints
         .WithName("UpdateSetlist")
         .RequireAuthorization();
 
-        endpoints.MapPut("/api/v1/groups/{groupId:guid}/setlists/{setlistId:guid}/items", async (
+        v1.MapPut("/groups/{groupId:guid}/setlists/{setlistId:guid}/items", async (
             Guid groupId,
             Guid setlistId,
             ReplaceSetlistItemsRequest request,

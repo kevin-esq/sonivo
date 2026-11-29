@@ -40,7 +40,8 @@
 | [T-803](tickets/T-803-e2e-names.md) | 8 | Rename E2E specs in one feature batch | Backlog | T-101 | P3 · S · Medium |
 | [T-804](tickets/T-804-architecture-rules.md) | 8 | Extend architecture tests for proven gaps | Backlog | T-101 | P2 · S · Medium |
 | [T-805](tickets/T-805-monorepo-layout-consolidation.md) | 8 | Consolidate monorepo deployable and package layout | In review | T-101 | P0 · L · High |
-| [T-806](tickets/T-806-api-v1-endpoint-layout.md) | 8 | Place API v1 endpoint modules under versioned feature folders | In review | T-201, T-203, T-805 | P1 · M · Medium |
+| [T-806](tickets/T-806-api-v1-endpoint-layout.md) | 8 | Place API v1 endpoint modules under versioned feature folders | Merged (#397) | T-201, T-203, T-805 | P1 · M · Medium |
+| [T-807](tickets/T-807-api-v1-route-groups.md) | 8 | Group v1 endpoint routes and colocate versioned DTOs | In review | T-806 | P1 · M · Medium |
 | [T-901](tickets/T-901-native-release-audit.md) | 9 | Verify native auth/storage/version rollout | Backlog | T-204 | P1 · M · High |
 | [T-902](tickets/T-902-desktop-spike.md) | 9 | Run no-code desktop feasibility spike | Backlog | T-701 | P3 · M · Medium |
 | [T-903](tickets/T-903-area-ci-releases.md) | 9 | Define mobile and area CI/release policy | Backlog | T-901 | P2 · M · High |

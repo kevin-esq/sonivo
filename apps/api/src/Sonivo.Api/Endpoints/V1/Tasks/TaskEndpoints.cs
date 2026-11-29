@@ -8,12 +8,15 @@ using Sonivo.Application.Tasks;
 using Sonivo.Domain.Notifications;
 using Sonivo.Infrastructure.Identity;
 
+
+namespace Sonivo.Api.Endpoints.V1.Tasks;
 internal static class TaskEndpoints
 {
     internal static void MapTaskEndpoints(this WebApplication endpoints)
     {
         // ADR-0055 W-G: group tasks (Manager/Owner write, Member read, non-member 404).
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/tasks", async (
+        var v1 = endpoints.MapGroup("/api/v1");
+        v1.MapGet("/groups/{groupId:guid}/tasks", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -32,7 +35,7 @@ internal static class TaskEndpoints
         .WithName("ListGroupTasks")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/v1/groups/{groupId:guid}/tasks", async (
+        v1.MapPost("/groups/{groupId:guid}/tasks", async (
             Guid groupId,
             CreateTaskRequest request,
             ClaimsPrincipal principal,
@@ -79,7 +82,7 @@ internal static class TaskEndpoints
         .WithName("CreateGroupTask")
         .RequireAuthorization();
 
-        endpoints.MapPatch("/api/v1/groups/{groupId:guid}/tasks/{taskId:guid}", async (
+        v1.MapPatch("/groups/{groupId:guid}/tasks/{taskId:guid}", async (
             Guid groupId,
             Guid taskId,
             UpdateTaskRequest request,
@@ -102,7 +105,7 @@ internal static class TaskEndpoints
         .WithName("UpdateGroupTask")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/v1/groups/{groupId:guid}/tasks/{taskId:guid}/status", async (
+        v1.MapPost("/groups/{groupId:guid}/tasks/{taskId:guid}/status", async (
             Guid groupId,
             Guid taskId,
             SetTaskStatusRequest request,
@@ -125,7 +128,7 @@ internal static class TaskEndpoints
         .WithName("SetGroupTaskStatus")
         .RequireAuthorization();
 
-        endpoints.MapDelete("/api/v1/groups/{groupId:guid}/tasks/{taskId:guid}", async (
+        v1.MapDelete("/groups/{groupId:guid}/tasks/{taskId:guid}", async (
             Guid groupId,
             Guid taskId,
             [FromBody] DeleteTaskRequest? request,

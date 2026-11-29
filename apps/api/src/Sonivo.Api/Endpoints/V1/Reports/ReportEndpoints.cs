@@ -10,14 +10,15 @@ using Sonivo.Domain.Tenancy;
 using Sonivo.Infrastructure.Identity;
 using Sonivo.Infrastructure.Persistence;
 
-namespace Sonivo.Api.Reports;
+namespace Sonivo.Api.Endpoints.V1.Reports;
 
 internal static class ReportEndpoints
 {
     public static void MapReportEndpoints(this WebApplication endpoints)
     {
         // ADR-0083 / Phase 4.0: aggregate reports use current Group data and are Owner-only.
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/repertoire", async (
+        var v1 = endpoints.MapGroup("/api/v1");
+        v1.MapGet("/groups/{groupId:guid}/reports/repertoire", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -35,7 +36,7 @@ internal static class ReportEndpoints
         .WithName("GetGroupRepertoireReport")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/event-responses", async (
+        v1.MapGet("/groups/{groupId:guid}/reports/event-responses", async (
             Guid groupId,
             DateTimeOffset? from,
             DateTimeOffset? to,
@@ -65,7 +66,7 @@ internal static class ReportEndpoints
         .WithName("GetGroupEventResponseReport")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/tasks", async (
+        v1.MapGet("/groups/{groupId:guid}/reports/tasks", async (
             Guid groupId,
             DateTimeOffset? from,
             DateTimeOffset? to,
@@ -96,7 +97,7 @@ internal static class ReportEndpoints
         .WithName("GetGroupTasksReport")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/setlist-usage", async (
+        v1.MapGet("/groups/{groupId:guid}/reports/setlist-usage", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -116,7 +117,7 @@ internal static class ReportEndpoints
         .WithName("GetGroupSetlistUsageReport")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/event-responses.csv", async (
+        v1.MapGet("/groups/{groupId:guid}/reports/event-responses.csv", async (
             Guid groupId,
             DateTimeOffset? from,
             DateTimeOffset? to,
