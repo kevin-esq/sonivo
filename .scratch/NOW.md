@@ -5,9 +5,10 @@
 **Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-api-structure`. **Branch:** `feature/t-806-api-v1-feature-folders`. **Base:** `origin/develop` at `9ebe6f0`.
 **Authorization:** Owner asked to finish the versioned API feature-folder work and open a PR. Work is isolated from the original dirty worktree and T-804 worktree.
 **Decision boundary:** ADR-0120 explicitly selected built-in route versioning/OpenAPI without a versioning package. The suggested Asp.Versioning adoption is deferred; changing that decision needs an explicit ADR amendment. This ticket covers mechanical moves only.
-**Implementation:** COMPLETE. **Human approval:** APPROVED for this PR. **Git checkpoint:** PENDING. **Remote:** NOT PUSHED. **CI:** NOT RUN.
+**Implementation:** COMPLETE. **Human approval:** APPROVED for this PR. **Git checkpoint:** COMMITTED (`0885e04`). **Remote:** PUSHED. **CI:** RUNNING (5 checks pending at last query).
 **Validation:** Restore passed (10 projects, 0 errors, 3 NU1510 warnings); solution build passed (10 projects, 0 errors, 4 warnings); API suite passed 356/356, including route inventory and OpenAPI baseline; all 15 moved files are 100% renames; `git diff --check` passed. No package references changed.
-**Next action:** Commit, push, open the T-806 PR, then report hosted checks. `Program.cs` inline v1 mappings and mixed Observability endpoints remain separate extraction work. Asp.Versioning remains deferred under accepted ADR-0120.
+**PR:** [#397](https://github.com/kevin-esq/sonivo/pull/397), base `develop`, head `feature/t-806-api-v1-feature-folders`; open, not merged.
+**Next action:** Wait for PR #397 checks, then review with the owner. `Program.cs` inline v1 mappings and mixed Observability endpoints remain separate extraction work. Asp.Versioning remains deferred under accepted ADR-0120.
 
 ## T-805 — Consolidate monorepo deployable and package layout
 
