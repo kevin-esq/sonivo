@@ -30,7 +30,7 @@ export function GroupIntegrationsPanel({ groupId }: GroupIntegrationsPanelProps)
       <p className="mt-5 text-sm leading-6 text-muted">{t('settings.calendarIntegrationHelp')}</p>
       <a
         className="mt-5 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary no-underline hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        href={`/api/groups/${groupId}/calendar.ics`}
+        href={`/api/v1/groups/${groupId}/calendar.ics`}
         download="sonivo-calendar.ics"
       >
         {t('settings.calendarDownload')}

@@ -13,7 +13,7 @@ export async function listMemberResourceGrants(
   userId: string,
 ): Promise<MemberResourceGrant[]> {
   const payload = await apiRequest<{ items: MemberResourceGrant[] }>(
-    `/api/groups/${groupId}/members/${userId}/resource-grants`,
+    `/api/v1/groups/${groupId}/members/${userId}/resource-grants`,
   )
   return payload.items
 }
@@ -26,7 +26,7 @@ export async function setMemberResourceAccess(
   resourceId: string,
   granted: boolean | null,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}/resource-grants`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}/resource-grants`, {
     method: 'PUT',
     body: { resourceType, resourceId, granted },
   })

@@ -35,7 +35,7 @@ export type RosterListItem = {
 
 export async function listRoster(groupId: string): Promise<RosterListItem[]> {
   const payload = await apiRequest<{ items: RosterListItem[] }>(
-    `/api/groups/${groupId}/roster`,
+    `/api/v1/groups/${groupId}/roster`,
   )
   return payload.items
 }
@@ -44,7 +44,7 @@ export async function createRosterMember(
   groupId: string,
   input: CreateRosterMemberInput,
 ): Promise<RosterCredentials> {
-  return apiRequest<RosterCredentials>(`/api/groups/${groupId}/roster`, {
+  return apiRequest<RosterCredentials>(`/api/v1/groups/${groupId}/roster`, {
     method: 'POST',
     body: {
       displayName: input.displayName,
@@ -60,11 +60,11 @@ export async function resetRosterAccess(
   memberId: string,
 ): Promise<RosterCredentials> {
   return apiRequest<RosterCredentials>(
-    `/api/groups/${groupId}/roster/${memberId}/reset-access`,
+    `/api/v1/groups/${groupId}/roster/${memberId}/reset-access`,
     { method: 'POST' },
   )
 }
 
 export async function removeRosterMember(groupId: string, memberId: string): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/roster/${memberId}`, { method: 'DELETE' })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/roster/${memberId}`, { method: 'DELETE' })
 }

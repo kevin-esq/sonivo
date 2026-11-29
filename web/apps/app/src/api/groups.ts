@@ -23,23 +23,23 @@ export type GroupLifecycleSummary = {
 }
 
 export async function listMyGroupLifecycle(): Promise<GroupLifecycleSummary[]> {
-  return apiRequest<GroupLifecycleSummary[]>('/api/groups/lifecycle')
+  return apiRequest<GroupLifecycleSummary[]>('/api/v1/groups/lifecycle')
 }
 
 export async function archiveGroup(groupId: string, expectedVersion: number): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/archive`, { method: 'POST', body: { expectedVersion } })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/archive`, { method: 'POST', body: { expectedVersion } })
 }
 
 export async function restoreArchivedGroup(groupId: string, expectedVersion: number): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/archive/restore`, { method: 'POST', body: { expectedVersion } })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/archive/restore`, { method: 'POST', body: { expectedVersion } })
 }
 
 export async function restoreTrashedGroup(groupId: string, expectedVersion: number): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/trash/restore`, { method: 'POST', body: { expectedVersion } })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/trash/restore`, { method: 'POST', body: { expectedVersion } })
 }
 
 export async function permanentlyDeleteTrashedGroup(groupId: string, expectedVersion: number): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/trash/purge`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/trash/purge`, {
     method: 'POST', body: { expectedVersion, confirmPermanentDeletion: true },
   })
 }
@@ -68,31 +68,31 @@ export type GroupDetail = GroupSummary & {
 }
 
 export async function listMyGroups(): Promise<GroupSummary[]> {
-  return apiRequest<GroupSummary[]>('/api/groups')
+  return apiRequest<GroupSummary[]>('/api/v1/groups')
 }
 
 export async function createGroup(name: string): Promise<GroupDetail> {
-  return apiRequest<GroupDetail>('/api/groups', {
+  return apiRequest<GroupDetail>('/api/v1/groups', {
     method: 'POST',
     body: { name },
   })
 }
 
 export async function getGroup(groupId: string): Promise<GroupDetail> {
-  return apiRequest<GroupDetail>(`/api/groups/${groupId}`)
+  return apiRequest<GroupDetail>(`/api/v1/groups/${groupId}`)
 }
 
 export type GroupSongTags = { tags: string[]; version: number }
 
 export async function getGroupSongTags(groupId: string): Promise<GroupSongTags> {
-  return apiRequest<GroupSongTags>(`/api/groups/${encodeURIComponent(groupId)}/song-tags`)
+  return apiRequest<GroupSongTags>(`/api/v1/groups/${encodeURIComponent(groupId)}/song-tags`)
 }
 
 export async function updateGroupSongTags(
   groupId: string,
   input: { expectedVersion: number; tags: string[] },
 ): Promise<GroupSongTags> {
-  return apiRequest<GroupSongTags>(`/api/groups/${encodeURIComponent(groupId)}/song-tags`, {
+  return apiRequest<GroupSongTags>(`/api/v1/groups/${encodeURIComponent(groupId)}/song-tags`, {
     method: 'PUT',
     body: input,
   })
@@ -118,7 +118,7 @@ export type PlanCatalog = {
 }
 
 export async function getPlanCatalog(): Promise<PlanCatalog> {
-  return apiRequest<PlanCatalog>('/api/plans')
+  return apiRequest<PlanCatalog>('/api/v1/plans')
 }
 
 /** Usage metric: how much is used and the plan limit (null = unlimited). */
@@ -137,7 +137,7 @@ export type GroupUsage = {
 }
 
 export async function getGroupUsage(groupId: string): Promise<GroupUsage> {
-  return apiRequest<GroupUsage>(`/api/groups/${groupId}/usage`)
+  return apiRequest<GroupUsage>(`/api/v1/groups/${groupId}/usage`)
 }
 
 export type GroupNotificationPreferences = {
@@ -149,7 +149,7 @@ export async function getGroupNotificationPreferences(
   groupId: string,
 ): Promise<GroupNotificationPreferences> {
   return apiRequest<GroupNotificationPreferences>(
-    `/api/groups/${groupId}/notification-preferences`,
+    `/api/v1/groups/${groupId}/notification-preferences`,
   )
 }
 
@@ -157,7 +157,7 @@ export async function updateGroupNotificationPreferences(
   groupId: string,
   preferences: GroupNotificationPreferences,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/notification-preferences`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/notification-preferences`, {
     method: 'PUT',
     body: preferences,
   })
@@ -167,7 +167,7 @@ export type GroupBySlug = GroupDetail & { moved?: boolean }
 
 /** Resolves a path slug to its group (current or historical, with `moved`). */
 export async function getGroupBySlug(slug: string): Promise<GroupBySlug> {
-  return apiRequest<GroupBySlug>(`/api/groups/by-slug/${encodeURIComponent(slug)}`)
+  return apiRequest<GroupBySlug>(`/api/v1/groups/by-slug/${encodeURIComponent(slug)}`)
 }
 
 export type GroupBranding = {
@@ -214,7 +214,7 @@ export type PublicBranding = {
 }
 
 export async function getGroupBranding(groupId: string): Promise<GroupBranding> {
-  return apiRequest<GroupBranding>(`/api/groups/${groupId}/branding`)
+  return apiRequest<GroupBranding>(`/api/v1/groups/${groupId}/branding`)
 }
 
 export async function updateGroupBranding(
@@ -243,7 +243,7 @@ export async function updateGroupBranding(
     gradientStyle?: string | null
   },
 ): Promise<GroupBranding> {
-  return apiRequest<GroupBranding>(`/api/groups/${groupId}/branding`, {
+  return apiRequest<GroupBranding>(`/api/v1/groups/${groupId}/branding`, {
     method: 'PUT',
     body: input,
   })
@@ -255,7 +255,7 @@ export async function uploadGroupBrandingImage(
   kind: 'logo' | 'banner',
   file: File,
 ): Promise<GroupBranding> {
-  return apiUpload<GroupBranding>(`/api/groups/${groupId}/branding/${kind}`, file)
+  return apiUpload<GroupBranding>(`/api/v1/groups/${groupId}/branding/${kind}`, file)
 }
 
 /** Uploads the group favicon/app icon (multipart). */
@@ -263,26 +263,26 @@ export async function uploadGroupBrandingFavicon(
   groupId: string,
   file: File,
 ): Promise<GroupBranding> {
-  return apiUpload<GroupBranding>(`/api/groups/${groupId}/branding/favicon`, file)
+  return apiUpload<GroupBranding>(`/api/v1/groups/${groupId}/branding/favicon`, file)
 }
 
 /** Anonymous, uniform branding read for the branded access screen. */
 export async function getPublicBranding(slug: string): Promise<PublicBranding> {
-  return apiRequest<PublicBranding>(`/api/groups/by-slug/${encodeURIComponent(slug)}/branding`)
+  return apiRequest<PublicBranding>(`/api/v1/groups/by-slug/${encodeURIComponent(slug)}/branding`)
 }
 
 export async function updateGroup(
   groupId: string,
   input: { name: string; expectedVersion: number },
 ): Promise<GroupDetail> {
-  return apiRequest<GroupDetail>(`/api/groups/${groupId}`, {
+  return apiRequest<GroupDetail>(`/api/v1/groups/${groupId}`, {
     method: 'PATCH',
     body: input,
   })
 }
 
 export async function deleteGroup(groupId: string, expectedVersion: number): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}`, {
     method: 'DELETE',
     body: { expectedVersion },
   })

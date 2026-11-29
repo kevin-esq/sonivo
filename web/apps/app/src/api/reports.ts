@@ -45,7 +45,7 @@ export type GroupSetlistUsageReport = {
 }
 
 export function getGroupRepertoireReport(groupId: string): Promise<GroupRepertoireReport> {
-  return apiRequest(`/api/groups/${groupId}/reports/repertoire`)
+  return apiRequest(`/api/v1/groups/${groupId}/reports/repertoire`)
 }
 
 export function getGroupEventResponseReport(
@@ -54,7 +54,7 @@ export function getGroupEventResponseReport(
   to: Date,
 ): Promise<GroupEventResponseReport> {
   const query = new URLSearchParams({ from: from.toISOString(), to: to.toISOString() })
-  return apiRequest(`/api/groups/${groupId}/reports/event-responses?${query}`)
+  return apiRequest(`/api/v1/groups/${groupId}/reports/event-responses?${query}`)
 }
 
 export function getGroupTaskReport(
@@ -63,14 +63,14 @@ export function getGroupTaskReport(
   to: Date,
 ): Promise<GroupTaskReport> {
   const query = new URLSearchParams({ from: from.toISOString(), to: to.toISOString() })
-  return apiRequest(`/api/groups/${groupId}/reports/tasks?${query}`)
+  return apiRequest(`/api/v1/groups/${groupId}/reports/tasks?${query}`)
 }
 
 export function getGroupSetlistUsageReport(groupId: string): Promise<GroupSetlistUsageReport> {
-  return apiRequest(`/api/groups/${groupId}/reports/setlist-usage`)
+  return apiRequest(`/api/v1/groups/${groupId}/reports/setlist-usage`)
 }
 
 export function groupEventResponseExportUrl(groupId: string, from: Date, to: Date): string {
   const query = new URLSearchParams({ from: from.toISOString(), to: to.toISOString() })
-  return `/api/groups/${groupId}/reports/event-responses.csv?${query}`
+  return `/api/v1/groups/${groupId}/reports/event-responses.csv?${query}`
 }

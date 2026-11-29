@@ -1815,61 +1815,6 @@
   },
   "openapi": "3.1.1",
   "paths": {
-    "/api/account/audit": {
-      "get": {
-        "operationId": "ListAccountAudit",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Sonivo.Api"
-        ]
-      }
-    },
-    "/api/activity/calendar": {
-      "get": {
-        "operationId": "ListCalendarEvents",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "from",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "to",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Sonivo.Api"
-        ]
-      }
-    },
-    "/api/activity/upcoming": {
-      "get": {
-        "operationId": "ListUpcomingActivity",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Sonivo.Api"
-        ]
-      }
-    },
     "/api/admin/v1/accounts": {
       "get": {
         "parameters": [
@@ -2147,7 +2092,114 @@
         ]
       }
     },
-    "/api/auth/2fa/challenge": {
+    "/api/auth/google/callback": {
+      "get": {
+        "operationId": "GoogleCallback",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Sonivo.Api"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "Health",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Sonivo.Api"
+        ]
+      }
+    },
+    "/api/health/ready": {
+      "get": {
+        "operationId": "HealthReady",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Sonivo.Api"
+        ]
+      }
+    },
+    "/api/payments/webhook": {
+      "post": {
+        "operationId": "ReceivePaymentWebhook",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Sonivo.Api"
+        ]
+      }
+    },
+    "/api/v1/account/audit": {
+      "get": {
+        "operationId": "ListAccountAudit",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Sonivo.Api"
+        ]
+      }
+    },
+    "/api/v1/activity/calendar": {
+      "get": {
+        "operationId": "ListCalendarEvents",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Sonivo.Api"
+        ]
+      }
+    },
+    "/api/v1/activity/upcoming": {
+      "get": {
+        "operationId": "ListUpcomingActivity",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "tags": [
+          "Sonivo.Api"
+        ]
+      }
+    },
+    "/api/v1/auth/2fa/challenge": {
       "post": {
         "operationId": "TwoFactorChallenge",
         "requestBody": {
@@ -2170,7 +2222,7 @@
         ]
       }
     },
-    "/api/auth/2fa/disable": {
+    "/api/v1/auth/2fa/disable": {
       "post": {
         "operationId": "TwoFactorDisable",
         "requestBody": {
@@ -2193,7 +2245,7 @@
         ]
       }
     },
-    "/api/auth/2fa/enroll-start": {
+    "/api/v1/auth/2fa/enroll-start": {
       "post": {
         "operationId": "TwoFactorEnrollStart",
         "responses": {
@@ -2206,7 +2258,7 @@
         ]
       }
     },
-    "/api/auth/2fa/enroll-verify": {
+    "/api/v1/auth/2fa/enroll-verify": {
       "post": {
         "operationId": "TwoFactorEnrollVerify",
         "requestBody": {
@@ -2229,7 +2281,7 @@
         ]
       }
     },
-    "/api/auth/2fa/recover": {
+    "/api/v1/auth/2fa/recover": {
       "post": {
         "operationId": "TwoFactorRecover",
         "requestBody": {
@@ -2252,7 +2304,7 @@
         ]
       }
     },
-    "/api/auth/2fa/recovery-codes/regenerate": {
+    "/api/v1/auth/2fa/recovery-codes/regenerate": {
       "post": {
         "operationId": "TwoFactorRegenerateRecoveryCodes",
         "requestBody": {
@@ -2275,7 +2327,7 @@
         ]
       }
     },
-    "/api/auth/2fa/status": {
+    "/api/v1/auth/2fa/status": {
       "get": {
         "operationId": "TwoFactorStatus",
         "responses": {
@@ -2288,7 +2340,7 @@
         ]
       }
     },
-    "/api/auth/change-password": {
+    "/api/v1/auth/change-password": {
       "post": {
         "operationId": "ChangePassword",
         "requestBody": {
@@ -2311,7 +2363,7 @@
         ]
       }
     },
-    "/api/auth/confirm-email": {
+    "/api/v1/auth/confirm-email": {
       "post": {
         "operationId": "ConfirmEmail",
         "requestBody": {
@@ -2334,7 +2386,7 @@
         ]
       }
     },
-    "/api/auth/csrf": {
+    "/api/v1/auth/csrf": {
       "get": {
         "operationId": "GetCsrfToken",
         "responses": {
@@ -2347,7 +2399,7 @@
         ]
       }
     },
-    "/api/auth/export": {
+    "/api/v1/auth/export": {
       "get": {
         "operationId": "ExportOwnData",
         "responses": {
@@ -2360,7 +2412,7 @@
         ]
       }
     },
-    "/api/auth/forgot-password": {
+    "/api/v1/auth/forgot-password": {
       "post": {
         "operationId": "ForgotPassword",
         "requestBody": {
@@ -2383,7 +2435,7 @@
         ]
       }
     },
-    "/api/auth/google": {
+    "/api/v1/auth/google": {
       "get": {
         "operationId": "GoogleChallenge",
         "parameters": [
@@ -2405,20 +2457,7 @@
         ]
       }
     },
-    "/api/auth/google/callback": {
-      "get": {
-        "operationId": "GoogleCallback",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Sonivo.Api"
-        ]
-      }
-    },
-    "/api/auth/login": {
+    "/api/v1/auth/login": {
       "post": {
         "operationId": "Login",
         "requestBody": {
@@ -2441,7 +2480,7 @@
         ]
       }
     },
-    "/api/auth/login/handle/{slug}": {
+    "/api/v1/auth/login/handle/{slug}": {
       "post": {
         "operationId": "HandleLogin",
         "parameters": [
@@ -2474,7 +2513,7 @@
         ]
       }
     },
-    "/api/auth/logout": {
+    "/api/v1/auth/logout": {
       "post": {
         "operationId": "Logout",
         "responses": {
@@ -2487,7 +2526,7 @@
         ]
       }
     },
-    "/api/auth/me": {
+    "/api/v1/auth/me": {
       "get": {
         "operationId": "GetCurrentUser",
         "responses": {
@@ -2521,7 +2560,7 @@
         ]
       }
     },
-    "/api/auth/passkeys": {
+    "/api/v1/auth/passkeys": {
       "get": {
         "operationId": "ListPasskeys",
         "responses": {
@@ -2534,7 +2573,7 @@
         ]
       }
     },
-    "/api/auth/passkeys/login-finish": {
+    "/api/v1/auth/passkeys/login-finish": {
       "post": {
         "operationId": "PasskeysLoginFinish",
         "requestBody": {
@@ -2557,7 +2596,7 @@
         ]
       }
     },
-    "/api/auth/passkeys/login-start": {
+    "/api/v1/auth/passkeys/login-start": {
       "post": {
         "operationId": "PasskeysLoginStart",
         "responses": {
@@ -2570,7 +2609,7 @@
         ]
       }
     },
-    "/api/auth/passkeys/register-finish": {
+    "/api/v1/auth/passkeys/register-finish": {
       "post": {
         "operationId": "PasskeysRegisterFinish",
         "requestBody": {
@@ -2593,7 +2632,7 @@
         ]
       }
     },
-    "/api/auth/passkeys/register-start": {
+    "/api/v1/auth/passkeys/register-start": {
       "post": {
         "operationId": "PasskeysRegisterStart",
         "responses": {
@@ -2606,7 +2645,7 @@
         ]
       }
     },
-    "/api/auth/passkeys/{id}": {
+    "/api/v1/auth/passkeys/{id}": {
       "delete": {
         "operationId": "PasskeysDelete",
         "parameters": [
@@ -2629,7 +2668,7 @@
         ]
       }
     },
-    "/api/auth/providers": {
+    "/api/v1/auth/providers": {
       "get": {
         "operationId": "AuthProviders",
         "responses": {
@@ -2642,7 +2681,7 @@
         ]
       }
     },
-    "/api/auth/register": {
+    "/api/v1/auth/register": {
       "post": {
         "operationId": "Register",
         "requestBody": {
@@ -2665,7 +2704,7 @@
         ]
       }
     },
-    "/api/auth/resend-confirmation": {
+    "/api/v1/auth/resend-confirmation": {
       "post": {
         "operationId": "ResendConfirmation",
         "requestBody": {
@@ -2688,7 +2727,7 @@
         ]
       }
     },
-    "/api/auth/reset-password": {
+    "/api/v1/auth/reset-password": {
       "post": {
         "operationId": "ResetPassword",
         "requestBody": {
@@ -2711,7 +2750,7 @@
         ]
       }
     },
-    "/api/auth/sessions": {
+    "/api/v1/auth/sessions": {
       "get": {
         "operationId": "ListIdentitySessions",
         "responses": {
@@ -2724,7 +2763,7 @@
         ]
       }
     },
-    "/api/auth/sessions/{sessionKey}/revoke": {
+    "/api/v1/auth/sessions/{sessionKey}/revoke": {
       "post": {
         "operationId": "RevokeIdentitySession",
         "parameters": [
@@ -2747,7 +2786,7 @@
         ]
       }
     },
-    "/api/client-errors": {
+    "/api/v1/client-errors": {
       "post": {
         "operationId": "ReportClientError",
         "requestBody": {
@@ -2770,7 +2809,7 @@
         ]
       }
     },
-    "/api/features": {
+    "/api/v1/features": {
       "get": {
         "operationId": "GetFeatures",
         "responses": {
@@ -2783,7 +2822,7 @@
         ]
       }
     },
-    "/api/groups": {
+    "/api/v1/groups": {
       "get": {
         "operationId": "ListMyGroups",
         "responses": {
@@ -2817,7 +2856,7 @@
         ]
       }
     },
-    "/api/groups/by-slug/{slug}": {
+    "/api/v1/groups/by-slug/{slug}": {
       "get": {
         "operationId": "GetGroupBySlug",
         "parameters": [
@@ -2840,7 +2879,7 @@
         ]
       }
     },
-    "/api/groups/by-slug/{slug}/branding": {
+    "/api/v1/groups/by-slug/{slug}/branding": {
       "get": {
         "operationId": "GetPublicGroupBranding",
         "parameters": [
@@ -2863,7 +2902,7 @@
         ]
       }
     },
-    "/api/groups/by-slug/{slug}/branding/banner": {
+    "/api/v1/groups/by-slug/{slug}/branding/banner": {
       "get": {
         "operationId": "GetPublicGroupBrandingBanner",
         "parameters": [
@@ -2886,7 +2925,7 @@
         ]
       }
     },
-    "/api/groups/by-slug/{slug}/branding/logo": {
+    "/api/v1/groups/by-slug/{slug}/branding/logo": {
       "get": {
         "operationId": "GetPublicGroupBrandingLogo",
         "parameters": [
@@ -2909,7 +2948,7 @@
         ]
       }
     },
-    "/api/groups/lifecycle": {
+    "/api/v1/groups/lifecycle": {
       "get": {
         "operationId": "ListMyGroupLifecycle",
         "responses": {
@@ -2922,7 +2961,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}": {
+    "/api/v1/groups/{groupId}": {
       "delete": {
         "operationId": "SoftDeleteGroup",
         "parameters": [
@@ -3016,7 +3055,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/archive": {
+    "/api/v1/groups/{groupId}/archive": {
       "post": {
         "operationId": "ArchiveGroup",
         "parameters": [
@@ -3050,7 +3089,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/archive/restore": {
+    "/api/v1/groups/{groupId}/archive/restore": {
       "post": {
         "operationId": "RestoreArchivedGroup",
         "parameters": [
@@ -3084,7 +3123,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}": {
       "delete": {
         "operationId": "SoftDeleteArrangement",
         "parameters": [
@@ -3205,7 +3244,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/chordpro/convert": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/chordpro/convert": {
       "post": {
         "operationId": "ConvertChordSheetToChordPro",
         "parameters": [
@@ -3248,7 +3287,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/digitize": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/digitize": {
       "post": {
         "operationId": "StartDigitize",
         "parameters": [
@@ -3291,7 +3330,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/digitize/{jobId}": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/digitize/{jobId}": {
       "get": {
         "operationId": "GetDigitizeJob",
         "parameters": [
@@ -3333,7 +3372,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/lyrics/export.lrc": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/lyrics/export.lrc": {
       "get": {
         "operationId": "ExportArrangementLyricsLrc",
         "parameters": [
@@ -3366,7 +3405,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/lyrics/export.{format}": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/lyrics/export.{format}": {
       "get": {
         "operationId": "ExportArrangementLyricsDocument",
         "parameters": [
@@ -3407,7 +3446,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/lyrics/import-lrc": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/lyrics/import-lrc": {
       "post": {
         "operationId": "ImportArrangementLyricsLrc",
         "parameters": [
@@ -3450,7 +3489,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/lyrics/lookup": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/lyrics/lookup": {
       "post": {
         "operationId": "LookupArrangementLyrics",
         "parameters": [
@@ -3494,7 +3533,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/resources": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/resources": {
       "get": {
         "operationId": "ListResources",
         "parameters": [
@@ -3558,7 +3597,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/resources/{resourceId}": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/resources/{resourceId}": {
       "delete": {
         "operationId": "DeleteResource",
         "parameters": [
@@ -3690,7 +3729,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/arrangements/{arrangementId}/resources/{resourceId}/content": {
+    "/api/v1/groups/{groupId}/arrangements/{arrangementId}/resources/{resourceId}/content": {
       "get": {
         "operationId": "GetResourceContent",
         "parameters": [
@@ -3732,7 +3771,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/audit": {
+    "/api/v1/groups/{groupId}/audit": {
       "get": {
         "operationId": "ListGroupAudit",
         "parameters": [
@@ -3811,7 +3850,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/billing/checkout": {
+    "/api/v1/groups/{groupId}/billing/checkout": {
       "post": {
         "operationId": "StartGroupCheckout",
         "parameters": [
@@ -3851,7 +3890,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/branding": {
+    "/api/v1/groups/{groupId}/branding": {
       "get": {
         "operationId": "GetGroupBranding",
         "parameters": [
@@ -3907,7 +3946,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/branding/banner": {
+    "/api/v1/groups/{groupId}/branding/banner": {
       "get": {
         "operationId": "GetGroupBanner",
         "parameters": [
@@ -3953,7 +3992,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/branding/favicon": {
+    "/api/v1/groups/{groupId}/branding/favicon": {
       "get": {
         "operationId": "GetGroupFavicon",
         "parameters": [
@@ -3999,7 +4038,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/branding/logo": {
+    "/api/v1/groups/{groupId}/branding/logo": {
       "get": {
         "operationId": "GetGroupLogo",
         "parameters": [
@@ -4045,7 +4084,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/calendar.ics": {
+    "/api/v1/groups/{groupId}/calendar.ics": {
       "get": {
         "operationId": "GroupCalendarIcs",
         "parameters": [
@@ -4069,7 +4108,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/events": {
+    "/api/v1/groups/{groupId}/events": {
       "get": {
         "operationId": "ListEvents",
         "parameters": [
@@ -4125,7 +4164,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/events/{eventId}": {
+    "/api/v1/groups/{groupId}/events/{eventId}": {
       "get": {
         "operationId": "GetEvent",
         "parameters": [
@@ -4199,7 +4238,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/events/{eventId}/apply-setlist": {
+    "/api/v1/groups/{groupId}/events/{eventId}/apply-setlist": {
       "post": {
         "operationId": "ApplySetlistToEvent",
         "parameters": [
@@ -4242,7 +4281,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/events/{eventId}/cancel": {
+    "/api/v1/groups/{groupId}/events/{eventId}/cancel": {
       "post": {
         "operationId": "CancelEvent",
         "parameters": [
@@ -4285,7 +4324,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/events/{eventId}/duplicate": {
+    "/api/v1/groups/{groupId}/events/{eventId}/duplicate": {
       "post": {
         "operationId": "DuplicateEvent",
         "parameters": [
@@ -4328,7 +4367,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/events/{eventId}/rsvp": {
+    "/api/v1/groups/{groupId}/events/{eventId}/rsvp": {
       "put": {
         "operationId": "UpsertEventRsvp",
         "parameters": [
@@ -4371,7 +4410,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/events/{eventId}/rsvps": {
+    "/api/v1/groups/{groupId}/events/{eventId}/rsvps": {
       "get": {
         "operationId": "ListEventRsvps",
         "parameters": [
@@ -4404,7 +4443,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/export": {
+    "/api/v1/groups/{groupId}/export": {
       "get": {
         "operationId": "ExportGroup",
         "parameters": [
@@ -4428,7 +4467,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/invitations": {
+    "/api/v1/groups/{groupId}/invitations": {
       "get": {
         "operationId": "ListGroupInvitations",
         "parameters": [
@@ -4490,7 +4529,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/invitations/{invitationId}": {
+    "/api/v1/groups/{groupId}/invitations/{invitationId}": {
       "delete": {
         "operationId": "RevokeGroupInvitation",
         "parameters": [
@@ -4523,7 +4562,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/leave": {
+    "/api/v1/groups/{groupId}/leave": {
       "post": {
         "operationId": "LeaveGroup",
         "parameters": [
@@ -4547,7 +4586,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/members": {
+    "/api/v1/groups/{groupId}/members": {
       "get": {
         "operationId": "ListGroupMembers",
         "parameters": [
@@ -4571,7 +4610,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/members/{targetUserId}": {
+    "/api/v1/groups/{groupId}/members/{targetUserId}": {
       "delete": {
         "operationId": "RemoveGroupMember",
         "parameters": [
@@ -4604,7 +4643,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/members/{targetUserId}/access": {
+    "/api/v1/groups/{groupId}/members/{targetUserId}/access": {
       "put": {
         "operationId": "SetGroupMemberAccess",
         "parameters": [
@@ -4647,7 +4686,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/members/{targetUserId}/description": {
+    "/api/v1/groups/{groupId}/members/{targetUserId}/description": {
       "put": {
         "operationId": "SetGroupMemberDescription",
         "parameters": [
@@ -4690,7 +4729,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/members/{targetUserId}/group-role": {
+    "/api/v1/groups/{groupId}/members/{targetUserId}/group-role": {
       "put": {
         "operationId": "SetMemberGroupRole",
         "parameters": [
@@ -4733,7 +4772,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/members/{targetUserId}/musical-role": {
+    "/api/v1/groups/{groupId}/members/{targetUserId}/musical-role": {
       "put": {
         "operationId": "SetGroupMemberMusicalRole",
         "parameters": [
@@ -4776,7 +4815,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/members/{targetUserId}/resource-grants": {
+    "/api/v1/groups/{groupId}/members/{targetUserId}/resource-grants": {
       "get": {
         "operationId": "ListMemberResourceGrants",
         "parameters": [
@@ -4850,7 +4889,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/members/{targetUserId}/role": {
+    "/api/v1/groups/{groupId}/members/{targetUserId}/role": {
       "post": {
         "operationId": "ChangeGroupMemberRole",
         "parameters": [
@@ -4893,7 +4932,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/notification-preferences": {
+    "/api/v1/groups/{groupId}/notification-preferences": {
       "get": {
         "operationId": "GetGroupNotificationPreferences",
         "parameters": [
@@ -4949,7 +4988,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/ownership-transfer": {
+    "/api/v1/groups/{groupId}/ownership-transfer": {
       "get": {
         "parameters": [
           {
@@ -5009,7 +5048,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/ownership-transfer/{transferId}": {
+    "/api/v1/groups/{groupId}/ownership-transfer/{transferId}": {
       "delete": {
         "parameters": [
           {
@@ -5041,7 +5080,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/ownership-transfer/{transferId}/accept": {
+    "/api/v1/groups/{groupId}/ownership-transfer/{transferId}/accept": {
       "post": {
         "parameters": [
           {
@@ -5073,7 +5112,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/plan": {
+    "/api/v1/groups/{groupId}/plan": {
       "put": {
         "operationId": "UpdateGroupPlan",
         "parameters": [
@@ -5107,7 +5146,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/reports/event-responses": {
+    "/api/v1/groups/{groupId}/reports/event-responses": {
       "get": {
         "operationId": "GetGroupEventResponseReport",
         "parameters": [
@@ -5147,7 +5186,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/reports/event-responses.csv": {
+    "/api/v1/groups/{groupId}/reports/event-responses.csv": {
       "get": {
         "operationId": "ExportGroupEventResponseReport",
         "parameters": [
@@ -5187,7 +5226,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/reports/repertoire": {
+    "/api/v1/groups/{groupId}/reports/repertoire": {
       "get": {
         "operationId": "GetGroupRepertoireReport",
         "parameters": [
@@ -5211,7 +5250,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/reports/setlist-usage": {
+    "/api/v1/groups/{groupId}/reports/setlist-usage": {
       "get": {
         "operationId": "GetGroupSetlistUsageReport",
         "parameters": [
@@ -5235,7 +5274,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/reports/tasks": {
+    "/api/v1/groups/{groupId}/reports/tasks": {
       "get": {
         "operationId": "GetGroupTasksReport",
         "parameters": [
@@ -5275,7 +5314,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/resources": {
+    "/api/v1/groups/{groupId}/resources": {
       "get": {
         "operationId": "ListGroupResources",
         "parameters": [
@@ -5299,7 +5338,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/roles": {
+    "/api/v1/groups/{groupId}/roles": {
       "get": {
         "operationId": "ListGroupRoles",
         "parameters": [
@@ -5355,7 +5394,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/roles/{roleId}": {
+    "/api/v1/groups/{groupId}/roles/{roleId}": {
       "delete": {
         "operationId": "DeleteGroupRole",
         "parameters": [
@@ -5429,7 +5468,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/roster": {
+    "/api/v1/groups/{groupId}/roster": {
       "get": {
         "operationId": "ListGroupRoster",
         "parameters": [
@@ -5485,7 +5524,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/roster/import": {
+    "/api/v1/groups/{groupId}/roster/import": {
       "post": {
         "operationId": "ImportRosterCsv",
         "parameters": [
@@ -5519,7 +5558,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/roster/{memberId}": {
+    "/api/v1/groups/{groupId}/roster/{memberId}": {
       "delete": {
         "operationId": "DeleteRosterMember",
         "parameters": [
@@ -5552,7 +5591,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/roster/{memberId}/reset-access": {
+    "/api/v1/groups/{groupId}/roster/{memberId}/reset-access": {
       "post": {
         "operationId": "ResetRosterAccess",
         "parameters": [
@@ -5585,7 +5624,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/setlists": {
+    "/api/v1/groups/{groupId}/setlists": {
       "get": {
         "operationId": "ListSetlists",
         "parameters": [
@@ -5641,7 +5680,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/setlists/{setlistId}": {
+    "/api/v1/groups/{groupId}/setlists/{setlistId}": {
       "get": {
         "operationId": "GetSetlist",
         "parameters": [
@@ -5715,7 +5754,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/setlists/{setlistId}/items": {
+    "/api/v1/groups/{groupId}/setlists/{setlistId}/items": {
       "put": {
         "operationId": "ReplaceSetlistItems",
         "parameters": [
@@ -5758,7 +5797,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/slug": {
+    "/api/v1/groups/{groupId}/slug": {
       "put": {
         "operationId": "ChangeGroupSlug",
         "parameters": [
@@ -5792,7 +5831,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/song-tags": {
+    "/api/v1/groups/{groupId}/song-tags": {
       "get": {
         "operationId": "GetGroupSongTags",
         "parameters": [
@@ -5848,7 +5887,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/songs": {
+    "/api/v1/groups/{groupId}/songs": {
       "get": {
         "operationId": "ListSongs",
         "parameters": [
@@ -5963,7 +6002,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/songs/{songId}": {
+    "/api/v1/groups/{groupId}/songs/{songId}": {
       "delete": {
         "operationId": "SoftDeleteSong",
         "parameters": [
@@ -6084,7 +6123,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/songs/{songId}/arrangements": {
+    "/api/v1/groups/{groupId}/songs/{songId}/arrangements": {
       "get": {
         "operationId": "ListArrangements",
         "parameters": [
@@ -6158,7 +6197,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/songs/{songId}/cover": {
+    "/api/v1/groups/{groupId}/songs/{songId}/cover": {
       "delete": {
         "operationId": "RemoveSongCoverImage",
         "parameters": [
@@ -6276,7 +6315,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/songs/{songId}/default-arrangement": {
+    "/api/v1/groups/{groupId}/songs/{songId}/default-arrangement": {
       "put": {
         "operationId": "SetDefaultArrangement",
         "parameters": [
@@ -6319,7 +6358,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/songs/{songId}/favorite": {
+    "/api/v1/groups/{groupId}/songs/{songId}/favorite": {
       "delete": {
         "operationId": "UnfavoriteSong",
         "parameters": [
@@ -6383,7 +6422,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/tasks": {
+    "/api/v1/groups/{groupId}/tasks": {
       "get": {
         "operationId": "ListGroupTasks",
         "parameters": [
@@ -6439,7 +6478,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/tasks/{taskId}": {
+    "/api/v1/groups/{groupId}/tasks/{taskId}": {
       "delete": {
         "operationId": "DeleteGroupTask",
         "parameters": [
@@ -6529,7 +6568,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/tasks/{taskId}/status": {
+    "/api/v1/groups/{groupId}/tasks/{taskId}/status": {
       "post": {
         "operationId": "SetGroupTaskStatus",
         "parameters": [
@@ -6572,7 +6611,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/trash/purge": {
+    "/api/v1/groups/{groupId}/trash/purge": {
       "post": {
         "operationId": "PurgeTrashedGroup",
         "parameters": [
@@ -6606,7 +6645,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/trash/restore": {
+    "/api/v1/groups/{groupId}/trash/restore": {
       "post": {
         "operationId": "RestoreTrashedGroup",
         "parameters": [
@@ -6640,7 +6679,7 @@
         ]
       }
     },
-    "/api/groups/{groupId}/usage": {
+    "/api/v1/groups/{groupId}/usage": {
       "get": {
         "operationId": "GetGroupUsage",
         "parameters": [
@@ -6664,33 +6703,7 @@
         ]
       }
     },
-    "/api/health": {
-      "get": {
-        "operationId": "Health",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Sonivo.Api"
-        ]
-      }
-    },
-    "/api/health/ready": {
-      "get": {
-        "operationId": "HealthReady",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Sonivo.Api"
-        ]
-      }
-    },
-    "/api/invitations/{token}/accept": {
+    "/api/v1/invitations/{token}/accept": {
       "post": {
         "operationId": "AcceptInvitation",
         "parameters": [
@@ -6713,7 +6726,7 @@
         ]
       }
     },
-    "/api/notifications": {
+    "/api/v1/notifications": {
       "get": {
         "operationId": "ListNotifications",
         "parameters": [
@@ -6743,7 +6756,7 @@
         ]
       }
     },
-    "/api/notifications/read-all": {
+    "/api/v1/notifications/read-all": {
       "post": {
         "operationId": "MarkAllNotificationsRead",
         "parameters": [
@@ -6773,7 +6786,7 @@
         ]
       }
     },
-    "/api/notifications/{notificationId}/read": {
+    "/api/v1/notifications/{notificationId}/read": {
       "post": {
         "operationId": "MarkNotificationRead",
         "parameters": [
@@ -6797,7 +6810,7 @@
         ]
       }
     },
-    "/api/payments/provider": {
+    "/api/v1/payments/provider": {
       "get": {
         "operationId": "GetPaymentProvider",
         "responses": {
@@ -6810,20 +6823,7 @@
         ]
       }
     },
-    "/api/payments/webhook": {
-      "post": {
-        "operationId": "ReceivePaymentWebhook",
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        },
-        "tags": [
-          "Sonivo.Api"
-        ]
-      }
-    },
-    "/api/plans": {
+    "/api/v1/plans": {
       "get": {
         "operationId": "GetPlanCatalog",
         "responses": {
@@ -6836,7 +6836,7 @@
         ]
       }
     },
-    "/api/presence/heartbeat": {
+    "/api/v1/presence/heartbeat": {
       "post": {
         "operationId": "PresenceHeartbeat",
         "responses": {
@@ -6849,7 +6849,7 @@
         ]
       }
     },
-    "/api/session/handoff/redeem": {
+    "/api/v1/session/handoff/redeem": {
       "post": {
         "operationId": "SessionHandoffRedeem",
         "requestBody": {
@@ -6872,7 +6872,7 @@
         ]
       }
     },
-    "/api/session/handoff/start": {
+    "/api/v1/session/handoff/start": {
       "post": {
         "operationId": "SessionHandoffStart",
         "requestBody": {

@@ -5,7 +5,7 @@ test('account logout requires explicit confirmation from desktop and mobile', as
   await register(page, uniqueEmail('logout-account'))
   let logoutRequests = 0
   page.on('request', (request) => {
-    if (request.method() === 'POST' && new URL(request.url()).pathname === '/api/auth/logout') logoutRequests++
+    if (request.method() === 'POST' && new URL(request.url()).pathname === '/api/v1/auth/logout') logoutRequests++
   })
   const dialog = page.getByRole('dialog', { name: '¿Quieres cerrar sesión?' })
   const accountMenu = page.getByTestId('topbar-user-menu')

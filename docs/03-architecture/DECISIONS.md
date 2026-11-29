@@ -6,6 +6,41 @@ Architecture Decision Records.
 
 Only **ACCEPTED** ADRs bind implementation. Newest first.
 
+## ADR-0120 — Version public REST API under `/api/v1`
+
+- **Status:** **ACCEPTED** — owner explicitly approved implementation on 2026-11-28.
+- **Amends:** T-201 and the API contract versioning proposal.
+- **Scope:** Public REST endpoint paths, first-party web/native clients, OpenAPI JSON exposure, and temporary legacy route aliases.
+
+### Decision
+
+1. Use `/api/v1` as the canonical prefix for public REST routes. Keep contract version separate from assembly, package, and mobile build versions.
+2. Keep existing `/api/...` paths as temporary aliases to the same v1 endpoints. Retire aliases three months after the first public v1 release. Record the release date and retirement date when that release is cut; do not infer a calendar date before then.
+3. Migrate Sonivo web, Android, and iOS clients to `/api/v1` in the same compatibility window. Preserve old aliases for already-installed clients.
+4. Keep health checks, SignalR hubs, Stripe webhook, signed `/api/admin/v1` routes, Google OAuth callback paths, and OpenID Connect protocol paths unchanged. They are operational, externally configured, or independently versioned protocol contracts.
+5. Expose the built-in OpenAPI JSON document only in Development and Staging. Never expose it in Production. Do not add a Swagger UI package in this decision; the repository has no Swagger UI today.
+6. Rewrite legacy REST paths before endpoint routing, then dispatch through the same endpoint and metadata. Preserve authentication, antiforgery, rate limiting, Group authorization, RLS, and response behavior.
+
+### Consequences
+
+- New public REST endpoints use `/api/v1`; exception paths above retain their documented ownership.
+- OpenAPI v1 describes canonical v1 routes only. Legacy aliases do not appear as duplicate operations.
+- Alias retirement is a release task that requires an explicit date and a compatibility review before removal.
+- No package, generator, or UI dependency is added.
+
+### Alternatives considered
+
+- Header or query versioning hides the contract version from route inventories and makes route-level compatibility less visible.
+- Duplicating every endpoint mapping for legacy aliases would duplicate metadata and OpenAPI operations.
+- Removing legacy paths immediately would break installed mobile clients and existing callers.
+
+### References
+
+- [T-201 API versioning policy](../04-delivery/tickets/T-201-api-version-policy.md)
+- [ASP.NET Core OpenAPI in .NET 10](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/aspnetcore-openapi?view=aspnetcore-10.0)
+- [ASP.NET Core routing](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-10.0)
+- [ASP.NET Core middleware order](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0)
+
 ## ADR-0119 — Billing review skills and deferred payment tooling
 
 - **Status:** **ACCEPTED** — owner authorized existing project-local billing skills/configuration on 2026-11-14.

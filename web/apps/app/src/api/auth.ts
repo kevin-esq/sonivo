@@ -18,16 +18,16 @@ export type IdentitySession = {
 }
 
 export async function listIdentitySessions(): Promise<IdentitySession[]> {
-  return apiRequest<IdentitySession[]>('/api/auth/sessions')
+  return apiRequest<IdentitySession[]>('/api/v1/auth/sessions')
 }
 
 export async function revokeIdentitySession(sessionKey: string): Promise<void> {
-  await apiRequest<void>(`/api/auth/sessions/${encodeURIComponent(sessionKey)}/revoke`, { method: 'POST' })
+  await apiRequest<void>(`/api/v1/auth/sessions/${encodeURIComponent(sessionKey)}/revoke`, { method: 'POST' })
 }
 
 export async function fetchCurrentUser(): Promise<CurrentUser | null> {
   try {
-    return await apiRequest<CurrentUser>('/api/auth/me')
+    return await apiRequest<CurrentUser>('/api/v1/auth/me')
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       return null
@@ -40,7 +40,7 @@ export async function changePassword(input: {
   currentPassword: string
   newPassword: string
 }): Promise<void> {
-  await apiRequest('/api/auth/change-password', { method: 'POST', body: input })
+  await apiRequest('/api/v1/auth/change-password', { method: 'POST', body: input })
 }
 
 export async function registerUser(input: {
@@ -50,7 +50,7 @@ export async function registerUser(input: {
 }): Promise<CurrentUser & { mailed: boolean }> {
   clearCsrfToken()
   await ensureCsrfToken()
-  return apiRequest<CurrentUser & { mailed: boolean }>('/api/auth/register', {
+  return apiRequest<CurrentUser & { mailed: boolean }>('/api/v1/auth/register', {
     method: 'POST',
     body: input,
   })
@@ -63,7 +63,7 @@ export async function loginUser(input: {
 }): Promise<CurrentUser | { requiresTwoFactor: true }> {
   clearCsrfToken()
   await ensureCsrfToken()
-  const result = await apiRequest<CurrentUser | { requiresTwoFactor: true }>('/api/auth/login', {
+  const result = await apiRequest<CurrentUser | { requiresTwoFactor: true }>('/api/v1/auth/login', {
     method: 'POST',
     body: input,
   })
@@ -85,7 +85,7 @@ export async function loginWithHandle(input: {
   clearCsrfToken()
   await ensureCsrfToken()
   const result = await apiRequest<CurrentUser | { requiresTwoFactor: true }>(
-    `/api/auth/login/handle/${encodeURIComponent(input.slug)}`,
+    `/api/v1/auth/login/handle/${encodeURIComponent(input.slug)}`,
     { method: 'POST', body: { handle: input.handle, password: input.password, rememberMe: input.rememberMe } },
   )
   clearCsrfToken()
@@ -101,7 +101,7 @@ export function isSecondStepRequired(
 }
 
 export async function logoutUser(): Promise<void> {
-  await apiRequest<void>('/api/auth/logout', { method: 'POST' })
+  await apiRequest<void>('/api/v1/auth/logout', { method: 'POST' })
   clearCsrfToken()
 }
 
@@ -110,7 +110,7 @@ export async function confirmEmail(input: {
   email: string
   token: string
 }): Promise<{ emailConfirmed: boolean }> {
-  return apiRequest<{ emailConfirmed: boolean }>('/api/auth/confirm-email', {
+  return apiRequest<{ emailConfirmed: boolean }>('/api/v1/auth/confirm-email', {
     method: 'POST',
     body: input,
   })
@@ -120,7 +120,7 @@ export async function resendConfirmation(
   email: string,
 ): Promise<{ accepted: boolean; mailed: boolean }> {
   return apiRequest<{ accepted: boolean; mailed: boolean }>(
-    '/api/auth/resend-confirmation',
+    '/api/v1/auth/resend-confirmation',
     { method: 'POST', body: { email } },
   )
 }
@@ -128,7 +128,7 @@ export async function resendConfirmation(
 export async function forgotPassword(
   email: string,
 ): Promise<{ accepted: boolean; mailed: boolean }> {
-  return apiRequest<{ accepted: boolean; mailed: boolean }>('/api/auth/forgot-password', {
+  return apiRequest<{ accepted: boolean; mailed: boolean }>('/api/v1/auth/forgot-password', {
     method: 'POST',
     body: { email },
   })
@@ -139,7 +139,7 @@ export async function resetPassword(input: {
   token: string
   newPassword: string
 }): Promise<{ passwordReset: boolean }> {
-  return apiRequest<{ passwordReset: boolean }>('/api/auth/reset-password', {
+  return apiRequest<{ passwordReset: boolean }>('/api/v1/auth/reset-password', {
     method: 'POST',
     body: input,
   })
@@ -152,11 +152,11 @@ export type TwoFactorStatus = {
 }
 
 export async function fetchTwoFactorStatus(): Promise<TwoFactorStatus> {
-  return apiRequest<TwoFactorStatus>('/api/auth/2fa/status')
+  return apiRequest<TwoFactorStatus>('/api/v1/auth/2fa/status')
 }
 
 export async function startTwoFactorEnroll(): Promise<{ uri: string; manualKey: string }> {
-  return apiRequest<{ uri: string; manualKey: string }>('/api/auth/2fa/enroll-start', {
+  return apiRequest<{ uri: string; manualKey: string }>('/api/v1/auth/2fa/enroll-start', {
     method: 'POST',
     body: {},
   })
@@ -165,14 +165,14 @@ export async function startTwoFactorEnroll(): Promise<{ uri: string; manualKey: 
 export async function verifyTwoFactorEnroll(
   code: string,
 ): Promise<{ enabled: boolean; recoveryCodes: string[] }> {
-  return apiRequest<{ enabled: boolean; recoveryCodes: string[] }>('/api/auth/2fa/enroll-verify', {
+  return apiRequest<{ enabled: boolean; recoveryCodes: string[] }>('/api/v1/auth/2fa/enroll-verify', {
     method: 'POST',
     body: { code },
   })
 }
 
 export async function disableTwoFactor(password?: string): Promise<{ disabled: boolean }> {
-  return apiRequest<{ disabled: boolean }>('/api/auth/2fa/disable', {
+  return apiRequest<{ disabled: boolean }>('/api/v1/auth/2fa/disable', {
     method: 'POST',
     body: password === undefined ? {} : { password },
   })
@@ -182,7 +182,7 @@ export async function challengeTwoFactor(
   code: string,
   rememberMe = false,
 ): Promise<CurrentUser> {
-  const user = await apiRequest<CurrentUser>('/api/auth/2fa/challenge', {
+  const user = await apiRequest<CurrentUser>('/api/v1/auth/2fa/challenge', {
     method: 'POST',
     body: { code, rememberMe },
   })
@@ -192,7 +192,7 @@ export async function challengeTwoFactor(
 }
 
 export async function recoverTwoFactor(code: string): Promise<CurrentUser> {
-  const user = await apiRequest<CurrentUser>('/api/auth/2fa/recover', {
+  const user = await apiRequest<CurrentUser>('/api/v1/auth/2fa/recover', {
     method: 'POST',
     body: { code },
   })
@@ -204,7 +204,7 @@ export async function recoverTwoFactor(code: string): Promise<CurrentUser> {
 export async function regenerateRecoveryCodes(
   password?: string,
 ): Promise<{ recoveryCodes: string[] }> {
-  return apiRequest<{ recoveryCodes: string[] }>('/api/auth/2fa/recovery-codes/regenerate', {
+  return apiRequest<{ recoveryCodes: string[] }>('/api/v1/auth/2fa/recovery-codes/regenerate', {
     method: 'POST',
     body: password === undefined ? {} : { password },
   })
@@ -234,11 +234,11 @@ export type PasskeyLoginOptions = {
 }
 
 export async function fetchPasskeys(): Promise<PasskeyItem[]> {
-  return apiRequest<PasskeyItem[]>('/api/auth/passkeys')
+  return apiRequest<PasskeyItem[]>('/api/v1/auth/passkeys')
 }
 
 export async function startPasskeyRegistration(): Promise<PasskeyRegistrationOptions> {
-  return apiRequest<PasskeyRegistrationOptions>('/api/auth/passkeys/register-start', {
+  return apiRequest<PasskeyRegistrationOptions>('/api/v1/auth/passkeys/register-start', {
     method: 'POST',
     body: {},
   })
@@ -249,20 +249,20 @@ export async function finishPasskeyRegistration(input: {
   clientData: string
   deviceName?: string
 }): Promise<{ registered: boolean; credentialId: string }> {
-  return apiRequest<{ registered: boolean; credentialId: string }>('/api/auth/passkeys/register-finish', {
+  return apiRequest<{ registered: boolean; credentialId: string }>('/api/v1/auth/passkeys/register-finish', {
     method: 'POST',
     body: input,
   })
 }
 
 export async function deletePasskey(id: string): Promise<{ deleted: boolean }> {
-  return apiRequest<{ deleted: boolean }>(`/api/auth/passkeys/${encodeURIComponent(id)}`, {
+  return apiRequest<{ deleted: boolean }>(`/api/v1/auth/passkeys/${encodeURIComponent(id)}`, {
     method: 'DELETE',
   })
 }
 
 export async function startPasskeyLogin(): Promise<PasskeyLoginOptions> {
-  return apiRequest<PasskeyLoginOptions>('/api/auth/passkeys/login-start', {
+  return apiRequest<PasskeyLoginOptions>('/api/v1/auth/passkeys/login-start', {
     method: 'POST',
     body: {},
   })
@@ -276,7 +276,7 @@ export async function finishPasskeyLogin(input: {
 }): Promise<CurrentUser> {
   clearCsrfToken()
   await ensureCsrfToken()
-  const user = await apiRequest<CurrentUser>('/api/auth/passkeys/login-finish', {
+  const user = await apiRequest<CurrentUser>('/api/v1/auth/passkeys/login-finish', {
     method: 'POST',
     body: input,
   })
@@ -290,19 +290,19 @@ export type AuthProviders = {
 }
 
 export async function fetchAuthProviders(): Promise<AuthProviders> {
-  return apiRequest<AuthProviders>('/api/auth/providers')
+  return apiRequest<AuthProviders>('/api/v1/auth/providers')
 }
 
 /** Full-page navigation into the Google OAuth challenge (not a fetch). */
 export function googleChallengeHref(next?: string | null): string {
   if (next) {
-    return `/api/auth/google?next=${encodeURIComponent(next)}`
+    return `/api/v1/auth/google?next=${encodeURIComponent(next)}`
   }
-  return '/api/auth/google'
+  return '/api/v1/auth/google'
 }
 
 export async function updateProfile(displayName: string): Promise<CurrentUser> {
-  return apiRequest<CurrentUser>('/api/auth/me', {
+  return apiRequest<CurrentUser>('/api/v1/auth/me', {
     method: 'PATCH',
     body: { displayName },
   })

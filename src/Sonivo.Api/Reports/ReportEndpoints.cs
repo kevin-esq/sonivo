@@ -17,7 +17,7 @@ internal static class ReportEndpoints
     public static void MapReportEndpoints(this WebApplication endpoints)
     {
         // ADR-0083 / Phase 4.0: aggregate reports use current Group data and are Owner-only.
-        endpoints.MapGet("/api/groups/{groupId:guid}/reports/repertoire", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/repertoire", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -35,7 +35,7 @@ internal static class ReportEndpoints
         .WithName("GetGroupRepertoireReport")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/reports/event-responses", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/event-responses", async (
             Guid groupId,
             DateTimeOffset? from,
             DateTimeOffset? to,
@@ -65,7 +65,7 @@ internal static class ReportEndpoints
         .WithName("GetGroupEventResponseReport")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/reports/tasks", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/tasks", async (
             Guid groupId,
             DateTimeOffset? from,
             DateTimeOffset? to,
@@ -96,7 +96,7 @@ internal static class ReportEndpoints
         .WithName("GetGroupTasksReport")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/reports/setlist-usage", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/setlist-usage", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -116,7 +116,7 @@ internal static class ReportEndpoints
         .WithName("GetGroupSetlistUsageReport")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/reports/event-responses.csv", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/reports/event-responses.csv", async (
             Guid groupId,
             DateTimeOffset? from,
             DateTimeOffset? to,

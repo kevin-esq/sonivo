@@ -194,7 +194,7 @@ builder.Services.AddAntiforgery(options =>
     options.HeaderName = "X-CSRF-TOKEN";
     options.Cookie.Name = "sonivo.csrf";
     // SECURITY-AUDIT-2026-10 (B5): the SPA never reads this cookie — the
-    // request token is delivered by GET /api/auth/csrf — so it stays
+    // request token is delivered by GET /api/v1/auth/csrf — so it stays
     // HttpOnly and out of reach of XSS.
     options.Cookie.HttpOnly = true;
     options.Cookie.SameSite = SameSiteMode.Lax;
@@ -270,7 +270,7 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("session-handoff", http => PerIp(http, 20));
     // NOTE (B11): a global per-IP limiter was evaluated and REMOVED — at any
     // threshold tight enough to matter it throttled legitimate burst traffic
-    // (the E2E suite hit 429 on GET /api/auth/csrf), and a shared-IP partition
+    // (legacy E2E calls used GET /api/auth/csrf), and a shared-IP partition
     // penalizes NATed users. The per-endpoint policies above are the control;
     // a global backstop belongs at the edge/CDN, not in-process.
 });
@@ -357,7 +357,7 @@ builder.Services.AddProblemDetails(options =>
 });
 
 builder.Services.AddExceptionHandler<AppExceptionHandler>();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi("v1");
 builder.Services.AddHttpContextAccessor();
 // ADR-0036: self-hosted in-process SignalR (shared framework, no vendor).
 // The global antiforgery middleware above requires X-CSRF-TOKEN on the
@@ -450,6 +450,8 @@ if (app.Environment.IsProduction())
         .VerifyAsync(CancellationToken.None);
 }
 
+app.UseMiddleware<Sonivo.Api.ApiVersioning.LegacyApiRouteAliasMiddleware>();
+app.UseRouting();
 app.UseExceptionHandler();
 var apiErrorLogger = app.Services.GetRequiredService<ILoggerFactory>()
     .CreateLogger("Sonivo.Api.ErrorResponses");
@@ -490,7 +492,7 @@ app.Use(async (context, next) =>
 });
 app.UseStatusCodePages();
 
-if (app.Environment.IsDevelopment())
+if (Sonivo.Api.ApiVersioning.ApiVersioningPolicy.ShouldExposeOpenApi(app.Environment.EnvironmentName))
 {
     app.MapOpenApi();
 }
@@ -582,10 +584,10 @@ app.Use(async (context, next) =>
 });
 
 static bool IsMustChangeAllowed(string path) =>
-    path.Equals("/api/auth/me", StringComparison.OrdinalIgnoreCase)
-    || path.Equals("/api/auth/logout", StringComparison.OrdinalIgnoreCase)
-    || path.Equals("/api/auth/change-password", StringComparison.OrdinalIgnoreCase)
-    || path.Equals("/api/auth/csrf", StringComparison.OrdinalIgnoreCase);
+    path.Equals("/api/v1/auth/me", StringComparison.OrdinalIgnoreCase)
+    || path.Equals("/api/v1/auth/logout", StringComparison.OrdinalIgnoreCase)
+    || path.Equals("/api/v1/auth/change-password", StringComparison.OrdinalIgnoreCase)
+    || path.Equals("/api/v1/auth/csrf", StringComparison.OrdinalIgnoreCase);
 // SECURITY-AUDIT-2026-10 (B3): the global CSRF middleware validates EVERY
 // unsafe method (POST/PUT/PATCH/DELETE) for ALL endpoints — there is no
 // per-endpoint opt-out, by design (login CSRF protection included). The
@@ -672,7 +674,7 @@ app.Use(async (context, next) =>
 
 Sonivo.Api.Observability.ObservabilityEndpoints.MapHealthEndpoints(app);
 
-app.MapGet("/api/auth/csrf", (HttpContext http, IAntiforgery antiforgery) =>
+app.MapGet("/api/v1/auth/csrf", (HttpContext http, IAntiforgery antiforgery) =>
 {
     var tokens = antiforgery.GetAndStoreTokens(http);
     return Results.Ok(new { token = tokens.RequestToken });
@@ -682,7 +684,7 @@ app.MapGet("/api/auth/csrf", (HttpContext http, IAntiforgery antiforgery) =>
 
 Sonivo.Api.Observability.ObservabilityEndpoints.MapClientErrorEndpoints(app);
 
-app.MapPost("/api/auth/register", async (
+app.MapPost("/api/v1/auth/register", async (
     RegisterRequest request,
     UserManager<ApplicationUser> users,
     IEmailSender email,
@@ -733,7 +735,7 @@ app.MapPost("/api/auth/register", async (
         app.Logger.LogWarning(ex, "Verification email could not be sent (best-effort).");
     }
 
-    return Results.Created($"/api/auth/me", new
+    return Results.Created($"/api/v1/auth/me", new
     {
         id = user.Id,
         email = user.Email,
@@ -746,7 +748,7 @@ app.MapPost("/api/auth/register", async (
 .AllowAnonymous()
 .RequireRateLimiting("auth-register");
 
-app.MapPost("/api/auth/login", async (
+app.MapPost("/api/v1/auth/login", async (
     LoginRequest request,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager) =>
@@ -867,7 +869,7 @@ app.MapPost("/api/auth/login", async (
 // so a handle can never collide with a real address. Unknown slug/handle and wrong
 // password return the same 401, and an unknown identifier burns a password hash so
 // the response time does not reveal whether the account exists.
-app.MapPost("/api/auth/login/handle/{slug}", async (
+app.MapPost("/api/v1/auth/login/handle/{slug}", async (
     string slug,
     HandleLoginRequest request,
     UserManager<ApplicationUser> users,
@@ -952,7 +954,7 @@ app.MapPost("/api/auth/login/handle/{slug}", async (
 .RequireRateLimiting("auth-login-handle");
 
 
-app.MapGet("/api/auth/me", async (ClaimsPrincipal principal, UserManager<ApplicationUser> users) =>
+app.MapGet("/api/v1/auth/me", async (ClaimsPrincipal principal, UserManager<ApplicationUser> users) =>
 {
     if (principal.Identity?.IsAuthenticated != true)
     {
@@ -970,7 +972,7 @@ app.MapGet("/api/auth/me", async (ClaimsPrincipal principal, UserManager<Applica
 .WithName("GetCurrentUser")
 .RequireAuthorization();
 
-app.MapGet("/api/auth/sessions", async (
+app.MapGet("/api/v1/auth/sessions", async (
     ClaimsPrincipal principal,
     HttpContext http,
     UserManager<ApplicationUser> users,
@@ -992,7 +994,7 @@ app.MapGet("/api/auth/sessions", async (
 .WithName("ListIdentitySessions")
 .RequireAuthorization();
 
-app.MapPost("/api/auth/sessions/{sessionKey}/revoke", async (
+app.MapPost("/api/v1/auth/sessions/{sessionKey}/revoke", async (
     string sessionKey,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -1013,7 +1015,7 @@ app.MapPost("/api/auth/sessions/{sessionKey}/revoke", async (
 
 // ADR-0053 addendum: profile display name edit ("Editar perfil"). Cookie + antiforgery
 // (unsafe method, so the global CSRF middleware applies); no AuthZ/session change.
-app.MapPatch("/api/auth/me", async (
+app.MapPatch("/api/v1/auth/me", async (
     UpdateProfileRequest request,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users) =>
@@ -1047,7 +1049,7 @@ app.MapPatch("/api/auth/me", async (
 .RequireAuthorization();
 
 // ADR-0047: a temporary credential must be replaced before any other API call.
-app.MapPost("/api/auth/change-password", async (
+app.MapPost("/api/v1/auth/change-password", async (
     ChangePasswordRequest request,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -1120,7 +1122,7 @@ app.MapPost("/api/auth/change-password", async (
 .RequireAuthorization()
 .RequireRateLimiting("auth-change-password");
 
-app.MapPost("/api/auth/logout", async (
+app.MapPost("/api/v1/auth/logout", async (
     ClaimsPrincipal principal,
     HttpContext http,
     UserManager<ApplicationUser> users,
@@ -1151,7 +1153,7 @@ app.MapPost("/api/auth/logout", async (
 
 // T-AU-01 (Q-AU-2): single-use expiring DataProtection tokens via UserManager.
 // Invalid/expired/unknown → 400 with the frozen Spanish copy.
-app.MapPost("/api/auth/confirm-email", async (
+app.MapPost("/api/v1/auth/confirm-email", async (
     ConfirmEmailRequest request,
     UserManager<ApplicationUser> users) =>
 {
@@ -1192,7 +1194,7 @@ app.MapPost("/api/auth/confirm-email", async (
 
 // T-AU-01 (Q-AU-2): ALWAYS 202 — silent for unknown/already-confirmed emails
 // (no oracle), per-email 60 s cooldown, best-effort mail (no mailed flag).
-app.MapPost("/api/auth/resend-confirmation", async (
+app.MapPost("/api/v1/auth/resend-confirmation", async (
     ResendConfirmationRequest request,
     UserManager<ApplicationUser> users,
     IEmailSender email,
@@ -1212,7 +1214,7 @@ app.MapPost("/api/auth/resend-confirmation", async (
         }
     }
 
-    return Results.Accepted("/api/auth/resend-confirmation", new { accepted = true });
+    return Results.Accepted("/api/v1/auth/resend-confirmation", new { accepted = true });
 })
 .WithName("ResendConfirmation")
 .AllowAnonymous()
@@ -1221,7 +1223,7 @@ app.MapPost("/api/auth/resend-confirmation", async (
 // T-AU-01 (Q-AU-2): ALWAYS 202 — silent for unknown emails (no oracle),
 // best-effort mail (no mailed flag). L4 (SECURITY-AUDIT-2026-09): per-email
 // 60 s cooldown (distinct "forgot:" namespace so it never blocks resend).
-app.MapPost("/api/auth/forgot-password", async (
+app.MapPost("/api/v1/auth/forgot-password", async (
     ForgotPasswordRequest request,
     UserManager<ApplicationUser> users,
     IEmailSender email,
@@ -1241,7 +1243,7 @@ app.MapPost("/api/auth/forgot-password", async (
         }
     }
 
-    return Results.Accepted("/api/auth/forgot-password", new { accepted = true });
+    return Results.Accepted("/api/v1/auth/forgot-password", new { accepted = true });
 })
 .WithName("ForgotPassword")
 .AllowAnonymous()
@@ -1249,7 +1251,7 @@ app.MapPost("/api/auth/forgot-password", async (
 
 // T-AU-01 (Q-AU-2): single-use reset via security-stamp rotation.
 // Invalid/expired/unknown → 400 with the frozen Spanish copy.
-app.MapPost("/api/auth/reset-password", async (
+app.MapPost("/api/v1/auth/reset-password", async (
     ResetPasswordRequest request,
     UserManager<ApplicationUser> users,
     IAccountAuditStore audit,
@@ -1343,7 +1345,7 @@ static string BuildAuthenticatorUri(string issuer, string account, string key) =
         Uri.EscapeDataString(account),
         key);
 
-app.MapGet("/api/auth/2fa/status", async (
+app.MapGet("/api/v1/auth/2fa/status", async (
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users) =>
 {
@@ -1362,7 +1364,7 @@ app.MapGet("/api/auth/2fa/status", async (
 .WithName("TwoFactorStatus")
 .RequireAuthorization();
 
-app.MapPost("/api/auth/2fa/enroll-start", async (
+app.MapPost("/api/v1/auth/2fa/enroll-start", async (
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users) =>
 {
@@ -1400,7 +1402,7 @@ app.MapPost("/api/auth/2fa/enroll-start", async (
 .RequireAuthorization()
 .RequireRateLimiting("auth-2fa-manage");
 
-app.MapPost("/api/auth/2fa/enroll-verify", async (
+app.MapPost("/api/v1/auth/2fa/enroll-verify", async (
     TwoFactorCodeRequest request,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users) =>
@@ -1440,7 +1442,7 @@ app.MapPost("/api/auth/2fa/enroll-verify", async (
 .RequireAuthorization()
 .RequireRateLimiting("auth-2fa-manage");
 
-app.MapPost("/api/auth/2fa/disable", async (
+app.MapPost("/api/v1/auth/2fa/disable", async (
     DisableTwoFactorRequest request,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -1495,7 +1497,7 @@ app.MapPost("/api/auth/2fa/disable", async (
 .RequireAuthorization()
 .RequireRateLimiting("auth-2fa-manage");
 
-app.MapPost("/api/auth/2fa/challenge", async (
+app.MapPost("/api/v1/auth/2fa/challenge", async (
     TwoFactorChallengeRequest request,
     SignInManager<ApplicationUser> signInManager) =>
 {
@@ -1539,7 +1541,7 @@ app.MapPost("/api/auth/2fa/challenge", async (
 .AllowAnonymous()
 .RequireRateLimiting("auth-2fa-challenge");
 
-app.MapPost("/api/auth/2fa/recover", async (
+app.MapPost("/api/v1/auth/2fa/recover", async (
     TwoFactorChallengeRequest request,
     SignInManager<ApplicationUser> signInManager) =>
 {
@@ -1582,7 +1584,7 @@ app.MapPost("/api/auth/2fa/recover", async (
 .AllowAnonymous()
 .RequireRateLimiting("auth-2fa-challenge");
 
-app.MapPost("/api/auth/2fa/recovery-codes/regenerate", async (
+app.MapPost("/api/v1/auth/2fa/recovery-codes/regenerate", async (
     RegenerateRecoveryCodesRequest request,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -1640,7 +1642,7 @@ app.MapPost("/api/auth/2fa/recovery-codes/regenerate", async (
 static string GetRelyingPartyId(HttpContext http, IConfiguration config)
     => PasskeyOrigins.GetRelyingPartyId(http, config);
 
-app.MapGet("/api/auth/passkeys", async (
+app.MapGet("/api/v1/auth/passkeys", async (
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
     SonivoDbContext db) =>
@@ -1681,7 +1683,7 @@ app.MapGet("/api/auth/passkeys", async (
 .WithName("ListPasskeys")
 .RequireAuthorization();
 
-app.MapPost("/api/auth/passkeys/register-start", async (
+app.MapPost("/api/v1/auth/passkeys/register-start", async (
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
     HttpContext http,
@@ -1706,7 +1708,7 @@ app.MapPost("/api/auth/passkeys/register-start", async (
 .RequireAuthorization()
 .RequireRateLimiting("auth-passkeys-manage");
 
-app.MapPost("/api/auth/passkeys/register-finish", async (
+app.MapPost("/api/v1/auth/passkeys/register-finish", async (
     PasskeyRegistrationFinishRequest request,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -1802,7 +1804,7 @@ app.MapPost("/api/auth/passkeys/register-finish", async (
 .RequireAuthorization()
 .RequireRateLimiting("auth-passkeys-manage");
 
-app.MapDelete("/api/auth/passkeys/{id}", async (
+app.MapDelete("/api/v1/auth/passkeys/{id}", async (
     string id,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -1852,7 +1854,7 @@ app.MapDelete("/api/auth/passkeys/{id}", async (
 .RequireAuthorization()
 .RequireRateLimiting("auth-passkeys-manage");
 
-app.MapPost("/api/auth/passkeys/login-start", (
+app.MapPost("/api/v1/auth/passkeys/login-start", (
     HttpContext http,
     IConfiguration config) =>
 {
@@ -1864,7 +1866,7 @@ app.MapPost("/api/auth/passkeys/login-start", (
 .AllowAnonymous()
 .RequireRateLimiting("auth-passkeys-challenge");
 
-app.MapPost("/api/auth/passkeys/login-finish", async (
+app.MapPost("/api/v1/auth/passkeys/login-finish", async (
     PasskeyLoginFinishRequest request,
     UserManager<ApplicationUser> users,
     SignInManager<ApplicationUser> signInManager,
@@ -1963,7 +1965,7 @@ app.MapPost("/api/auth/passkeys/login-finish", async (
 var authTestHook = app.Configuration.GetValue("Auth:EnableTestHook", false);
 if (authTestHook && app.Environment.IsDevelopment())
 {
-    app.MapPost("/api/auth/test/confirm", async (
+    app.MapPost("/api/v1/auth/test/confirm", async (
         TestConfirmRequest request,
         UserManager<ApplicationUser> users) =>
     {
@@ -1995,7 +1997,7 @@ app.MapMobileAuthorizationEndpoints();
 
 app.MapRealtimeEndpoints();
 
-app.MapGet("/api/groups", async (
+app.MapGet("/api/v1/groups", async (
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
     ListMyGroupsHandler handler,
@@ -2014,7 +2016,7 @@ app.MapGet("/api/groups", async (
 .RequireAuthorization();
 
 app.MapSchedulingEndpoints();
-app.MapPost("/api/groups", async (
+app.MapPost("/api/v1/groups", async (
     CreateGroupRequest request,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2031,12 +2033,12 @@ app.MapPost("/api/groups", async (
         new CreateGroupCommand(userId.Value, request.Name ?? string.Empty),
         cancellationToken);
 
-    return Results.Created($"/api/groups/{created.Id}", ApiEndpointHelpers.ToGroupResponse(created));
+    return Results.Created($"/api/v1/groups/{created.Id}", ApiEndpointHelpers.ToGroupResponse(created));
 })
 .WithName("CreateGroup")
 .RequireAuthorization();
 
-app.MapGet("/api/groups/lifecycle", async (
+app.MapGet("/api/v1/groups/lifecycle", async (
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
     GroupLifecycleHandlers handler,
@@ -2049,7 +2051,7 @@ app.MapGet("/api/groups/lifecycle", async (
 .WithName("ListMyGroupLifecycle")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/archive", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/archive", async (
     Guid groupId,
     GroupLifecycleRequest request,
     ClaimsPrincipal principal,
@@ -2065,7 +2067,7 @@ app.MapPost("/api/groups/{groupId:guid}/archive", async (
 .WithName("ArchiveGroup")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/archive/restore", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/archive/restore", async (
     Guid groupId,
     GroupLifecycleRequest request,
     ClaimsPrincipal principal,
@@ -2081,7 +2083,7 @@ app.MapPost("/api/groups/{groupId:guid}/archive/restore", async (
 .WithName("RestoreArchivedGroup")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/trash/restore", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/trash/restore", async (
     Guid groupId,
     GroupLifecycleRequest request,
     ClaimsPrincipal principal,
@@ -2097,7 +2099,7 @@ app.MapPost("/api/groups/{groupId:guid}/trash/restore", async (
 .WithName("RestoreTrashedGroup")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/trash/purge", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/trash/purge", async (
     Guid groupId,
     GroupLifecycleRequest request,
     ClaimsPrincipal principal,
@@ -2114,7 +2116,7 @@ app.MapPost("/api/groups/{groupId:guid}/trash/purge", async (
 .WithName("PurgeTrashedGroup")
 .RequireAuthorization();
 
-app.MapGet("/api/groups/{groupId:guid}", async (
+app.MapGet("/api/v1/groups/{groupId:guid}", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2135,7 +2137,7 @@ app.MapGet("/api/groups/{groupId:guid}", async (
 
 app.MapSongTagEndpoints();
 
-app.MapGet("/api/groups/by-slug/{slug}", async (
+app.MapGet("/api/v1/groups/by-slug/{slug}", async (
     string slug,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2154,7 +2156,7 @@ app.MapGet("/api/groups/by-slug/{slug}", async (
 .WithName("GetGroupBySlug")
 .RequireAuthorization();
 
-app.MapPut("/api/groups/{groupId:guid}/slug", async (
+app.MapPut("/api/v1/groups/{groupId:guid}/slug", async (
     Guid groupId,
     ChangeGroupSlugRequest request,
     ClaimsPrincipal principal,
@@ -2185,7 +2187,7 @@ app.MapPut("/api/groups/{groupId:guid}/slug", async (
 
 // ---------- Per-group white label (ADR-0048). Flag: Features:GroupBranding (default true). ----------
 
-app.MapGet("/api/groups/{groupId:guid}/branding", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/branding", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2216,7 +2218,7 @@ app.MapPlanCatalogAndUsageEndpoints();
 Sonivo.Api.Reports.ReportEndpoints.MapReportEndpoints(app);
 
 // Manual plan management (ADR-0073 placeholder; no payment gateway).
-app.MapPut("/api/groups/{groupId:guid}/plan", async (
+app.MapPut("/api/v1/groups/{groupId:guid}/plan", async (
     Guid groupId,
     UpdateGroupPlanRequest request,
     ClaimsPrincipal principal,
@@ -2240,7 +2242,7 @@ app.MapPut("/api/groups/{groupId:guid}/plan", async (
 
 // ---------- Payments (ADR-0073 §9.13) ----------
 
-app.MapGet("/api/payments/provider", (IPaymentProvider provider) =>
+app.MapGet("/api/v1/payments/provider", (IPaymentProvider provider) =>
         Results.Ok(new
         {
             provider = provider.Kind.ToString().ToLowerInvariant(),
@@ -2323,7 +2325,7 @@ app.MapPost("/api/payments/webhook", async (
 
 // Owner-only hosted checkout. Returns 409 when no gateway is configured so the
 // client falls back to manual/invoice assignment.
-app.MapPost("/api/groups/{groupId:guid}/billing/checkout", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/billing/checkout", async (
     Guid groupId,
     CheckoutRequestDto? request,
     ClaimsPrincipal principal,
@@ -2400,7 +2402,7 @@ app.MapPost("/api/groups/{groupId:guid}/billing/checkout", async (
 .RequireAuthorization()
 .RequireRateLimiting("billing");
 
-app.MapPut("/api/groups/{groupId:guid}/branding", async (
+app.MapPut("/api/v1/groups/{groupId:guid}/branding", async (
     Guid groupId,
     UpdateGroupBrandingRequest request,
     ClaimsPrincipal principal,
@@ -2452,7 +2454,7 @@ app.MapPut("/api/groups/{groupId:guid}/branding", async (
 .WithName("UpdateGroupBranding")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/branding/logo", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/branding/logo", async (
     Guid groupId,
     HttpRequest httpRequest,
     ClaimsPrincipal principal,
@@ -2504,7 +2506,7 @@ app.MapPost("/api/groups/{groupId:guid}/branding/logo", async (
 .RequireRateLimiting("group-upload")
 .WithMetadata(new RequestSizeLimitAttribute(3 * 1024 * 1024));
 
-app.MapGet("/api/groups/{groupId:guid}/branding/logo", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/branding/logo", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2531,7 +2533,7 @@ app.MapGet("/api/groups/{groupId:guid}/branding/logo", async (
 .WithName("GetGroupLogo")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/branding/banner", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/branding/banner", async (
     Guid groupId,
     HttpRequest httpRequest,
     ClaimsPrincipal principal,
@@ -2583,7 +2585,7 @@ app.MapPost("/api/groups/{groupId:guid}/branding/banner", async (
 .RequireRateLimiting("group-upload")
 .WithMetadata(new RequestSizeLimitAttribute(3 * 1024 * 1024));
 
-app.MapGet("/api/groups/{groupId:guid}/branding/banner", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/branding/banner", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2610,7 +2612,7 @@ app.MapGet("/api/groups/{groupId:guid}/branding/banner", async (
 .WithName("GetGroupBanner")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/branding/favicon", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/branding/favicon", async (
     Guid groupId,
     HttpRequest httpRequest,
     ClaimsPrincipal principal,
@@ -2662,7 +2664,7 @@ app.MapPost("/api/groups/{groupId:guid}/branding/favicon", async (
 .RequireRateLimiting("group-upload")
 .WithMetadata(new RequestSizeLimitAttribute(3 * 1024 * 1024));
 
-app.MapGet("/api/groups/{groupId:guid}/branding/favicon", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/branding/favicon", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2690,7 +2692,7 @@ app.MapGet("/api/groups/{groupId:guid}/branding/favicon", async (
 .RequireAuthorization();
 
 // Anonymous, uniform reads for the branded access screen (never leak existence).
-app.MapGet("/api/groups/by-slug/{slug}/branding", async (
+app.MapGet("/api/v1/groups/by-slug/{slug}/branding", async (
     string slug,
     GetPublicBrandingHandler handler,
     IConfiguration configuration,
@@ -2706,7 +2708,7 @@ app.MapGet("/api/groups/by-slug/{slug}/branding", async (
 .WithName("GetPublicGroupBranding")
 .AllowAnonymous();
 
-app.MapGet("/api/groups/by-slug/{slug}/branding/logo", async (
+app.MapGet("/api/v1/groups/by-slug/{slug}/branding/logo", async (
     string slug,
     HttpContext http,
     GetPublicBrandingLogoHandler handler,
@@ -2729,7 +2731,7 @@ app.MapGet("/api/groups/by-slug/{slug}/branding/logo", async (
 .WithName("GetPublicGroupBrandingLogo")
 .AllowAnonymous();
 
-app.MapGet("/api/groups/by-slug/{slug}/branding/banner", async (
+app.MapGet("/api/v1/groups/by-slug/{slug}/branding/banner", async (
     string slug,
     HttpContext http,
     GetPublicBrandingBannerHandler handler,
@@ -2796,7 +2798,7 @@ app.MapGet("/g/{slug}/manifest.webmanifest", async (
 .WithName("GetGroupManifest")
 .AllowAnonymous();
 
-app.MapPatch("/api/groups/{groupId:guid}", async (
+app.MapPatch("/api/v1/groups/{groupId:guid}", async (
     Guid groupId,
     UpdateGroupRequest request,
     ClaimsPrincipal principal,
@@ -2823,7 +2825,7 @@ app.MapPatch("/api/groups/{groupId:guid}", async (
 .WithName("UpdateGroup")
 .RequireAuthorization();
 
-app.MapDelete("/api/groups/{groupId:guid}", async (
+app.MapDelete("/api/v1/groups/{groupId:guid}", async (
     Guid groupId,
     [FromBody] SoftDeleteGroupRequest? request,
     ClaimsPrincipal principal,
@@ -2849,7 +2851,7 @@ app.MapDelete("/api/groups/{groupId:guid}", async (
 .WithName("SoftDeleteGroup")
 .RequireAuthorization();
 
-app.MapGet("/api/groups/{groupId:guid}/members", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/members", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2887,7 +2889,7 @@ app.MapPresenceEndpoints();
 
 app.MapTaskEndpoints();
 // Phase 4.1: roster incl. people without an account behind Features:ManagedAccounts.
-app.MapGet("/api/groups/{groupId:guid}/roster", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/roster", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -2928,7 +2930,7 @@ app.MapGet("/api/groups/{groupId:guid}/roster", async (
 // (the Owner never sees a password); without email → one-use temporary password
 // shown exactly once (never logged). Anti-pre-hijacking: an existing account is
 // never taken over (409) and only accounts created by this group are resettable.
-app.MapPost("/api/groups/{groupId:guid}/roster", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/roster", async (
     Guid groupId,
     CreateRosterMemberRequest request,
     ClaimsPrincipal principal,
@@ -3023,7 +3025,7 @@ app.MapPost("/api/groups/{groupId:guid}/roster", async (
             await transaction.CommitAsync(cancellationToken);
         }
 
-        return Results.Created($"/api/groups/{groupId}/roster/{membership.Id}", new
+        return Results.Created($"/api/v1/groups/{groupId}/roster/{membership.Id}", new
         {
             memberId = membership.Id,
             userId = account?.Id,
@@ -3049,7 +3051,7 @@ app.MapPost("/api/groups/{groupId:guid}/roster", async (
 // Phase 4.1 (F3b): bulk add via CSV. Strict header/row validation, a hard row
 // limit, and a per-row error report. Valid rows are created (with access); each
 // invalid row is reported without aborting the batch.
-app.MapPost("/api/groups/{groupId:guid}/roster/import", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/roster/import", async (
     Guid groupId,
     ImportRosterCsvRequest request,
     ClaimsPrincipal principal,
@@ -3177,7 +3179,7 @@ app.MapPost("/api/groups/{groupId:guid}/roster/import", async (
 .WithMetadata(new RequestSizeLimitAttribute(2 * 1024 * 1024));
 
 
-app.MapPost("/api/groups/{groupId:guid}/roster/{memberId:guid}/reset-access", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/roster/{memberId:guid}/reset-access", async (
     Guid groupId,
     Guid memberId,
     ClaimsPrincipal principal,
@@ -3264,7 +3266,7 @@ app.MapPost("/api/groups/{groupId:guid}/roster/{memberId:guid}/reset-access", as
 
 // Phase 4.1: delete a roster row. A managed account created by this group and used
 // only here is deleted with it; otherwise the managed mark is cleared.
-app.MapDelete("/api/groups/{groupId:guid}/roster/{memberId:guid}", async (
+app.MapDelete("/api/v1/groups/{groupId:guid}/roster/{memberId:guid}", async (
     Guid groupId,
     Guid memberId,
     ClaimsPrincipal principal,
@@ -3364,7 +3366,7 @@ app.MapDelete("/api/groups/{groupId:guid}/roster/{memberId:guid}", async (
 
 // Phase 4.1 GDPR-style group export (Owner only): roster + repertoire as a
 // downloadable JSON document. No binaries, no cross-group data.
-app.MapGet("/api/groups/{groupId:guid}/export", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/export", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -3387,7 +3389,7 @@ app.MapGet("/api/groups/{groupId:guid}/export", async (
 .RequireRateLimiting("export");
 
 // Phase 4.1 GDPR-style own-data export: profile + memberships + account audit.
-app.MapGet("/api/auth/export", async (
+app.MapGet("/api/v1/auth/export", async (
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
     ExportOwnDataHandler handler,
@@ -3420,7 +3422,7 @@ app.MapGet("/api/auth/export", async (
 .RequireRateLimiting("export");
 
 
-app.MapDelete("/api/groups/{groupId:guid}/members/{targetUserId:guid}", async (
+app.MapDelete("/api/v1/groups/{groupId:guid}/members/{targetUserId:guid}", async (
     Guid groupId,
     Guid targetUserId,
     ClaimsPrincipal principal,
@@ -3445,7 +3447,7 @@ app.MapDelete("/api/groups/{groupId:guid}/members/{targetUserId:guid}", async (
 .WithName("RemoveGroupMember")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/members/{targetUserId:guid}/role", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/members/{targetUserId:guid}/role", async (
     Guid groupId,
     Guid targetUserId,
     ChangeMemberRoleRequest request,
@@ -3494,7 +3496,7 @@ app.MapPost("/api/groups/{groupId:guid}/members/{targetUserId:guid}/role", async
 .WithName("ChangeGroupMemberRole")
 .RequireAuthorization();
 
-app.MapPut("/api/groups/{groupId:guid}/members/{targetUserId:guid}/access", async (
+app.MapPut("/api/v1/groups/{groupId:guid}/members/{targetUserId:guid}/access", async (
     Guid groupId,
     Guid targetUserId,
     SetMemberAccessRequest request,
@@ -3563,7 +3565,7 @@ app.MapPut("/api/groups/{groupId:guid}/members/{targetUserId:guid}/access", asyn
 .RequireAuthorization();
 
 // ADR-0051: Owner or Manager sets a member's descriptive musical role.
-app.MapPut("/api/groups/{groupId:guid}/members/{targetUserId:guid}/musical-role", async (
+app.MapPut("/api/v1/groups/{groupId:guid}/members/{targetUserId:guid}/musical-role", async (
     Guid groupId,
     Guid targetUserId,
     SetMusicalRoleRequest request,
@@ -3587,7 +3589,7 @@ app.MapPut("/api/groups/{groupId:guid}/members/{targetUserId:guid}/musical-role"
 .RequireAuthorization();
 
 // Member profile: Owner or Manager sets the free-text description (descriptive only).
-app.MapPut("/api/groups/{groupId:guid}/members/{targetUserId:guid}/description", async (
+app.MapPut("/api/v1/groups/{groupId:guid}/members/{targetUserId:guid}/description", async (
     Guid groupId,
     Guid targetUserId,
     SetMemberDescriptionRequest request,
@@ -3611,7 +3613,7 @@ app.MapPut("/api/groups/{groupId:guid}/members/{targetUserId:guid}/description",
 .RequireAuthorization();
 
 // ADR-0051: per-group audit log (ids + short action metadata). Owner only.
-app.MapGet("/api/groups/{groupId:guid}/audit", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/audit", async (
     Guid groupId,
     string? action,
     Guid? actorUserId,
@@ -3652,7 +3654,7 @@ app.MapGet("/api/groups/{groupId:guid}/audit", async (
 .RequireAuthorization();
 
 // ADR-0047/0077: the signed-in user's own account audit (security events).
-app.MapGet("/api/account/audit", async (
+app.MapGet("/api/v1/account/audit", async (
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
     IAccountAuditStore audit,
@@ -3713,7 +3715,7 @@ static async Task<bool> CanAsync(
     }
 }
 
-app.MapGet("/api/groups/{groupId:guid}/roles", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/roles", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -3746,7 +3748,7 @@ app.MapGet("/api/groups/{groupId:guid}/roles", async (
 .WithName("ListGroupRoles")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/roles", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/roles", async (
     Guid groupId,
     CreateGroupRoleRequest request,
     ClaimsPrincipal principal,
@@ -3807,7 +3809,7 @@ app.MapPost("/api/groups/{groupId:guid}/roles", async (
             metadata: $"roleId={created.Id:D}"),
         cancellationToken);
     await roles.SaveChangesAsync(cancellationToken);
-    return Results.Created($"/api/groups/{groupId}/roles/{created.Id}", new
+    return Results.Created($"/api/v1/groups/{groupId}/roles/{created.Id}", new
     {
         id = created.Id,
         name = created.Name,
@@ -3821,7 +3823,7 @@ app.MapPost("/api/groups/{groupId:guid}/roles", async (
 .WithName("CreateGroupRole")
 .RequireAuthorization();
 
-app.MapPatch("/api/groups/{groupId:guid}/roles/{roleId:guid}", async (
+app.MapPatch("/api/v1/groups/{groupId:guid}/roles/{roleId:guid}", async (
     Guid groupId,
     Guid roleId,
     UpdateGroupRoleRequest request,
@@ -3915,7 +3917,7 @@ app.MapPatch("/api/groups/{groupId:guid}/roles/{roleId:guid}", async (
 .WithName("UpdateGroupRole")
 .RequireAuthorization();
 
-app.MapDelete("/api/groups/{groupId:guid}/roles/{roleId:guid}", async (
+app.MapDelete("/api/v1/groups/{groupId:guid}/roles/{roleId:guid}", async (
     Guid groupId,
     Guid roleId,
     ClaimsPrincipal principal,
@@ -3970,7 +3972,7 @@ app.MapDelete("/api/groups/{groupId:guid}/roles/{roleId:guid}", async (
 .WithName("DeleteGroupRole")
 .RequireAuthorization();
 
-app.MapPut("/api/groups/{groupId:guid}/members/{targetUserId:guid}/group-role", async (
+app.MapPut("/api/v1/groups/{groupId:guid}/members/{targetUserId:guid}/group-role", async (
     Guid groupId,
     Guid targetUserId,
     SetMemberGroupRoleRequest request,
@@ -4059,7 +4061,7 @@ static NotificationScope ParseNotificationScope(string? scope) =>
         ? NotificationScope.Group
         : NotificationScope.Account;
 
-app.MapGet("/api/notifications", async (
+app.MapGet("/api/v1/notifications", async (
     string? scope,
     Guid? groupId,
     ClaimsPrincipal principal,
@@ -4107,7 +4109,7 @@ app.MapGet("/api/notifications", async (
 .WithName("ListNotifications")
 .RequireAuthorization();
 
-app.MapPost("/api/notifications/{notificationId:guid}/read", async (
+app.MapPost("/api/v1/notifications/{notificationId:guid}/read", async (
     Guid notificationId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -4134,7 +4136,7 @@ app.MapPost("/api/notifications/{notificationId:guid}/read", async (
 .WithName("MarkNotificationRead")
 .RequireAuthorization();
 
-app.MapPost("/api/notifications/read-all", async (
+app.MapPost("/api/v1/notifications/read-all", async (
     string? scope,
     Guid? groupId,
     ClaimsPrincipal principal,
@@ -4163,7 +4165,7 @@ app.MapPost("/api/notifications/read-all", async (
 .WithName("MarkAllNotificationsRead")
 .RequireAuthorization();
 
-app.MapGet("/api/groups/{groupId:guid}/notification-preferences", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/notification-preferences", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -4186,7 +4188,7 @@ app.MapGet("/api/groups/{groupId:guid}/notification-preferences", async (
 .WithName("GetGroupNotificationPreferences")
 .RequireAuthorization();
 
-app.MapPut("/api/groups/{groupId:guid}/notification-preferences", async (
+app.MapPut("/api/v1/groups/{groupId:guid}/notification-preferences", async (
     Guid groupId,
     UpdateGroupNotificationPreferencesRequest request,
     ClaimsPrincipal principal,
@@ -4224,7 +4226,7 @@ app.MapPut("/api/groups/{groupId:guid}/notification-preferences", async (
 .WithName("UpdateGroupNotificationPreferences")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/leave", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/leave", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -4246,7 +4248,7 @@ app.MapPost("/api/groups/{groupId:guid}/leave", async (
 .WithName("LeaveGroup")
 .RequireAuthorization();
 
-app.MapPost("/api/groups/{groupId:guid}/invitations", async (
+app.MapPost("/api/v1/groups/{groupId:guid}/invitations", async (
     Guid groupId,
     CreateInvitationRequest? request,
     ClaimsPrincipal principal,
@@ -4273,13 +4275,13 @@ app.MapPost("/api/groups/{groupId:guid}/invitations", async (
     await audit.SaveChangesAsync(cancellationToken);
 
     return Results.Created(
-        $"/api/groups/{groupId}/invitations/{created.Id}",
+        $"/api/v1/groups/{groupId}/invitations/{created.Id}",
         ApiEndpointHelpers.ToInvitationCreatedResponse(created));
 })
 .WithName("CreateInvitation")
 .RequireAuthorization();
 
-app.MapGet("/api/groups/{groupId:guid}/invitations", async (
+app.MapGet("/api/v1/groups/{groupId:guid}/invitations", async (
     Guid groupId,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,
@@ -4306,7 +4308,7 @@ app.MapGet("/api/groups/{groupId:guid}/invitations", async (
 .WithName("ListGroupInvitations")
 .RequireAuthorization();
 
-app.MapDelete("/api/groups/{groupId:guid}/invitations/{invitationId:guid}", async (
+app.MapDelete("/api/v1/groups/{groupId:guid}/invitations/{invitationId:guid}", async (
     Guid groupId,
     Guid invitationId,
     ClaimsPrincipal principal,
@@ -4336,7 +4338,7 @@ app.MapDelete("/api/groups/{groupId:guid}/invitations/{invitationId:guid}", asyn
 .WithName("RevokeGroupInvitation")
 .RequireAuthorization();
 
-app.MapPost("/api/invitations/{token}/accept", async (
+app.MapPost("/api/v1/invitations/{token}/accept", async (
     string token,
     ClaimsPrincipal principal,
     UserManager<ApplicationUser> users,

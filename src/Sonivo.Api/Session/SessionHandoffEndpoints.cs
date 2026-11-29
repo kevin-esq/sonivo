@@ -25,12 +25,12 @@ public static class SessionHandoffEndpoints
 
     public static IEndpointRouteBuilder MapSessionHandoffEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/api/session/handoff/start", StartAsync)
+        app.MapPost("/api/v1/session/handoff/start", StartAsync)
             .WithName("SessionHandoffStart")
             .RequireAuthorization()
             .RequireRateLimiting("session-handoff");
 
-        app.MapPost("/api/session/handoff/redeem", RedeemAsync)
+        app.MapPost("/api/v1/session/handoff/redeem", RedeemAsync)
             .WithName("SessionHandoffRedeem")
             .AllowAnonymous()
             .RequireRateLimiting("session-handoff");

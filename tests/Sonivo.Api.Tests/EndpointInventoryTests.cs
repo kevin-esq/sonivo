@@ -47,7 +47,8 @@ public sealed class EndpointInventoryTests : IClassFixture<SonivoApiFactory>
 
         Assert.Contains(endpoints, endpoint => endpoint.RoutePattern.RawText == "/api/health");
         Assert.Contains(endpoints, endpoint => endpoint.RoutePattern.RawText == "/api/health/ready");
-        Assert.Contains(endpoints, endpoint => endpoint.RoutePattern.RawText == "/api/client-errors");
+        Assert.Contains(endpoints, endpoint => endpoint.RoutePattern.RawText == "/api/v1/client-errors");
+        Assert.Contains(endpoints, endpoint => endpoint.RoutePattern.RawText == "/api/v1/auth/me");
         Assert.Contains(endpoints, endpoint => endpoint.RoutePattern.RawText == "/hubs/practiceroom");
         Assert.Contains(endpoints, endpoint => endpoint.RoutePattern.RawText == "/hubs/group");
         Assert.Contains(endpoints, endpoint => endpoint.RoutePattern.RawText == "/hubs/notifications");
@@ -61,6 +62,7 @@ public sealed class EndpointInventoryTests : IClassFixture<SonivoApiFactory>
             .ToArray();
         Assert.Contains(nonDevelopmentEndpoints, endpoint => endpoint.RoutePattern.RawText == "/api/{**path}");
         Assert.Contains(nonDevelopmentEndpoints, endpoint => endpoint.RoutePattern.RawText == "{*path:nonfile}");
+        Assert.Contains(nonDevelopmentEndpoints, endpoint => endpoint.RoutePattern.RawText == "/openapi/{documentName}.json");
     }
 
     // This inventory does not exercise CSRF, pipeline order, RLS, SignalR origin checks, or HTTP behavior.

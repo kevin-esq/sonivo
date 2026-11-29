@@ -11,12 +11,12 @@ internal static class PlanCatalogEndpoints
 {
     public static void MapPlanCatalogAndUsageEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapGet("/api/plans", (GetPlanCatalogHandler handler) =>
+        endpoints.MapGet("/api/v1/plans", (GetPlanCatalogHandler handler) =>
                 Results.Ok(ApiEndpointHelpers.ToPlanCatalogResponse(handler.Handle())))
             .WithName("GetPlanCatalog")
             .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/usage", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/usage", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,

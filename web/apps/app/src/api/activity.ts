@@ -13,12 +13,12 @@ export type UpcomingActivity = {
 
 /** Upcoming events across every group the caller belongs to (ADR-0053). */
 export async function listUpcomingActivity(): Promise<UpcomingActivity[]> {
-  return apiRequest<UpcomingActivity[]>('/api/activity/upcoming')
+  return apiRequest<UpcomingActivity[]>('/api/v1/activity/upcoming')
 }
 
 /** Read-only general calendar: events across the caller's groups in a date range. */
 export async function listCalendarEvents(from: string, to: string): Promise<UpcomingActivity[]> {
   return apiRequest<UpcomingActivity[]>(
-    `/api/activity/calendar?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+    `/api/v1/activity/calendar?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
   )
 }

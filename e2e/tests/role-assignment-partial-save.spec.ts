@@ -65,7 +65,7 @@ test('bulk role assignment keeps successful changes when a later save fails', as
 
   let assignmentRequests = 0
   await page.route(
-    new RegExp(`/api/groups/${groupId}/members/[^/]+/group-role$`),
+    new RegExp(`/api/v1/groups/${groupId}/members/[^/]+/group-role$`),
     async (route) => {
       assignmentRequests += 1
       if (assignmentRequests === 2) {

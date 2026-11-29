@@ -13,7 +13,7 @@ internal static class TaskEndpoints
     internal static void MapTaskEndpoints(this WebApplication endpoints)
     {
         // ADR-0055 W-G: group tasks (Manager/Owner write, Member read, non-member 404).
-        endpoints.MapGet("/api/groups/{groupId:guid}/tasks", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/tasks", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -32,7 +32,7 @@ internal static class TaskEndpoints
         .WithName("ListGroupTasks")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/groups/{groupId:guid}/tasks", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/tasks", async (
             Guid groupId,
             CreateTaskRequest request,
             ClaimsPrincipal principal,
@@ -74,12 +74,12 @@ internal static class TaskEndpoints
                 }
             }
 
-            return Results.Created($"/api/groups/{groupId}/tasks/{created.Id}", ToTaskResponse(created));
+            return Results.Created($"/api/v1/groups/{groupId}/tasks/{created.Id}", ToTaskResponse(created));
         })
         .WithName("CreateGroupTask")
         .RequireAuthorization();
 
-        endpoints.MapPatch("/api/groups/{groupId:guid}/tasks/{taskId:guid}", async (
+        endpoints.MapPatch("/api/v1/groups/{groupId:guid}/tasks/{taskId:guid}", async (
             Guid groupId,
             Guid taskId,
             UpdateTaskRequest request,
@@ -102,7 +102,7 @@ internal static class TaskEndpoints
         .WithName("UpdateGroupTask")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/groups/{groupId:guid}/tasks/{taskId:guid}/status", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/tasks/{taskId:guid}/status", async (
             Guid groupId,
             Guid taskId,
             SetTaskStatusRequest request,
@@ -125,7 +125,7 @@ internal static class TaskEndpoints
         .WithName("SetGroupTaskStatus")
         .RequireAuthorization();
 
-        endpoints.MapDelete("/api/groups/{groupId:guid}/tasks/{taskId:guid}", async (
+        endpoints.MapDelete("/api/v1/groups/{groupId:guid}/tasks/{taskId:guid}", async (
             Guid groupId,
             Guid taskId,
             [FromBody] DeleteTaskRequest? request,

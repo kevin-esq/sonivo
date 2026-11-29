@@ -53,11 +53,11 @@ public static class GoogleAuthSetup
         var testHook = app.Configuration.GetValue("Authentication:Google:EnableTestHook", false)
             && app.Environment.IsDevelopment();
 
-        app.MapGet("/api/auth/providers", () => Results.Ok(new { google = googleConfigured }))
+        app.MapGet("/api/v1/auth/providers", () => Results.Ok(new { google = googleConfigured }))
             .WithName("AuthProviders")
             .AllowAnonymous();
 
-        app.MapGet("/api/auth/google", (
+        app.MapGet("/api/v1/auth/google", (
             HttpContext http,
             SignInManager<ApplicationUser> signInManager,
             [FromQuery] string? next) =>
@@ -126,7 +126,7 @@ public static class GoogleAuthSetup
 
         if (testHook)
         {
-            app.MapPost("/api/auth/google/test-callback", async (
+            app.MapPost("/api/v1/auth/google/test-callback", async (
                 TestGoogleCallbackRequest request,
                 SignInManager<ApplicationUser> signInManager,
                 UserManager<ApplicationUser> users,

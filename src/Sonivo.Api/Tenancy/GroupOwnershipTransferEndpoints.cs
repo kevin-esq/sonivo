@@ -10,7 +10,7 @@ internal static class GroupOwnershipTransferEndpoints
 
     public static void MapGroupOwnershipTransferEndpoints(this WebApplication app)
     {
-        var routes = app.MapGroup("/api/groups/{groupId:guid}/ownership-transfer")
+        var routes = app.MapGroup("/api/v1/groups/{groupId:guid}/ownership-transfer")
             .RequireAuthorization().WithTags("Group ownership");
 
         routes.MapGet("", async (Guid groupId, ClaimsPrincipal principal,

@@ -15,7 +15,7 @@ test('group calendar feed is offered when notifications are on', async ({ page, 
 
   const feed = page.getByTestId('events-calendar-feed')
   await expect(feed).toBeVisible()
-  await expect(feed).toHaveAttribute('href', /\/api\/groups\/[0-9a-f-]+\/calendar\.ics$/)
+  await expect(feed).toHaveAttribute('href', /\/api\/v1\/groups\/[0-9a-f-]+\/calendar\.ics$/)
 })
 
 test('group settings downloads an authenticated iCalendar file', async ({ page, request }) => {

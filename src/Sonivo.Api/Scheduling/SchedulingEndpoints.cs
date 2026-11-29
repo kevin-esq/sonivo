@@ -11,7 +11,7 @@ internal static class SchedulingEndpoints
     internal static void MapSchedulingEndpoints(this WebApplication endpoints)
     {
         // ADR-0053: upcoming events across the caller's groups (Inicio dashboard).
-        endpoints.MapGet("/api/activity/upcoming", async (
+        endpoints.MapGet("/api/v1/activity/upcoming", async (
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
             ListUpcomingActivityHandler handler,
@@ -30,7 +30,7 @@ internal static class SchedulingEndpoints
         .RequireAuthorization();
 
         // ADR-0053 addendum: general calendar across the caller's groups (read-only).
-        endpoints.MapGet("/api/activity/calendar", async (
+        endpoints.MapGet("/api/v1/activity/calendar", async (
             string? from,
             string? to,
             ClaimsPrincipal principal,

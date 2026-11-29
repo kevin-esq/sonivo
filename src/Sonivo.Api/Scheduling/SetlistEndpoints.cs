@@ -9,7 +9,7 @@ internal static class SetlistEndpoints
 {
     internal static void MapSetlistEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapGet("/api/groups/{groupId:guid}/setlists", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/setlists", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -28,7 +28,7 @@ internal static class SetlistEndpoints
         .WithName("ListSetlists")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/groups/{groupId:guid}/setlists", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/setlists", async (
             Guid groupId,
             CreateSetlistRequest request,
             ClaimsPrincipal principal,
@@ -46,12 +46,12 @@ internal static class SetlistEndpoints
                 new CreateSetlistCommand(userId.Value, groupId, request.Name ?? string.Empty),
                 cancellationToken);
 
-            return Results.Created($"/api/groups/{groupId}/setlists/{created.Id}", ApiEndpointHelpers.ToSetlistDetailResponse(created));
+            return Results.Created($"/api/v1/groups/{groupId}/setlists/{created.Id}", ApiEndpointHelpers.ToSetlistDetailResponse(created));
         })
         .WithName("CreateSetlist")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/setlists/{setlistId:guid}", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/setlists/{setlistId:guid}", async (
             Guid groupId,
             Guid setlistId,
             ClaimsPrincipal principal,
@@ -71,7 +71,7 @@ internal static class SetlistEndpoints
         .WithName("GetSetlist")
         .RequireAuthorization();
 
-        endpoints.MapPatch("/api/groups/{groupId:guid}/setlists/{setlistId:guid}", async (
+        endpoints.MapPatch("/api/v1/groups/{groupId:guid}/setlists/{setlistId:guid}", async (
             Guid groupId,
             Guid setlistId,
             UpdateSetlistRequest request,
@@ -100,7 +100,7 @@ internal static class SetlistEndpoints
         .WithName("UpdateSetlist")
         .RequireAuthorization();
 
-        endpoints.MapPut("/api/groups/{groupId:guid}/setlists/{setlistId:guid}/items", async (
+        endpoints.MapPut("/api/v1/groups/{groupId:guid}/setlists/{setlistId:guid}/items", async (
             Guid groupId,
             Guid setlistId,
             ReplaceSetlistItemsRequest request,

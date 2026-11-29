@@ -25,7 +25,7 @@ export type SongDetail = SongListItem & {
 }
 
 export function songCoverImageUrl(groupId: string, songId: string, version?: number): string {
-  const path = `/api/groups/${encodeURIComponent(groupId)}/songs/${encodeURIComponent(songId)}/cover`
+  const path = `/api/v1/groups/${encodeURIComponent(groupId)}/songs/${encodeURIComponent(songId)}/cover`
   return version == null ? path : `${path}?v=${version}`
 }
 
@@ -62,12 +62,12 @@ export async function searchSongs(
     page: String(input.page),
     pageSize: String(input.pageSize),
   })
-  return apiRequest<SongCatalogPage>(`/api/groups/${encodeURIComponent(groupId)}/songs?${params}`)
+  return apiRequest<SongCatalogPage>(`/api/v1/groups/${encodeURIComponent(groupId)}/songs?${params}`)
 }
 
 export async function setSongFavorite(groupId: string, songId: string, favorite: boolean): Promise<void> {
   await apiRequest<void>(
-    `/api/groups/${encodeURIComponent(groupId)}/songs/${encodeURIComponent(songId)}/favorite`,
+    `/api/v1/groups/${encodeURIComponent(groupId)}/songs/${encodeURIComponent(songId)}/favorite`,
     { method: favorite ? 'PUT' : 'DELETE' },
   )
 }
@@ -87,7 +87,7 @@ export type ArrangementListItem = {
 export async function setDefaultArrangement(
   groupId: string, songId: string, arrangementId: string, expectedVersion: number,
 ): Promise<SongDetail> {
-  return apiRequest<SongDetail>(`/api/groups/${encodeURIComponent(groupId)}/songs/${encodeURIComponent(songId)}/default-arrangement`, {
+  return apiRequest<SongDetail>(`/api/v1/groups/${encodeURIComponent(groupId)}/songs/${encodeURIComponent(songId)}/default-arrangement`, {
     method: 'PUT',
     body: { arrangementId, expectedVersion },
   })
@@ -106,7 +106,7 @@ export type ArrangementDetail = ArrangementListItem & {
 }
 
 export async function listSongs(groupId: string): Promise<SongListItem[]> {
-  return apiRequest<SongListItem[]>(`/api/groups/${groupId}/songs`)
+  return apiRequest<SongListItem[]>(`/api/v1/groups/${groupId}/songs`)
 }
 
 export async function createSong(
@@ -122,14 +122,14 @@ export async function createSong(
     tags?: string[]
   },
 ): Promise<SongDetail> {
-  return apiRequest<SongDetail>(`/api/groups/${groupId}/songs`, {
+  return apiRequest<SongDetail>(`/api/v1/groups/${groupId}/songs`, {
     method: 'POST',
     body: input,
   })
 }
 
 export async function getSong(groupId: string, songId: string): Promise<SongDetail> {
-  return apiRequest<SongDetail>(`/api/groups/${groupId}/songs/${songId}`)
+  return apiRequest<SongDetail>(`/api/v1/groups/${groupId}/songs/${songId}`)
 }
 
 export async function updateSong(
@@ -148,7 +148,7 @@ export async function updateSong(
     tags?: string[]
   },
 ): Promise<SongDetail> {
-  return apiRequest<SongDetail>(`/api/groups/${groupId}/songs/${songId}`, {
+  return apiRequest<SongDetail>(`/api/v1/groups/${groupId}/songs/${songId}`, {
     method: 'PATCH',
     body: input,
   })
@@ -159,7 +159,7 @@ export async function deleteSong(
   songId: string,
   expectedVersion: number,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/songs/${songId}`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/songs/${songId}`, {
     method: 'DELETE',
     body: { expectedVersion },
   })
@@ -170,7 +170,7 @@ export async function listArrangements(
   songId: string,
 ): Promise<ArrangementListItem[]> {
   return apiRequest<ArrangementListItem[]>(
-    `/api/groups/${groupId}/songs/${songId}/arrangements`,
+    `/api/v1/groups/${groupId}/songs/${songId}/arrangements`,
   )
 }
 
@@ -189,7 +189,7 @@ export async function createArrangement(
   },
 ): Promise<ArrangementDetail> {
   return apiRequest<ArrangementDetail>(
-    `/api/groups/${groupId}/songs/${songId}/arrangements`,
+    `/api/v1/groups/${groupId}/songs/${songId}/arrangements`,
     { method: 'POST', body: input },
   )
 }
@@ -199,7 +199,7 @@ export async function getArrangement(
   arrangementId: string,
 ): Promise<ArrangementDetail> {
   return apiRequest<ArrangementDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}`,
   )
 }
 
@@ -209,7 +209,7 @@ export async function convertChordSheetToChordPro(
   text: string,
 ): Promise<string> {
   const result = await apiRequest<{ chords: string }>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/chordpro/convert`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/chordpro/convert`,
     { method: 'POST', body: { text } },
   )
   return result.chords
@@ -236,7 +236,7 @@ export type LrcPreview = {
 export type LyricsLookupCandidate = { source: string; recordId: number; title: string; artist: string; album: string | null; duration: number; content: string }
 
 export function lookupArrangementLyrics(groupId: string, arrangementId: string, input: { title: string; artist?: string; album?: string }): Promise<LyricsLookupCandidate[]> {
-  return apiRequest<LyricsLookupCandidate[]>(`/api/groups/${groupId}/arrangements/${arrangementId}/lyrics/lookup`, { method: 'POST', body: input })
+  return apiRequest<LyricsLookupCandidate[]>(`/api/v1/groups/${groupId}/arrangements/${arrangementId}/lyrics/lookup`, { method: 'POST', body: input })
 }
 
 /** Preview only: the API never persists on import (ADR-0050). */
@@ -246,7 +246,7 @@ export async function importArrangementLrc(
   input: { content?: string; contentBase64?: string; offsetMs?: number },
 ): Promise<LrcPreview> {
   return apiRequest<LrcPreview>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/lyrics/import-lrc`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/lyrics/import-lrc`,
     { method: 'POST', body: input },
   )
 }
@@ -257,7 +257,7 @@ export async function exportArrangementLrc(
   arrangementId: string,
 ): Promise<string> {
   const response = await fetch(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/lyrics/export.lrc`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/lyrics/export.lrc`,
     { credentials: 'include' },
   )
   if (!response.ok) {
@@ -267,7 +267,7 @@ export async function exportArrangementLrc(
 }
 
 export async function exportArrangementLyricsDocument(groupId: string, arrangementId: string, format: 'ttml' | 'cho'): Promise<string> {
-  const response = await fetch(`/api/groups/${groupId}/arrangements/${arrangementId}/lyrics/export.${format}`, { credentials: 'include' })
+  const response = await fetch(`/api/v1/groups/${groupId}/arrangements/${arrangementId}/lyrics/export.${format}`, { credentials: 'include' })
   if (!response.ok) throw new ApiError(`Lyrics export failed (${response.status})`, response.status)
   return response.text()
 }
@@ -291,7 +291,7 @@ export async function updateArrangement(
   },
 ): Promise<ArrangementDetail> {
   return apiRequest<ArrangementDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}`,
     { method: 'PATCH', body: input },
   )
 }
@@ -301,7 +301,7 @@ export async function deleteArrangement(
   arrangementId: string,
   expectedVersion: number,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/arrangements/${arrangementId}`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/arrangements/${arrangementId}`, {
     method: 'DELETE',
     body: { expectedVersion },
   })

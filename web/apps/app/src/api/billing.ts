@@ -6,7 +6,7 @@ export type PaymentProviderStatus = {
 }
 
 export async function getPaymentProviderStatus(): Promise<PaymentProviderStatus> {
-  return apiRequest<PaymentProviderStatus>('/api/payments/provider')
+  return apiRequest<PaymentProviderStatus>('/api/v1/payments/provider')
 }
 
 export async function updateGroupPlan(
@@ -14,14 +14,14 @@ export async function updateGroupPlan(
   action: 'assign' | 'trial' | 'schedule' | 'apply' | 'read_only',
   planId?: string,
 ): Promise<void> {
-  await apiRequest(`/api/groups/${encodeURIComponent(groupId)}/plan`, {
+  await apiRequest(`/api/v1/groups/${encodeURIComponent(groupId)}/plan`, {
     method: 'PUT',
     body: { action, planId },
   })
 }
 
 export async function startGroupCheckout(groupId: string, planId: string, interval = 'month', extraGroups = 0, operationId = crypto.randomUUID(), recurringConsent = false): Promise<string> {
-  const result = await apiRequest<{ url: string }>(`/api/groups/${encodeURIComponent(groupId)}/billing/checkout`, {
+  const result = await apiRequest<{ url: string }>(`/api/v1/groups/${encodeURIComponent(groupId)}/billing/checkout`, {
     method: 'POST',
     body: {
       planId,
@@ -44,9 +44,9 @@ export type BillingSummary = {
   hasSubscription: boolean; canStartTrial: boolean; temporaryAccessEndsAt: string | null
   dataRetentionEndsAt?: string | null
 }
-export const getBillingOrganizations = () => apiRequest<BillingSummary[]>('/api/billing/organizations')
+export const getBillingOrganizations = () => apiRequest<BillingSummary[]>('/api/v1/billing/organizations')
 export const startAccountTrial = (planId: string) => apiRequest<BillingSummary>(
-  '/api/billing/organizations/trial', { method: 'POST', body: { planId } })
+  '/api/v1/billing/organizations/trial', { method: 'POST', body: { planId } })
 export type BillingQuote = { amountDue: number; currency: string; quoteId: string }
 export type BillingHistoryEntry = {
   id: string
@@ -69,7 +69,7 @@ export const confirmBillingPaymentMethod = (id: string, setupIntentId: string, o
     method: 'POST', body: { setupIntentId, operationId },
   })
 export const getBillingHistory = (organizationId: string) => apiRequest<BillingHistoryEntry[]>(
-  `/api/billing/organizations/${encodeURIComponent(organizationId)}/history`)
+  `/api/v1/billing/organizations/${encodeURIComponent(organizationId)}/history`)
 export type BillingReferralSummary = {
   referralCode: string
   attributedToCode: string | null
@@ -77,7 +77,7 @@ export type BillingReferralSummary = {
   rewardedDays: number
   pendingDays: number
 }
-const billingPath = (id: string) => `/api/groups/${encodeURIComponent(id)}/billing`
+const billingPath = (id: string) => `/api/v1/groups/${encodeURIComponent(id)}/billing`
 export const getBilling = (id: string) => apiRequest<BillingSummary>(billingPath(id))
 export const startTrial = (id: string, planId: string) => apiRequest<void>(`${billingPath(id)}/trial`, { method: 'POST', body: { planId } })
 export const previewBillingChange = (id: string, selection: BillingSelection) => apiRequest<BillingQuote>(`${billingPath(id)}/preview`, { method: 'POST', body: selection })
@@ -85,6 +85,6 @@ export const changeBilling = (id: string, selection: BillingSelection, quoteId: 
 export const cancelBilling = (id: string, cancel: boolean, operationId: string) => apiRequest<void>(`${billingPath(id)}/cancellation`, { method: 'POST', body: { cancel, operationId } })
 export const linkBillingGroup = (id: string, targetId: string, link: boolean) => apiRequest<void>(`${billingPath(id)}/groups/${encodeURIComponent(targetId)}`, { method: link ? 'PUT' : 'DELETE' })
 export const getBillingReferral = (organizationId: string) => apiRequest<BillingReferralSummary>(
-  `/api/billing/organizations/${encodeURIComponent(organizationId)}/referral-code`, { method: 'POST', body: {} })
+  `/api/v1/billing/organizations/${encodeURIComponent(organizationId)}/referral-code`, { method: 'POST', body: {} })
 export const applyBillingReferral = (organizationId: string, code: string) => apiRequest<BillingReferralSummary>(
-  `/api/billing/organizations/${encodeURIComponent(organizationId)}/referrals/attribute`, { method: 'POST', body: { code } })
+  `/api/v1/billing/organizations/${encodeURIComponent(organizationId)}/referrals/attribute`, { method: 'POST', body: { code } })
