@@ -2,14 +2,20 @@
 
 ## T-103/T-104/T-105 — Batch translation
 
-**Updated:** 2026-11-28. **Worktree:** `P:\repos\sonivo-t102-pr`. **Branch:** `docs/t-103-105-translation-batch`, based on `origin/develop` at `2ef3be25b443110abfe63cda9ab50c00b12eb38c` (includes merged PR #389).
-**Scope:** Translate verified Spanish engineering prose in three architecture/research documents, two AppSec/skill documents, and two historical security reports. Preserve evidence, legal qualifications, citations, paths, examples, and localized UI/user content. No code, product behavior, or dependencies changed.
-**FACT:** `docs/02-domain/` has no in-scope Spanish engineering prose. `docs/design/` has no in-scope untranslated engineering prose. `.scratch/NOW.md` was reviewed; localized labels are not translated.
-**Implementation:** COMPLETE, awaiting review. **Human approval:** PENDING. **Git checkpoint:** COMMITTED (`ca80450` translations). **Commit:** YES. **Push:** YES. **Uncommitted changes:** YES (this checkpoint update). **Remote:** PUSHED. **CI:** IN PROGRESS on PR #390 (backend build/tests, C# analysis, SCA, frontend build).
-**Validation:** `git diff --check` passed; seven translated documents retain their heading counts, all original Markdown links remain, and added relative links resolve. No builds or tests run locally for this documentation-only batch.
-**Tickets:** T-103, T-104, and T-105 are combined as one owner-requested PR. T-102 is merged as PR #389.
-**PR:** [#390](https://github.com/kevin-esq/sonivo/pull/390), open against `develop`; no merge authorized or performed.
-**Next action:** Review PR #390 checks and owner review; do not merge.
+**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-t102-pr`. **Branch:** `docs/t-103-105-translation-batch`. **Base:** `origin/develop` now includes merged PR #390 (`8170c88`).
+**Scope:** Translated seven verified documents and updated ticket tracking. Preserved evidence, legal qualifications, citations, paths, examples, and localized UI/user content.
+**Implementation:** COMPLETE and merged. **Human approval:** APPROVED by merge. **Git checkpoint:** COMMITTED (`ca80450`, `57fe4ae`). **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **Remote:** MERGED. **CI:** PASSING (6/6 on PR #390).
+**PR:** [#390](https://github.com/kevin-esq/sonivo/pull/390), merged into `develop` as `8170c88` on 2026-11-29.
+
+## T-106/T-107/T-108 — Phase 1 hygiene closeout
+
+**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-t102-pr`. **Branch:** `chore/phase-1-hygiene-closeout`, based on `origin/develop` at `8170c88dda8d6c31aba5941c0ff60d35b2cbd9cf`.
+**Authorization:** Owner requested all remaining small Phase 1 hygiene items in one PR. No merge is authorized by this request.
+**Scope:** Add a dependency-free English-prose diff check; define documentation status labels and contribution entry points; remove 102 `.scratch/shots/*.png` files from the Git index while preserving local copies; reconcile merged ticket status for PRs #388–#390. No product code, runtime config, dependencies, provider, or database changes.
+**Implementation:** COMPLETE; PR open. **Human approval:** PENDING review. **Git checkpoint:** COMMITTED (`7ef9da2`, `67de91b`, `2ace82b`, `f2cc7ff`, plus this checkpoint). **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **Remote:** PUSHED. **CI:** IN PROGRESS on PR #391 (English documentation check passed; backend, frontend, SCA, and C# analysis pending).
+**Validation:** T-106 tests pass 5/5; its changed-Markdown scan reports no candidates. `git diff --check` passes. Changed Markdown relative links resolve. T-108 untracks exactly 102 PNGs; all local copies remain and the existing ignore rule applies. No PNG paths or filenames were found in repository text references.
+**PR:** [#391](https://github.com/kevin-esq/sonivo/pull/391), open against `develop`; no merge authorized or performed.
+**Next action:** Review remaining PR #391 checks and owner review; do not merge.
 
 ## T-202 — Capture reproducible OpenAPI baseline
 
@@ -17,9 +23,9 @@
 **Scope:** Added an authenticated Development OpenAPI snapshot test, a sorted JSON baseline, and API contract notes. No production source or dependencies changed.
 **Evidence:** Snapshot declares OpenAPI 3.1.1 and has 136 paths. It includes health, client-error, and signed admin routes; excludes SignalR hubs, the OpenAPI route, and API/SPA fallbacks. OpenAPI currently has no security scheme/requirement declarations and does not consistently declare Problem Details errors; `EndpointInventoryTests` continues to guard authorization/rate-limit metadata.
 **Validation:** Focused OpenAPI + endpoint inventory tests passed 2/2. Full API suite passed 350/350. Release solution build passed: 9 projects, 0 errors, 4 warnings. `git diff --check` passed. Graphify update failed because NetworkX lacks `louvain_communities`; generated output remains untracked and out of scope. No full solution test run.
-**Implementation:** COMPLETE. **Human approval:** APPROVED for this batch's commit, push, and PR. **Git checkpoint:** COMMITTED (`bea27b7`, `f103748`, `d57f8ff`, `cf0c9d0`, plus this publication checkpoint). **Commit:** YES. **Push:** YES after this checkpoint push. **Uncommitted changes:** NO after checkpoint commit. **Remote:** PUSHED. **CI:** 4/6 passing at last query; Playwright E2E and Analyze (C#) in progress.
-**PR:** [#388](https://github.com/kevin-esq/sonivo/pull/388), open against `develop`; no merge authorized or performed.
-**Next action:** Report final PR checks. T-502 remains a pre-cutover validation gate.
+**Implementation:** COMPLETE and merged. **Human approval:** APPROVED by merge. **Git checkpoint:** COMMITTED in the architecture-readiness batch. **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **Remote:** MERGED. **CI:** passed before merge.
+**PR:** [#388](https://github.com/kevin-esq/sonivo/pull/388), merged into `develop` as `fde897d` on 2026-11-28.
+**Next action:** T-502 remains the pre-cutover host capability gate; it does not block unrelated product work.
 
 ## T-501 — Resolve API host and release topology
 
@@ -29,7 +35,8 @@
 **FACT:** The repository already has a .NET 10/API + static-export Dockerfile, a PostgreSQL-only development `compose.yaml`, and a Hetzner/Caddy production compose file. Render has separate Node Next.js and Docker API services. SmarterASP was compared as an alternative only; no SmarterASP plan was selected.
 **PROPOSAL:** Keep Render until product readiness and the approved `main` production cutover. Keep the accepted Hetzner + Caddy API and Vercel BFF topology. T-502 must verify the selected Hetzner plan, cost, operations, SignalR, worker, health, migration, data, and rollback behavior before cutover.
 **OPEN QUESTION:** What Hetzner server size and monthly budget should T-502 validate? This does not reopen ADR-0069 or block unrelated product functionality.
-**Implementation:** COMPLETE. **Human approval:** APPROVED for the host direction and documentation scope. **Git checkpoint:** COMMITTED in the architecture-readiness batch. **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO after checkpoint commit. **CI:** tracked on PR #388. No provider or deployment mutation.
+**Implementation:** COMPLETE and merged. **Human approval:** APPROVED by merge. **Git checkpoint:** COMMITTED in PR #388. **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **CI:** passed before merge. No provider or deployment mutation.
+**PR:** [#388](https://github.com/kevin-esq/sonivo/pull/388), merged into `develop` as `fde897d` on 2026-11-28.
 **Next action:** Keep T-502 as a pre-cutover gate; it does not block unrelated product functionality.
 
 ## T-303 — Prove safe database retry boundaries under RLS

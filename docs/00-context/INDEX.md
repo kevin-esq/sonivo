@@ -51,6 +51,18 @@ This is the Obsidian entry point for durable project knowledge. It is a navigati
 - Reusable procedures live in `.agents/skills/`.
 - Current runtime behavior is verified in source code and tests.
 
+## Documentation status and authority
+
+| Label | Use | Authority |
+|---|---|---|
+| Canonical | Current durable product or engineering truth | Follow the source-of-truth hierarchy in `AGENTS.md`. |
+| Proposed | Work or decisions awaiting owner approval | Does not authorize implementation or override accepted ADRs. |
+| Historical | Preserved record of an earlier plan, audit, or state | Evidence only; not current truth unless a canonical source confirms it. |
+| Research | Exploration, comparison, or evidence gathering | Informs decisions; does not make them. |
+| Operations | Current procedures and runbooks | Follow accepted decisions and current deployment state. |
+
+The label belongs in each document's status or opening context. Accepted ADRs in `DECISIONS.md` remain the binding architecture decisions.
+
 ## Placement rules
 
 - Keep durable facts in their existing canonical files under `docs/`; do not mirror them into a second `knowledge/` tree.

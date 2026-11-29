@@ -21,6 +21,23 @@ env:
   ASPNETCORE_ENVIRONMENT: Development
 
 jobs:
+  docs-language:
+    name: English documentation check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Test language heuristic
+        run: node --test scripts/tests/english-doc-check.test.mjs
+      - name: Scan tracked Markdown
+        env:
+          ENGLISH_DOC_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/check-english-docs.mjs
+
   backend:
     name: Backend build & tests
     runs-on: ubuntu-latest

@@ -31,6 +31,8 @@ SDK/runtime.
 > Product changes require explicit authorization. See [`AGENTS.md`](AGENTS.md)
 > and the current checkpoint in [`.scratch/NOW.md`](.scratch/NOW.md).
 
+Contributors: read [`CONTRIBUTING.md`](CONTRIBUTING.md) before starting work.
+
 ## Stack
 
 | Layer | Technology |
