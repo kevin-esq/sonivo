@@ -1,6 +1,6 @@
 # T-106 — Add English-prose regression check
 
-**Metadata:** phase 1; status **In review**; priority P2; size S; risk medium; depends on T-102, T-103, T-104; blocks none; suggested owner Kevin.
+**Metadata:** phase 1; status **Merged (#391)**; priority P2; size S; risk medium; depends on T-102, T-103, T-104; blocks none; suggested owner Kevin.
 
 ## Context and why
 

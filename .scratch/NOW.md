@@ -9,13 +9,12 @@
 
 ## T-106/T-107/T-108 — Phase 1 hygiene closeout
 
-**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-t102-pr`. **Branch:** `chore/phase-1-hygiene-closeout`, based on `origin/develop` at `8170c88dda8d6c31aba5941c0ff60d35b2cbd9cf`.
-**Authorization:** Owner requested all remaining small Phase 1 hygiene items in one PR. No merge is authorized by this request.
+**Updated:** 2026-11-29. **Implementation worktree:** `P:\repos\sonivo-t102-pr`. **Branch:** `chore/phase-1-hygiene-closeout`, based on `origin/develop` at `8170c88dda8d6c31aba5941c0ff60d35b2cbd9cf`.
 **Scope:** Add a dependency-free English-prose diff check; define documentation status labels and contribution entry points; remove 102 `.scratch/shots/*.png` files from the Git index while preserving local copies; reconcile merged ticket status for PRs #388–#390. No product code, runtime config, dependencies, provider, or database changes.
-**Implementation:** COMPLETE; PR open. **Human approval:** PENDING review. **Git checkpoint:** COMMITTED (`7ef9da2`, `67de91b`, `2ace82b`, `f2cc7ff`, plus this checkpoint). **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **Remote:** PUSHED. **CI:** IN PROGRESS on PR #391 (English documentation check passed; backend, frontend, SCA, and C# analysis pending).
-**Validation:** T-106 tests pass 5/5; its changed-Markdown scan reports no candidates. `git diff --check` passes. Changed Markdown relative links resolve. T-108 untracks exactly 102 PNGs; all local copies remain and the existing ignore rule applies. No PNG paths or filenames were found in repository text references.
-**PR:** [#391](https://github.com/kevin-esq/sonivo/pull/391), open against `develop`; no merge authorized or performed.
-**Next action:** Review remaining PR #391 checks and owner review; do not merge.
+**Implementation:** COMPLETE and merged. **Human approval:** APPROVED by merge. **Git checkpoint:** COMMITTED (`7ef9da2`, `67de91b`, `2ace82b`, `f2cc7ff`, plus the checkpoint commit). **Commit:** YES. **Push:** YES. **Uncommitted implementation changes:** NO. **Remote:** MERGED. **CI:** PASSING (7/7 checks on PR #391).
+**Validation:** T-106 tests passed 5/5; its changed-Markdown scan reported no candidates. `git diff --check` passed. Changed Markdown relative links resolved. T-108 untracked exactly 102 PNGs; all local copies remained and the existing ignore rule applied. No PNG paths or filenames were found in repository text references.
+**PR:** [#391](https://github.com/kevin-esq/sonivo/pull/391), merged into `develop` as `40879eb9bf091c58d4e50666471200ce128b834a` on 2026-11-29.
+**Status reconciliation:** This commit updates the Board and ticket metadata to match merged PR #391. **Worktree:** `P:\repos\sonivo-phase1-closeout`. **Branch:** `docs/phase-1-hygiene-merged`. **Git checkpoint:** COMMITTED (`7303d59`). **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **Remote:** PR #392 open against `develop`. **CI:** on `7303d59`, English documentation check passed; backend, frontend, SCA, and CodeQL were pending when this checkpoint was prepared. Recheck after this checkpoint commit. **Next action:** query PR #392 checks.
 
 ## T-202 — Capture reproducible OpenAPI baseline
 

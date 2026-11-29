@@ -1,6 +1,6 @@
 # T-107 — Define documentation taxonomy and contributor entry points
 
-**Metadata:** phase 1; status **In review**; priority P2; size M; risk medium; depends on T-101; blocks T-201; suggested owner Kevin.
+**Metadata:** phase 1; status **Merged (#391)**; priority P2; size M; risk medium; depends on T-101; blocks T-201; suggested owner Kevin.
 
 ## Context and why
 
