@@ -48,7 +48,7 @@ The owner authorized a complete physical folder restructuring in one PR. This ti
 
 ## Tests to add or update
 
-Validated: `dotnet build Sonivo.slnx --no-restore` (10 projects, 0 errors); API 356/356, Domain 251/251, Application 254/254; frontend build and app tests 2/2; English-doc checker 6/6 and repository scan; lyrics-migration build; Docker image build; both Compose files parse; endpoint inventory and OpenAPI snapshot unchanged. Full integration local baseline is 104/127 with 23 known database role/schema/grant failures. Android build is unavailable because Java 26 is unsupported by the project toolchain and Android SDK variables are unset; iOS build requires macOS/Xcode. Playwright was not run locally because it requires the API/database host; CI must verify it.
+Validated: `dotnet build Sonivo.slnx --no-restore` (10 projects, 0 errors); API 356/356, Domain 251/251, Application 254/254; frontend build and app tests 2/2; English-doc checker 6/6 and repository scan; lyrics-migration build; Docker image build; both Compose files parse; endpoint inventory and OpenAPI snapshot unchanged. Full integration local baseline is 104/127 with 23 known database role/schema/grant failures. Android build is unavailable because Java 26 is unsupported by the project toolchain and Android SDK variables are unset; iOS build requires macOS/Xcode. Local static-export Playwright was not run because `e2e/node_modules` is absent; no dependencies were installed. CI exposed a stale static-host path after the move; the path is corrected and CI must verify it.
 
 ## Rollback plan
 
