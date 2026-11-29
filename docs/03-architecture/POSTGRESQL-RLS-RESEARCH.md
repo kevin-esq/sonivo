@@ -79,7 +79,7 @@ privileged migration/ownership role are prerequisites, not cleanup work.
   role is non-superuser, non-owner, and `NOBYPASSRLS`.
 - The prior local runtime role had broad DML on every public table, including
   the migration history and append-only audit/webhook ledgers. The reviewed
-  allowlist in `scripts/db/grant-runtime-privileges.sql` now gives business
+  allowlist in `tools/scripts/db/grant-runtime-privileges.sql` now gives business
   Group tables required DML, audit/webhook tables SELECT+INSERT, notifications
   SELECT+INSERT+UPDATE, Identity tables DML, and Data Protection keys
   SELECT+INSERT+DELETE. It grants no runtime privileges on migration history.
@@ -301,7 +301,7 @@ remains privileged.
 This reconciles the current table names and ownership against the local live
 catalog; it does not complete the flow matrix. Runtime table grants are applied
 from the reviewed post-migration allowlist in
-`scripts/db/grant-runtime-privileges.sql`: the application role has no DML on
+`tools/scripts/db/grant-runtime-privileges.sql`: the application role has no DML on
 `__EFMigrationsHistory`, audit ledgers are append-only, `WebhookEvents` is
 read/insert only, notifications have no delete, and Identity/Data Protection
 retain the operations used by their stores. A PostgreSQL integration test
@@ -311,7 +311,7 @@ report/export paths, and every Group-owned table's read/write predicates were
 reviewed as part of T-4.2.01 closure. T-4.2.05 must still test these constraint
 behaviors under the constrained runtime role after policy migration.
 
-`scripts/db/verify-runtime-principal.sql` is a read-only, fail-closed check run
+`tools/scripts/db/verify-runtime-principal.sql` is a read-only, fail-closed check run
 as the runtime login after migration and grants. It rejects superuser,
 `BYPASSRLS`, role/database creation, replication, public-schema creation,
 application table/sequence ownership, membership in an application object
@@ -358,7 +358,7 @@ remaining per-store operation review and policy-enabled PostgreSQL tests.
 
 ### Current ASP.NET route mapping
 
-Source review of `src/Sonivo.Api/Program.cs` and endpoint extensions on
+Source review of `apps/api/src/Sonivo.Api/Program.cs` and endpoint extensions on
 2026-10-17 found 131 literal API route mappings and two catchall fallback
 mappings in `Program.cs`. The API JSON 404 fallback and production SPA fallback
 are included in those two. Session-handoff routes, Google authentication
@@ -528,7 +528,7 @@ separation, transaction coverage, all public and realtime paths, complete table
 coverage, and negative-path behavior on real PostgreSQL.
 ## ASP.NET endpoint inventory
 
-Extracted from literal endpoint mappings in `src/Sonivo.Api/Program.cs` on 2026-10-17. This is a route-level checklist; handler authorization and the RLS predicate remain subject to operation review. Identity classification follows endpoint metadata: `[AllowAnonymous]` means public; otherwise the application fallback policy requires authentication.
+Extracted from literal endpoint mappings in `apps/api/src/Sonivo.Api/Program.cs` on 2026-10-17. This is a route-level checklist; handler authorization and the RLS predicate remain subject to operation review. Identity classification follows endpoint metadata: `[AllowAnonymous]` means public; otherwise the application fallback policy requires authentication.
 
 | Method | Route | Identity | Source |
 | --- | --- | --- | --- |

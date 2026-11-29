@@ -40,9 +40,9 @@ _Avoid_: Client, buyer, account
 
 ## Contexts
 
-- [Ordering](./src/ordering/CONTEXT.md): receives and tracks customer orders
-- [Billing](./src/billing/CONTEXT.md): generates invoices and processes payments
-- [Fulfillment](./src/fulfillment/CONTEXT.md): manages warehouse picking and shipping
+- [Ordering](../../../docs/00-context/CONTEXT.md): receives and tracks customer orders
+- [Billing](../../../docs/00-context/CONTEXT.md): generates invoices and processes payments
+- [Fulfillment](../../../docs/00-context/CONTEXT.md): manages warehouse picking and shipping
 
 ## Relationships
 

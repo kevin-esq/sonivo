@@ -136,7 +136,7 @@ Sources: [README: scope/export](https://github.com/SyntaxBlitz/wavelyric/blob/2e
 | Editing protection | Discard confirmation and version conflict on save | softChord has draft/Save/Discard; LRC Studio has history | Review cancel, conflict, section change, and recovery after errors with real data |
 | Mobile | Visual editor reflows to one column; controls retain touch targets | LRC Studio and Lsync use task modes/specific docks | Validate that the primary task is not buried beneath audio/import/retiming |
 
-The cited Sonivo routes describe the current implementation in this worktree: [`VisualChordEditor.tsx`](../../web/apps/app/src/repertoire/VisualChordEditor.tsx#L181), [`ChordProSourceEditor.tsx`](../../web/apps/app/src/repertoire/ChordProSourceEditor.tsx#L67), [`chordProDigitizer.ts`](../../web/apps/app/src/repertoire/chordProDigitizer.ts#L6), [`ArrangementDetailPage.tsx`](../../web/apps/app/src/repertoire/ArrangementDetailPage.tsx#L67), and [`PracticePage.tsx`](../../web/apps/app/src/repertoire/PracticePage.tsx#L133).
+The cited Sonivo routes describe the current implementation in this worktree: [`VisualChordEditor.tsx`](../../apps/web/src/repertoire/VisualChordEditor.tsx#L181), [`ChordProSourceEditor.tsx`](../../apps/web/src/repertoire/ChordProSourceEditor.tsx#L67), [`chordProDigitizer.ts`](../../apps/web/src/repertoire/chordProDigitizer.ts#L6), [`ArrangementDetailPage.tsx`](../../apps/web/src/repertoire/ArrangementDetailPage.tsx#L67), and [`PracticePage.tsx`](../../apps/web/src/repertoire/PracticePage.tsx#L133).
 
 ## Implementation considerations for Sonivo
 

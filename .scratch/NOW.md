@@ -1,5 +1,16 @@
 # NOW — current work and Git checkpoint
 
+## T-805 — Consolidate monorepo deployable and package layout
+
+**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-monorepo`. **Branch:** `chore/monorepo-restructure-complete`. **Base:** `origin/develop` at `ee5cea2` (includes merged PR #395).
+**Authorization:** Owner explicitly requests the complete physical folder restructure as one PR. Work stays in this isolated worktree; the dirty `P:\repos\sonivo` worktree remains untouched. The PR will contain implementation and path/config updates, not just a plan.
+**Scope:** Move existing .NET, web, native-client, tooling, and deployment files into a coherent `apps/`, `packages/`, `tools/`, and `infra/` layout. Preserve runtime behavior, route/OpenAPI snapshots, RLS, auth, CSRF, SignalR, worker registration, and deployment semantics. Keep `.scratch/NOW.md` tracked and retain the canonical ADR ledger.
+**Baseline:** .NET Domain 251/251, Application 254/254, API 356/356. Integration 104/127; 23 pre-existing failures from missing `sonivo_rls_reader`, stale `Groups.ArchivedAt`, and local runtime-role grants. Do not modify the shared local database to hide these failures.
+**Implementation:** COMPLETE; fixing the static-export E2E host path found by CI. **Human approval:** APPROVED for implementation; PR review pending. **Git checkpoint:** PENDING for the path fix. **Remote:** PUSHED through `e5d83ae`; fix not pushed yet. **CI:** Run for `e5d83ae` exposed a missing `e2e/scripts/static-export-host.mjs` path. `e2e/playwright.config.ts` now points to the relocated script; the local E2E package is absent, so no install or local Playwright run was performed. Push the fix and verify the rerun.
+**Validation:** API 356/356, Domain 251/251, Application 254/254; web build and app tests 2/2; lyrics migration build; Docker image and Compose checks pass; 284 Markdown files scanned with 0 broken links; English-doc tests 6/6 and scan passes against PR base; `git diff --check` passes. Local integration baseline remains 104/127 with 23 existing DB setup/schema/grant failures. Android/iOS builds unavailable on this Windows host. Endpoint inventory and OpenAPI snapshots unchanged.
+**PR:** [#396](https://github.com/kevin-esq/sonivo/pull/396), base `develop`, head `chore/monorepo-restructure-complete`.
+**Next action:** Review the fresh hosted CI run, then leave PR for owner review. Do not merge.
+
 ## Monorepo architecture plan reconciliation — documentation PR
 
 **Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-monorepo`. **Branch:** `chore/monorepo-restructure`. **Base:** `origin/develop` at `05a0623854f2873db2f666bb0637a795367b395a`.

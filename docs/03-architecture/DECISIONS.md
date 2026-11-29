@@ -223,7 +223,7 @@ ADR-0013 is superseded for Owner cardinality and Group deletion lifecycle. ADR-0
 
 - **Status:** **SUPERSEDED** — billing model amended by ADR-0112.
 - **Amends:** ADR-0071/0072/0073/0075. Stripe is the payment provider; Group remains the only tenant.
-- **Spec:** [Stripe billing implementation](PHASE-STRIPE-BILLING-SPEC.md).
+- **Spec:** [Stripe billing implementation](../04-delivery/specs/PHASE-STRIPE-BILLING-SPEC.md).
 
 ### Decision
 
@@ -327,7 +327,7 @@ The owner wants a full-screen progression workspace inside the authenticated Arr
 
 - **Status:** **ACCEPTED** — owner explicitly requested title-only search with selectable recordings after the existing lookup failed, 2026-11-01.
 - **Amends:** ADR-0100, clause 4 only.
-- **Spec:** [`PHASE-LYRICS-INTEROPERABILITY-SPEC.md`](PHASE-LYRICS-INTEROPERABILITY-SPEC.md).
+- **Spec:** [`PHASE-LYRICS-INTEROPERABILITY-SPEC.md`](../04-delivery/specs/PHASE-LYRICS-INTEROPERABILITY-SPEC.md).
 
 ### Decision
 
@@ -484,7 +484,7 @@ Codex in this checkout can use the two Neon skills; the owner's Codex MCP config
 
 - **Status:** **ACCEPTED** — explicitly authorized by the owner on 2026-10-21: normalize provider lyrics into Sonivo's own TTML and support native/classic/chart/PDF exports.
 - **Extends:** ADR-0100; preserves Arrangement storage, permissions and Practice firewalls.
-- **Spec:** [`PHASE-LYRICS-INTEROPERABILITY-SPEC.md`](PHASE-LYRICS-INTEROPERABILITY-SPEC.md).
+- **Spec:** [`PHASE-LYRICS-INTEROPERABILITY-SPEC.md`](../04-delivery/specs/PHASE-LYRICS-INTEROPERABILITY-SPEC.md).
 
 ### Decision
 
@@ -504,7 +504,7 @@ Keeping normalized text/timing avoids duplicate persistence and vendor lock-in. 
 
 - **Status:** **ACCEPTED** — explicitly authorized by the owner on 2026-10-21 ("Si apruebo todo ... integrarlo hasta terminar").
 - **Amends:** ADR-0050's lossy Enhanced LRC import and ADR-0096's no-external-lookup and manual-word-import boundaries only. Remaining Practice firewalls stay binding.
-- **Spec:** [`PHASE-LYRICS-INTEROPERABILITY-SPEC.md`](PHASE-LYRICS-INTEROPERABILITY-SPEC.md).
+- **Spec:** [`PHASE-LYRICS-INTEROPERABILITY-SPEC.md`](../04-delivery/specs/PHASE-LYRICS-INTEROPERABILITY-SPEC.md).
 
 ### Context
 
@@ -522,7 +522,7 @@ The Owner supplied Apple line-timed TTML and requested the best lyric interopera
 
 The owner explicitly authorizes this worktree integration to supersede clause 5 above only for selected HarmonyDB musical-domain code. Port the representation and tonal analysis code into Sonivo-owned backend modules; do not add a HarmonyDB runtime/package dependency. Preserve the upstream LGPL-2.1 license and copyright notices for copied or adapted files, document provenance, and keep modifications under compatible terms. No HarmonyDB database, service, API, identity, tenancy, or deployment subsystem is included. Sonivo Song/Arrangement persistence, Group authorization, validation, and frontend ownership remain authoritative. This temporary authorization does not expand Practice into scoring, cloud AI, automated alignment, or external media transport.
 
-This integration adds the HarmonyDB-derived pitch-class transposer to Sonivo's domain layer and makes it available through the existing ChordPro frontend transpose operation. The UI remains inside Arrangement chord editing, uses existing Arrangement save/version behavior, and adds no API or schema contract. The copied algorithm retains attribution and LGPL-2.1 notice in `src/Sonivo.Domain/Repertoire/THIRD-PARTY-NOTICES.md`.
+This integration adds the HarmonyDB-derived pitch-class transposer to Sonivo's domain layer and makes it available through the existing ChordPro frontend transpose operation. The UI remains inside Arrangement chord editing, uses existing Arrangement save/version behavior, and adds no API or schema contract. The copied algorithm retains attribution and LGPL-2.1 notice in `apps/api/src/Sonivo.Domain/Repertoire/THIRD-PARTY-NOTICES.md`.
 
 ### Alternatives and consequences
 
@@ -537,7 +537,7 @@ This integration adds the HarmonyDB-derived pitch-class transposer to Sonivo's d
 
 - **Status:** **ACCEPTED** — explicitly authorized by the user on 2026-10-20.
 - **Supersedes:** ADR-0093's first-member-journey-only scope boundary, its no-new-backend-endpoint firewall only as needed for thin bearer adapters of existing web operations, and corresponding exclusions in the mobile phase specification. ADR-0093's Kotlin/Compose, Swift/SwiftUI, project-location, and server-authorization decisions remain binding. ADR-0094 remains binding for authentication.
-- **Spec:** [`PHASE-MOBILE-NATIVE-SPEC.md`](PHASE-MOBILE-NATIVE-SPEC.md).
+- **Spec:** [`PHASE-MOBILE-NATIVE-SPEC.md`](../04-delivery/specs/PHASE-MOBILE-NATIVE-SPEC.md).
 
 ### Context
 
@@ -620,7 +620,7 @@ third-party tooling to be explicitly authorized and audited.
 - **Status:** **ACCEPTED** — owner-authorized 2026-10-19 ("autorizo que cambies lo que necesites").
 - **Supersedes:** ADR-0035's 5 MiB cap firewall for Resource uploads; amends ADR-0054's image re-encoding deferral only for uploaded images.
 - **Related:** ADR-0019/0020 (Group authorization and antiforgery), ADR-0035 (R2 and private proxy), ADR-0054 (branding images), ADR-0071 (plan catalog and limits).
-- **Spec/ticket:** [`PHASE-MEDIA-UPLOADS-SPEC.md`](PHASE-MEDIA-UPLOADS-SPEC.md), T-MEDIA-01.
+- **Spec/ticket:** [`PHASE-MEDIA-UPLOADS-SPEC.md`](../04-delivery/specs/PHASE-MEDIA-UPLOADS-SPEC.md), T-MEDIA-01.
 
 ### Context
 
@@ -649,7 +649,7 @@ The shared file picker allowed 100 MiB audio while the Resource model and API re
 - **Status:** **ACCEPTED** — explicitly authorized by the owner on 2026-10-19.
 - **Amends:** ADR-0031 and the T-SYNC-04/05 scope in `PHASE-PLAY-SYNC-SPEC.md` to add manual word timing and explicit instrumental intervals to the existing Practice Stage. ADR-0050 remains unchanged: Enhanced LRC word timing stays lossy in v1.
 - **Related:** ADR-0027/0028/0029 (Practice, ChordPro, player), ADR-0031 (line timing), ADR-0036 (conductor), ADR-0037 (Practice firewalls), ADR-0050 (LRC).
-- **Spec/ticket:** [`PHASE-PLAY-SYNC-SPEC.md`](PHASE-PLAY-SYNC-SPEC.md), T-SYNC-06.
+- **Spec/ticket:** [`PHASE-PLAY-SYNC-SPEC.md`](../04-delivery/specs/PHASE-PLAY-SYNC-SPEC.md), T-SYNC-06.
 
 ### Decision
 
@@ -673,7 +673,7 @@ The shared file picker allowed 100 MiB audio while the Resource model and API re
 - **Status:** **PROPOSED** — product scope selected by the owner on 2026-10-19; architecture proposal awaits review and acceptance.
 - **Amends:** ADR-0027 only as needed to authorize persisted Group routines, their editor, and a warm-up stage display. ADR-0008/0024's Arrangement-only Resource ownership and all unrelated Song, Arrangement, Resource, Practice, and Stage behavior remain binding.
 - **Related:** ADR-0008/0024 (Resource boundary), ADR-0012, 0019/0079/0082/0086 (Group access and permissions), ADR-0020 (CSRF), ADR-0031 (Practice display), ADR-0035 (blob storage and 5 MiB limit), ADR-0067/0069 (web boundaries).
-- **Proposal:** [`PHASE-PRACTICE-ROUTINES-SPEC.md`](PHASE-PRACTICE-ROUTINES-SPEC.md).
+- **Proposal:** [`PHASE-PRACTICE-ROUTINES-SPEC.md`](../04-delivery/specs/PHASE-PRACTICE-ROUTINES-SPEC.md).
 
 ### Context
 
@@ -711,13 +711,13 @@ Instruction prompts need to feel natural without requiring a voice service durin
 
 - **Status:** **ACCEPTED** — explicitly authorized by the user on 2026-10-19.
 - **Related:** ADR-0009, ADR-0011, ADR-0020, ADR-0067, ADR-0069, ADR-0079.
-- **Spec:** [`PHASE-MOBILE-NATIVE-SPEC.md`](PHASE-MOBILE-NATIVE-SPEC.md).
+- **Spec:** [`PHASE-MOBILE-NATIVE-SPEC.md`](../04-delivery/specs/PHASE-MOBILE-NATIVE-SPEC.md).
 
 ### Decision
 
 1. Build separate native clients: Android with Kotlin and Jetpack Compose; iOS with Swift and SwiftUI.
 2. Use AndroidX Media3/ExoPlayer on Android and AVFoundation/AVPlayer on iOS.
-3. Locate projects at repository root under `mobile/android` and `mobile/ios`, outside the TypeScript workspace.
+3. Locate projects at repository root under `apps/android` and `apps/ios`, outside the TypeScript workspace.
 4. Keep the ASP.NET Core API as the only data source. Group authorization remains server-side and a client Group ID is only a selector.
 5. This ADR authorizes native client foundations and existing approved member journeys only. Scope is governed by the mobile phase specification and its tickets.
 
@@ -733,7 +733,7 @@ Instruction prompts need to feel natural without requiring a voice service durin
 
 - **Status:** **ACCEPTED** — user-approved OIDC Authorization Code + PKCE recommendation on 2026-10-19.
 - **Related:** ADR-0009, ADR-0011, ADR-0020, ADR-0067, ADR-0069, ADR-0079.
-- **Proposal:** [`PHASE-MOBILE-NATIVE-SPEC.md`](PHASE-MOBILE-NATIVE-SPEC.md#authentication-gate).
+- **Proposal:** [`PHASE-MOBILE-NATIVE-SPEC.md`](../04-delivery/specs/PHASE-MOBILE-NATIVE-SPEC.md#authentication-gate).
 
 ### Context
 
@@ -826,7 +826,7 @@ authorization · DNS or deployment work
 - **Status:** **ACCEPTED** — user-authorized 2026-10-19.
 - **Amends:** ADR-0054/0059 (brand editor interaction and cover choices) and
   ADR-0071 (intensity presentation); all other scope and validation rules stand.
-- **Spec:** [`PHASE-GROUP-SETTINGS-REFRESH-SPEC.md`](PHASE-GROUP-SETTINGS-REFRESH-SPEC.md).
+- **Spec:** [`PHASE-GROUP-SETTINGS-REFRESH-SPEC.md`](../04-delivery/specs/PHASE-GROUP-SETTINGS-REFRESH-SPEC.md).
 
 ### Context
 
@@ -948,9 +948,9 @@ server-side checks, explicit origin policy, and controlled handoff.
 
 ### Decision
 
-1. `web/packages/routes/src/index.ts` is the frontend source of truth for
+1. `packages/routes/src/index.ts` is the frontend source of truth for
    canonical browser route patterns, typed path builders, and legacy aliases.
-   `web/apps/app/src/routing/routes.ts` remains a compatibility adapter.
+   `apps/web/src/routing/routes.ts` remains a compatibility adapter.
    Navigation, redirects, and route registration must consume this catalog as
    those surfaces are migrated. The .NET API remains the source of truth for
    its HTTP endpoints; API paths do not move into the browser route catalog.
@@ -1196,7 +1196,7 @@ transaction-scoping designs before policies can safely be enabled.
 
 ### Consequences and scope
 
-- Delivery is ticketed in [`PHASE-4.2-POSTGRESQL-RLS-SPEC.md`](PHASE-4.2-POSTGRESQL-RLS-SPEC.md).
+- Delivery is ticketed in [`PHASE-4.2-POSTGRESQL-RLS-SPEC.md`](../04-delivery/specs/PHASE-4.2-POSTGRESQL-RLS-SPEC.md).
   Policies stay disabled until the role split, complete table inventory,
   transaction propagation, public/bootstrap paths, and PostgreSQL-backed
   negative tests pass.
@@ -1520,7 +1520,7 @@ owners who need a narrower profile.
   enforcement), ADR-0045 (Group as tenant with branding).
 - **Related:** ADR-0012 (roles), ADR-0046/0047 (roster, handles), ADR-0020
   (CSRF/cookies), ADR-0067/0069 (hosts, handoff), ADR-0072 (Organization, not a tenant).
-- **See:** [`PHASE-NEXTJS-MULTITENANT-BFF-SPEC.md`](./PHASE-NEXTJS-MULTITENANT-BFF-SPEC.md);
+- **See:** [`PHASE-NEXTJS-MULTITENANT-BFF-SPEC.md`](../04-delivery/specs/PHASE-NEXTJS-MULTITENANT-BFF-SPEC.md);
   skill [`.agents/skills/group-tenancy-isolation/`](../../.agents/skills/group-tenancy-isolation/SKILL.md).
 
 ### Context
@@ -1672,7 +1672,7 @@ commodity infrastructure the owner controls.
 2. **Backend:** Hetzner Cloud VPS running the existing Docker image behind
    **Caddy** (automatic HTTPS for `api.sonivo.lat`). The API is not published to
    the host; only Caddy binds 80/443. Configuration is env-only
-   (`deploy/docker-compose.yml`, `deploy/Caddyfile`, `deploy/env.production.example`).
+   (`infra/deploy/docker-compose.yml`, `infra/deploy/Caddyfile`, `infra/deploy/env.production.example`).
 3. **Data:** Neon prod branch (isolated from staging); Cloudflare R2 `sonivo-prod`
    bucket (isolated from staging). `SONIVO_MIGRATE_ON_START=true` applies EF
    migrations on container start.
@@ -1693,11 +1693,11 @@ commodity infrastructure the owner controls.
 - No vendor name in source (storage/DB/email are config only).
 - No parent-domain cookie; no web JWT/BFF token storage.
 - No wildcard CSP/CORS or wildcard OAuth redirect URIs; passkeys stay apex-bound.
-- No secrets in git; the VPS reads `deploy/.env`.
+- No secrets in git; the VPS reads repository-root `.env`.
 
 ### Consequences
 
-Deployment config lives under `deploy/` and the runbook in `DEPLOYMENT.md`.
+Deployment config lives under `infra/deploy/` and the runbook in `DEPLOYMENT.md`.
 Provisioning is **manual and owner-gated** (contract Hetzner, create the Vercel
 project, edit DNS); this ADR records intent, not a completed deployment.
 
@@ -1729,7 +1729,7 @@ project, edit DNS); this ADR records intent, not a completed deployment.
 - **Amends:** ADR-0010 (frontend row + "Do not introduce Next.js" principle). The .NET backend decision stands.
 - **Unblocks:** ADR-0049 (host/subdomain work; was documentation-only/BLOCKED).
 - **Extends:** ADR-0043 (i18n) to Portuguese; backend strings stay phase 2.
-- **See:** [`PHASE-NEXTJS-MULTITENANT-BFF-SPEC.md`](./PHASE-NEXTJS-MULTITENANT-BFF-SPEC.md).
+- **See:** [`PHASE-NEXTJS-MULTITENANT-BFF-SPEC.md`](../04-delivery/specs/PHASE-NEXTJS-MULTITENANT-BFF-SPEC.md).
 
 ### Decision
 
@@ -1749,7 +1749,7 @@ project, edit DNS); this ADR records intent, not a completed deployment.
 
 ### Rollout
 
-Strangler migration: the Vite SPA stays the production UI until the Next shell reaches parity and is switched at the edge. New code is additive (`web/apps/app/`, `web/apps/docs/`, `/api/session/handoff*`).
+Strangler migration: the Vite SPA stays the production UI until the Next shell reaches parity and is switched at the edge. New code is additive (`apps/web/`, `apps/docs-site/`, `/api/session/handoff*`).
 
 ---
 
@@ -2122,7 +2122,7 @@ the entire workspace — controls included — into the fallback font.
 
 - **Status:** **ACCEPTED** — user-authorized 2026-10-05 ("esto definí" + "autorizo todo ... haz los cambios que tengas que hacer en doc").
 - **Date:** 2026-10-05
-- **Spec:** [`PHASE-PLANS-SPEC.md`](PHASE-PLANS-SPEC.md).
+- **Spec:** [`PHASE-PLANS-SPEC.md`](../04-delivery/specs/PHASE-PLANS-SPEC.md).
 - **Amends:** ADR-0054/0059 (brand editor) — brand capabilities are now **gated by plan level**.
   Complements ADR-0070 (typography): the picker becomes **Advanced-only** under this gating.
 
@@ -2149,7 +2149,7 @@ the entire workspace — controls included — into the fallback font.
 
 - **Status:** **ACCEPTED** — user-authorized 2026-10-05.
 - **Date:** 2026-10-05
-- **Spec:** [`PHASE-PLANS-SPEC.md`](PHASE-PLANS-SPEC.md) §3.3/§6.
+- **Spec:** [`PHASE-PLANS-SPEC.md`](../04-delivery/specs/PHASE-PLANS-SPEC.md) §3.3/§6.
 - **Amends:** the ADR-0055 firewall "no new IA sections" and the general exclusion of an org
   hierarchy — **only** to introduce the organization container for Studio.
 
@@ -2173,7 +2173,7 @@ the entire workspace — controls included — into the fallback font.
 - **Date:** 2026-10-05
 - **Supersedes:** **ADR-0042** ("Payments OUT"); lifts its prohibition and the "no billing" firewalls
   (`ADR-0053`/`0055`) **within this phase**.
-- **Spec:** [`PHASE-PLANS-SPEC.md`](PHASE-PLANS-SPEC.md) §4.
+- **Spec:** [`PHASE-PLANS-SPEC.md`](../04-delivery/specs/PHASE-PLANS-SPEC.md) §4.
 
 ### Decision
 - Billing/payments are **IN scope**: subscriptions, 14-day trials, grace period, proration,
@@ -2198,7 +2198,7 @@ the entire workspace — controls included — into the fallback font.
 - **Date:** 2026-10-06
 - **Amends:** ADR-0071 (personalization) — deepens the theme so the accent drives the
   **neutrals** (canvas/surfaces/borders/sidebar), not only the primary/ink tokens.
-- **Spec:** [`PHASE-PLANS-SPEC.md`](PHASE-PLANS-SPEC.md) §5.2 (tinted neutrals).
+- **Spec:** [`PHASE-PLANS-SPEC.md`](../04-delivery/specs/PHASE-PLANS-SPEC.md) §5.2 (tinted neutrals).
 
 ### Decision
 1. **Three-level theme:** (a) stable structure, (b) variable accent identity, (c) surfaces
@@ -2231,7 +2231,7 @@ the entire workspace — controls included — into the fallback font.
 - **Date:** 2026-10-06
 - **Amends:** ADR-0073 — resolves its §9.13 "provider + CFDI must be decided before wiring a gateway"
   placeholder for the **wiring**, without picking a commercial provider yet.
-- **Spec:** [`PHASE-PLANS-SPEC.md`](PHASE-PLANS-SPEC.md) §4 / §9.13.
+- **Spec:** [`PHASE-PLANS-SPEC.md`](../04-delivery/specs/PHASE-PLANS-SPEC.md) §4 / §9.13.
 
 ### Decision
 - Introduce a provider-agnostic payments boundary (`IPaymentProvider`) with a normalized
@@ -2268,7 +2268,7 @@ the entire workspace — controls included — into the fallback font.
 - **Status:** **ACCEPTED** — user-authorized 2026-10-02 ("Sí: ADR-0055 + todas las olas W-A…W-H", including new **Tasks** and **presence**).
 - **Date:** 2026-10-02
 - **Amends:** ADR-0054 — lifts its "no new IA sections" firewall for this redesign. ADR-0048/0054 branding stays.
-- **See:** [`PHASE-WORKSPACE-REDESIGN-SPEC.md`](PHASE-WORKSPACE-REDESIGN-SPEC.md).
+- **See:** [`PHASE-WORKSPACE-REDESIGN-SPEC.md`](../04-delivery/specs/PHASE-WORKSPACE-REDESIGN-SPEC.md).
 
 ### Decision
 
@@ -2325,7 +2325,7 @@ This narrows W-D: the material library lands on `/recursos`; `/archivos` is an a
 - **Date:** 2026-10-02
 - **Amends:** ADR-0048 (per-group white label). Keeps its tenancy/indexing/auth rules; widens the branding model and token contract.
 - **Supersedes:** the `DESIGN.md` "no backend-driven theming" line (out-of-scope list) and the `ajustes.logoNote` "logo coming soon" copy.
-- **See:** [`PHASE-WHITELABEL-SPEC.md`](PHASE-WHITELABEL-SPEC.md) §4.3 (updated).
+- **See:** [`PHASE-WHITELABEL-SPEC.md`](../04-delivery/specs/PHASE-WHITELABEL-SPEC.md) §4.3 (updated).
 
 ### Context
 
@@ -2387,7 +2387,7 @@ applied dynamically without breaking AA contrast.
 - **Date:** 2026-10-02
 - **Amends:** ADR-0043 (visual direction stands; the information architecture of the signed-in, non-group routes changes).
 - **Reconciles / supersedes:** `PHASE-APP-HEADER-SPEC.md` decision **D4** ("AppHeader in the content column; no left rail on `/`") for `/` and the account routes. The state touched by the shipped W1 is reused; W2–W8 are absorbed into this phase where they still apply.
-- **See:** [`PHASE-HOME-DASHBOARD-SPEC.md`](PHASE-HOME-DASHBOARD-SPEC.md).
+- **See:** [`PHASE-HOME-DASHBOARD-SPEC.md`](../04-delivery/specs/PHASE-HOME-DASHBOARD-SPEC.md).
 
 ### Decision
 
@@ -2454,7 +2454,7 @@ applied dynamically without breaking AA contrast.
 
 - **Status:** **ACCEPTED** — user-authorized 2026-10-01 (white-label program, phase 4.8).
 - **Supersedes/amends:** the PHASE-3.9 firewall that limited mail to verification/reset; **reopens** it for group notifications.
-- **See:** [`PHASE-WHITELABEL-SPEC.md`](PHASE-WHITELABEL-SPEC.md) §4.8.
+- **See:** [`PHASE-WHITELABEL-SPEC.md`](../04-delivery/specs/PHASE-WHITELABEL-SPEC.md) §4.8.
 
 ### Decision
 
@@ -2482,7 +2482,7 @@ applied dynamically without breaking AA contrast.
 
 - **Status:** **SUPERSEDED** by ADR-0113 for the Manager role name and Owner cardinality. Its exact non-Owner permission boundaries remain binding.
 - **Date:** 2026-10-01
-- **See:** [`PHASE-WHITELABEL-SPEC.md`](PHASE-WHITELABEL-SPEC.md) §4.4/§5.
+- **See:** [`PHASE-WHITELABEL-SPEC.md`](../04-delivery/specs/PHASE-WHITELABEL-SPEC.md) §4.4/§5.
 
 ### Decision
 
@@ -2512,7 +2512,7 @@ applied dynamically without breaking AA contrast.
 ## ADR-0050 — `.lrc` as an import/export format
 
 - **Status:** **ACCEPTED** — user-authorized 2026-10-01 (white-label program, phase 4.2).
-- **See:** [`PHASE-WHITELABEL-SPEC.md`](PHASE-WHITELABEL-SPEC.md) §4.
+- **See:** [`PHASE-WHITELABEL-SPEC.md`](../04-delivery/specs/PHASE-WHITELABEL-SPEC.md) §4.
 
 ### Decision
 
@@ -2527,7 +2527,7 @@ applied dynamically without breaking AA contrast.
 ## ADR-0049 — Public hosts and custom domains — documentation only (BLOCKED)
 
 - **Status:** **ACCEPTED** — user-authorized 2026-10-01 (phases 4.6/4.7). **Nothing is built.**
-- **See:** [`PHASE-WHITELABEL-SPEC.md`](PHASE-WHITELABEL-SPEC.md) §4; [`DOMAIN-CHANGE-RUNBOOK.md`](DOMAIN-CHANGE-RUNBOOK.md).
+- **See:** [`PHASE-WHITELABEL-SPEC.md`](../04-delivery/specs/PHASE-WHITELABEL-SPEC.md) §4; [`DOMAIN-CHANGE-RUNBOOK.md`](DOMAIN-CHANGE-RUNBOOK.md).
 
 ### Decision
 
@@ -2543,7 +2543,7 @@ applied dynamically without breaking AA contrast.
 ## ADR-0048 — Per-group white label (same origin, by path)
 
 - **Status:** **ACCEPTED** — user-authorized 2026-10-01 (white-label program, phase 4.3).
-- **See:** [`PHASE-WHITELABEL-SPEC.md`](PHASE-WHITELABEL-SPEC.md) §4/§5.
+- **See:** [`PHASE-WHITELABEL-SPEC.md`](../04-delivery/specs/PHASE-WHITELABEL-SPEC.md) §4/§5.
 
 ### Decision
 
@@ -2610,7 +2610,7 @@ applied dynamically without breaking AA contrast.
 
 ## ADR-0043 — Total visual redesign: immersive × precise, Grupo/Cuenta IA, frontend es/en
 
-- **Status:** **ACCEPTED** — owner-authorized 2026-09-29 ("Acepto todo"); waves W0–W5 shipped 2026-09-30 (PRs #115–#120, see [`PHASE-UI-UX-SPEC.md`](PHASE-UI-UX-SPEC.md)).
+- **Status:** **ACCEPTED** — owner-authorized 2026-09-29 ("Acepto todo"); waves W0–W5 shipped 2026-09-30 (PRs #115–#120, see [`PHASE-UI-UX-SPEC.md`](../04-delivery/specs/PHASE-UI-UX-SPEC.md)).
 - **Date:** 2026-09-29
 
 ### Decision (proposed)
@@ -2838,7 +2838,7 @@ Practice is usable (player, ChordPro, follow-along per ADR-0027–0031) but thre
 2. **(2) YouTube reference embed — CONDITIONAL IN (proposed): `youtube-nocookie` iframe for `purpose=reference` links.** No Data API, no keys. Requires CSP `frame-src` + `img-src` additions for the nocookie host/thumbnails. **Explicit constraint: NO follow-along sync on YouTube** — cross-origin iframe exposes no `timeupdate`; sync stays file-audio-only per ADR-0031. **Non-goals:** IFrame API control, search, extraction.
 3. **(3) Karaoke scoring — OUT for now (proposed):** reference-free scores mislead without melody ground truth; game value < confusion risk. May reopen with reference tracks via a future ADR.
 4. **Spanish UI** (“Afinador”, reference “Ver referencia”, tuner mic-gate notice — exact copy at ACCEPTANCE).
-5. **Tickets (gated on ACCEPTANCE + Kevin in/out confirmation):** T-FX-00 (this proposal docs); ticket sketches TC-PITCH-01 (tuner), TC-YT-01 (reference embed), TC-KAR-01 (scoring — name reserved, OUT) — see [`PHASE-EXTRAS-SPEC.md`](PHASE-EXTRAS-SPEC.md). No implementation branch authorized until Kevin ACCEPTS and confirms in/out.
+5. **Tickets (gated on ACCEPTANCE + Kevin in/out confirmation):** T-FX-00 (this proposal docs); ticket sketches TC-PITCH-01 (tuner), TC-YT-01 (reference embed), TC-KAR-01 (scoring — name reserved, OUT) — see [`PHASE-EXTRAS-SPEC.md`](../04-delivery/specs/PHASE-EXTRAS-SPEC.md). No implementation branch authorized until Kevin ACCEPTS and confirms in/out.
 
 ### Resolution (ACCEPTED 2026-09-21, HUMAN-DELEGATED — auditor decisions, zero spend scope)
 
@@ -2889,7 +2889,7 @@ Practice (ADR-0027/0029) plays per-device: every musician presses play on their 
 5. **AuthZ:** Hub requires `[Authorize]` (cookie session); **per-method Membership recheck** — non-member/unknown Event → 404, member non-Owner attempting conduct → 403 (per ADR-0019); conductor role Owner-only (any Owner present, last-writer-wins per Q9-Q2). CSRF: **`X-CSRF-TOKEN` header REQUIRED on `/negotiate` POST** (Q9-Q3 decided: same antiforgery as API unsafe methods — the global POST middleware already enforces it; GET hub/WebSocket traffic needs nothing beyond the cookie).
 6. **Resilience notes:** sleep drops sockets + client auto-reconnect; `Context.User` cached at connect (re-validate Membership per method call, not just at connect); Spanish copy decided (Q9-Q4): follow toggle **“Seguir al director”**, live badge **“En vivo”**, reconnecting **“Reconectando…”**; follow preference persisted per event in `localStorage`. Room caps decided (Q9-Q5): **50 connections max per event-room**; join over cap → clear Spanish error; presence list capped likewise.
 7. **Spanish UI** for join/follow surfaces (“Seguir al director”, “En vivo”, “Reconectando…” — decided Q9-Q4).
-8. **Tickets:** T-Q9-00 (proposal docs); T-Q9-01–03 implementation — see [`PHASE-Q9-SPEC.md`](PHASE-Q9-SPEC.md).
+8. **Tickets:** T-Q9-00 (proposal docs); T-Q9-01–03 implementation — see [`PHASE-Q9-SPEC.md`](../04-delivery/specs/PHASE-Q9-SPEC.md).
 
 ### Resolution (ACCEPTED 2026-09-20, HUMAN-DELEGATED — auditor decisions, zero spend scope)
 
@@ -2948,7 +2948,7 @@ File Resources (T-3.2.06) store bytes in Postgres (`ResourceBlobs`) behind the `
 5. **Migration (dual-read + lazy backfill, proposed):** dual-read R2-first with Postgres fallback; lazy backfill of `ResourceBlobs` rows into R2 on read; `Resource` rows/metadata stay in Postgres always. Drop the `ResourceBlobs` table only in a **later migration after verified backfill** — never in the thin cutover.
 6. **Cap unchanged:** 5 MiB upload cap UNCHANGED unless a later ADR says otherwise.
 7. **Spanish UI:** no user-visible copy change expected in thin (ops-only); any error copy stays Spanish.
-8. **Tickets:** T-R2-00 (this proposal docs); T-R2-01–03 implementation — see [`PHASE-R2-SPEC.md`](PHASE-R2-SPEC.md). ACCEPTED 2026-09-21 (HUMAN-DELEGATED, R2-Q1–Q7 resolved above).
+8. **Tickets:** T-R2-00 (this proposal docs); T-R2-01–03 implementation — see [`PHASE-R2-SPEC.md`](../04-delivery/specs/PHASE-R2-SPEC.md). ACCEPTED 2026-09-21 (HUMAN-DELEGATED, R2-Q1–Q7 resolved above).
 
 ### Open questions (resolved 2026-09-21, HUMAN-DELEGATED — auditor decisions; kept for reference)
 
@@ -3026,7 +3026,7 @@ ADR-0030 shipped P1 (Owner pastes plain lyrics + chord list → deterministic pl
 4. **No new persistence tables** in thin (existing `Arrangement.Chords` text column only). No new blob MIME requirements. Server never stores vendor keys in the DB in this proposal (config model per L33-Q2).
 5. **Roles:** generate actions default Owner-only (same `RequireOwnerAsync` pattern as other Arrangement mutations); Member read-only consumes saved `Chords`. Whether Members may invoke generation is L33-Q6.
 6. **Spanish UI** for generate/review surfaces (“Generar con IA”, “Revisar borrador”, “Aplicar”, “Descartar”); sparse Playwright TCs per thin spec (T-LLM-03).
-7. **Tickets (gated on ACCEPTANCE):** T-LLM-00 (this proposal docs); T-LLM-01–03 implementation — see [`PHASE-LLM-SPEC.md`](PHASE-LLM-SPEC.md). No implementation branch authorized until Kevin ACCEPTS and resolves L33-Q1–Q6.
+7. **Tickets (gated on ACCEPTANCE):** T-LLM-00 (this proposal docs); T-LLM-01–03 implementation — see [`PHASE-LLM-SPEC.md`](../04-delivery/specs/PHASE-LLM-SPEC.md). No implementation branch authorized until Kevin ACCEPTS and resolves L33-Q1–Q6.
 
 ### Vendor comparison (neutral — FACTS about dimensions, no recommendation stated as fact)
 
@@ -3091,7 +3091,7 @@ Groups rehearse from audio maquetas stored as Arrangement Resources (ADR-0024; T
 7. **Q7 visibility: drafts are Owner-only.** Transcription endpoints require Owner (same `RequireOwnerAsync` pattern as other Arrangement mutations); job ids are unguessable Guids scoped to `(groupId, arrangementId)` and re-checked per request (ADR-0019: 404 non-member/unknown, 403 member non-Owner). Members consume only saved `Lyrics` / marks.
 8. **Writes use existing PATCH semantics only** (`expectedVersion` / 409 per ADR-0025); CSRF per ADR-0020 (POST is unsafe, GET status is safe). Concurrency mechanism unchanged.
 9. **Spanish UI** for the draft review surface (“Digitalizar audio”, “Revisar borrador”, “Aplicar marcas”, “Añadir a letra”, “Descartar”); sparse Playwright **TC-WSP-01** in T-W32-03.
-10. **Tickets:** T-W32-00 (proposal docs, merged PR #83); T-W32-01–03 implementation — see [`PHASE-WHISPER-SPEC.md`](PHASE-WHISPER-SPEC.md).
+10. **Tickets:** T-W32-00 (proposal docs, merged PR #83); T-W32-01–03 implementation — see [`PHASE-WHISPER-SPEC.md`](../04-delivery/specs/PHASE-WHISPER-SPEC.md).
 
 ### Consequences
 
@@ -3126,7 +3126,7 @@ ADR-0029 shipped a usable Practice player with manual ChordPro scroll. Musicians
 5. **Player:** reuse ADR-0029 custom chrome / HTML5 `<audio>` `timeupdate` (and seek) to resolve the active mark — no websocket, no conductor.
    **REVISED by ADR-0036:** an Owner-conducted position broadcast (1 Hz, last-writer-wins) MAY additionally move the local playhead/highlight; the per-device `timeupdate` path remains the local source of truth.
 6. **Spanish UI**; sparse Playwright **TC-PLAY-SYNC-01** in T-SYNC-03.
-7. **Tickets:** T-SYNC-00 (this ADR + [`PHASE-PLAY-SYNC-SPEC.md`](PHASE-PLAY-SYNC-SPEC.md)); T-SYNC-01–03 implementation — see that spec.
+7. **Tickets:** T-SYNC-00 (this ADR + [`PHASE-PLAY-SYNC-SPEC.md`](../04-delivery/specs/PHASE-PLAY-SYNC-SPEC.md)); T-SYNC-01–03 implementation — see that spec.
 8. **Firewall unchanged except ADR-0036:** no Whisper, cloud LLM, ML auto-marks; Q9 realtime beyond the Owner-conducted position broadcast stays FUTURE; no pitch, YouTube, S3, raising 5 MiB.
 
 ### Consequences

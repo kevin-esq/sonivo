@@ -17,8 +17,8 @@
 .scratch/backend.pid
 .scratch/*-pid.txt
 .scratch/dbtest.py
-src/**/.scratch/rls-validation/
-tests/**/.scratch/rls-validation/
+apps/api/src/**/.scratch/rls-validation/
+apps/api/tests/**/.scratch/rls-validation/
 .scratch/*.mjs
 .scratch/shots/
 .scratch/clyc-recon/
@@ -45,18 +45,17 @@ tests/**/.scratch/rls-validation/
 **/node_modules/
 **/dist/
 *.tsbuildinfo
-web/apps/app/storybook-static/
-web/apps/app/.next-e2e/
-web/apps/*/.next-*/
-web/output/playwright/
+apps/web/storybook-static/
+apps/web/.next-e2e/
+apps/*/.next-*/
+**/.next/
 output/playwright/
-web/apps/app/web/output/playwright/
 .turbo/
-mobile/android/.gradle/
-mobile/android/**/build/
+apps/android/.gradle/
+apps/android/**/build/
 
 # Playwright
-tests/**/artifacts/
+apps/api/tests/**/artifacts/
 **/test-results/
 **/playwright-report/
 **/blob-report/

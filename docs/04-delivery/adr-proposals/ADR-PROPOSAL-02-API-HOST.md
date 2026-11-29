@@ -20,7 +20,7 @@ records sequencing and validation; it does not amend the accepted topology.
 - `render.yaml` defines a separate Node Next.js service and a Docker API
   service. The API uses `/api/health` as its health check and sets
   `SONIVO_MIGRATE_ON_START=false`.
-- Root `compose.yaml` starts PostgreSQL only. `deploy/docker-compose.yml`
+- `infra/compose.yaml` starts PostgreSQL only. `infra/deploy/docker-compose.yml`
   defines API plus Caddy and still describes the accepted Hetzner topology.
 - `BillingWorker` and `GroupPurgeReplayWorker` are hosted services in the API
   process and poll durable database state. `DigitizeJobQueue` is intentionally

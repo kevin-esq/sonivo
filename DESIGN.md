@@ -1,6 +1,6 @@
 # DESIGN.md — Sonivo redesign visual world
 
-Canonical visual direction from ADR-0043 (ACCEPTED; waves W0–W5 shipped 2026-09-30). The implementation and usage guide is [`docs/design/DESIGN_SYSTEM.md`](docs/design/DESIGN_SYSTEM.md). Current evidence: light/dark shell (`web/apps/app/src/index.css`), sidebar + bottom-tab `GroupWorkspace.tsx`, currentColor `SonivoMark`.
+Canonical visual direction from ADR-0043 (ACCEPTED; waves W0–W5 shipped 2026-09-30). The implementation and usage guide is [`docs/design/DESIGN_SYSTEM.md`](docs/design/DESIGN_SYSTEM.md). Current evidence: light/dark shell (`apps/web/src/index.css`), sidebar + bottom-tab `GroupWorkspace.tsx`, currentColor `SonivoMark`.
 
 ---
 
@@ -62,7 +62,7 @@ Canonical visual direction from ADR-0043 (ACCEPTED; waves W0–W5 shipped 2026-0
 
 ## Component contracts
 
-- **Shared web contracts:** `web/apps/app/src/ui/shared-components.css` is imported by both Next and Vite entry stylesheets. Use its `.sonivo-page-title`, `.sonivo-score-header`, `.sonivo-tab-trigger`, and `.sonivo-choice-trigger` contracts so the two app entry points render the same shared controls.
+- **Shared web contracts:** `apps/web/src/ui/shared-components.css` is imported by both Next and Vite entry stylesheets. Use its `.sonivo-page-title`, `.sonivo-score-header`, `.sonivo-tab-trigger`, and `.sonivo-choice-trigger` contracts so the two app entry points render the same shared controls.
 - **Web page titles:** use `.sonivo-page-title` for authenticated page-level `h1` headings. Marketing, authentication, and focused full-screen experiences keep their own hierarchy.
 - **Web group pages:** use `GroupPageHeader` and `GroupSection`; group forms use `GroupInput`, `GroupTextArea`, and `GroupSelect`; actions use the `GroupButton` variants. These resolve the active Group's semantic tokens.
 - **Web account and shared panel:** use the fixed Sonivo primitives under `src/ui`; do not import group-scoped components into account routes.

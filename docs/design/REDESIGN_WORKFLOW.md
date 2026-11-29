@@ -13,7 +13,7 @@ Use this workflow for a requested screen redesign. Product truth, accepted ADRs,
 
 ## Storybook conventions
 
-- Stories belong beside real reusable UI components under `web/apps/app/src/` and use Spanish copy consistent with the app's default locale.
+- Stories belong beside real reusable UI components under `apps/web/src/` and use Spanish copy consistent with the app's default locale.
 - Include controls for meaningful public props and stories for supported interaction states. Keep mock data deterministic and avoid real user/group data.
 - Load the app's global stylesheet and language context through `.storybook/preview.tsx`.
 - Run with `npm run storybook --workspace=@sonivo/app`; build with `npm run build-storybook --workspace=@sonivo/app`.

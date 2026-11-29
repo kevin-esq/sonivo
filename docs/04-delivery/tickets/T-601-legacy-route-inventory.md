@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-web/apps/app/app; src/routing; Legacy adapters; package; e2e/tests
+apps/web/app; src/routing; Legacy adapters; package; e2e/tests
 
 ## Implementation plan
 

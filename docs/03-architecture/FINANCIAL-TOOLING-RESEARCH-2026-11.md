@@ -7,7 +7,7 @@
 
 ## 1. Decision for Sonivo's current release
 
-**DECISION — consistent with accepted ADR-0111/0115/0116:** keep the configured payment provider as the payment and recurring-renewal authority; keep entitlements, billing records, and Group authorization in Sonivo; send accounting facts to the system of administration only. Sonivo already integrates Stripe.net 53.1.0 in `src/Sonivo.Infrastructure/Sonivo.Infrastructure.csproj`. Its upstream repository identifies it as the .NET client and Apache-2.0 licensed. This is the runtime OSS adopted for payment API access.
+**DECISION — consistent with accepted ADR-0111/0115/0116:** keep the configured payment provider as the payment and recurring-renewal authority; keep entitlements, billing records, and Group authorization in Sonivo; send accounting facts to the system of administration only. Sonivo already integrates Stripe.net 53.1.0 in `apps/api/src/Sonivo.Infrastructure/Sonivo.Infrastructure.csproj`. Its upstream repository identifies it as the .NET client and Apache-2.0 licensed. This is the runtime OSS adopted for payment API access.
 
 **DO NOT ADD Kill Bill, Lago, OpenMeter, or another self-hosted billing engine to this release.** Kill Bill would add a Java service and a second subscription/catalog state model beside the accepted Stripe authority. Lago is centered on usage billing and carries AGPL-3.0; Sonivo's current accepted product uses fixed monthly tiers, not metered charges. This is a fit decision, not a claim that those projects are poor software. Revisit only if Sonivo accepts a requirement that Stripe plus Sonivo cannot satisfy.
 
@@ -29,7 +29,7 @@ The following work was not performed: deployment benchmarks, paid-plan compariso
 
 ## 3. Existing Sonivo foundation
 
-**FACT — accepted constraints:** ADR-0111/0115/0116 and [the Stripe billing spec](PHASE-STRIPE-BILLING-SPEC.md) govern implementation. The billing provider, account billing boundary, plan terms, and in-page card flow are already recorded as accepted decisions.
+**FACT — accepted constraints:** ADR-0111/0115/0116 and [the Stripe billing spec](../04-delivery/specs/PHASE-STRIPE-BILLING-SPEC.md) govern implementation. The billing provider, account billing boundary, plan terms, and in-page card flow are already recorded as accepted decisions.
 
 - One entitlement catalog defines Starter, Pro, and Studio capabilities.
 - Organization is an accepted billing/limits container, not an alternate Group ACL engine.
@@ -43,13 +43,13 @@ The following work was not performed: deployment benchmarks, paid-plan compariso
 
 | Surface | Existing behavior | Why it matters for Stripe |
 | --- | --- | --- |
-| [`IPaymentProvider`](../../src/Sonivo.Domain/Billing/Payments/IPaymentProvider.cs) | Manual/Sandbox enum; synchronous checkout; normalized webhook | Reuse the boundary; review asynchronous network calls and richer provider identity requirements. |
-| [`StartCheckoutHandler`](../../src/Sonivo.Application/Billing/Payments/StartCheckoutHandler.cs) | Requires Group Owner; passes plan and caller-supplied return URLs; customer email is null | Keep authorization; establish a stable customer mapping, URL policy, and retry identity. |
-| [`ProcessPaymentWebhookHandler`](../../src/Sonivo.Application/Billing/Payments/ProcessPaymentWebhookHandler.cs) | Verifies, checks event ID, applies state, records event in a transaction | Good foundation; review concurrent duplicates, event ordering, correlation, and recovery. |
-| [`PlanCatalog`](../../src/Sonivo.Domain/Billing/PlanCatalog.cs) | Default is Studio; unknown IDs resolve to default; monthly MXN placeholders | Legacy fallback must not silently grant paid capabilities to invalid/unmapped provider prices. |
-| [`Program.cs`](../../src/Sonivo.Api/Program.cs) | Checkout API validates known plan; webhook reads `X-Sonivo-Signature`; 64 KiB payload limit | Stripe needs its own signature protocol; prove selected event payloads fit the existing limit. |
-| [`WebhookEventConfiguration`](../../src/Sonivo.Infrastructure/Persistence/Configurations/WebhookEventConfiguration.cs) | Event ID is the primary key | Database uniqueness exists; this alone does not prove graceful duplicate handling under concurrency. |
-| [`EfWebhookEventStore`](../../src/Sonivo.Infrastructure/Persistence/EfWebhookEventStore.cs) | Checks existence separately, then inserts and saves | Test two simultaneous deliveries and transaction behavior on conflict. |
+| [`IPaymentProvider`](../../apps/api/src/Sonivo.Domain/Billing/Payments/IPaymentProvider.cs) | Manual/Sandbox enum; synchronous checkout; normalized webhook | Reuse the boundary; review asynchronous network calls and richer provider identity requirements. |
+| [`StartCheckoutHandler`](../../apps/api/src/Sonivo.Application/Billing/Payments/StartCheckoutHandler.cs) | Requires Group Owner; passes plan and caller-supplied return URLs; customer email is null | Keep authorization; establish a stable customer mapping, URL policy, and retry identity. |
+| [`ProcessPaymentWebhookHandler`](../../apps/api/src/Sonivo.Application/Billing/Payments/ProcessPaymentWebhookHandler.cs) | Verifies, checks event ID, applies state, records event in a transaction | Good foundation; review concurrent duplicates, event ordering, correlation, and recovery. |
+| [`PlanCatalog`](../../apps/api/src/Sonivo.Domain/Billing/PlanCatalog.cs) | Default is Studio; unknown IDs resolve to default; monthly MXN placeholders | Legacy fallback must not silently grant paid capabilities to invalid/unmapped provider prices. |
+| [`Program.cs`](../../apps/api/src/Sonivo.Api/Program.cs) | Checkout API validates known plan; webhook reads `X-Sonivo-Signature`; 64 KiB payload limit | Stripe needs its own signature protocol; prove selected event payloads fit the existing limit. |
+| [`WebhookEventConfiguration`](../../apps/api/src/Sonivo.Infrastructure/Persistence/Configurations/WebhookEventConfiguration.cs) | Event ID is the primary key | Database uniqueness exists; this alone does not prove graceful duplicate handling under concurrency. |
+| [`EfWebhookEventStore`](../../apps/api/src/Sonivo.Infrastructure/Persistence/EfWebhookEventStore.cs) | Checks existence separately, then inserts and saves | Test two simultaneous deliveries and transaction behavior on conflict. |
 
 **FACT:** `VerifiedWebhook.CurrentPeriodEndsAt` is present but not used by the inspected `Apply` method. `trialing` calls `StartTrial`, which derives a fresh trial end from the local clock. These are review targets before using real provider events; no exploit or production failure was reproduced.
 

@@ -24,13 +24,13 @@ Run only commands relevant to a ticket, and report unmet infrastructure rather t
 
 - Documentation-only: `git diff --check` must exit 0; every changed relative Markdown link must resolve. No repository-wide link-check command was found during this review.
 - .NET API/backend: `dotnet build Sonivo.slnx` and `dotnet test Sonivo.slnx` must exit 0. Integration tests require PostgreSQL as described in `README.md` and `docs/03-architecture/TESTING.md`.
-- Web: from `web/`, run `npm run build`; it must exit 0. Playwright journeys require the configured API/database and run from `e2e/` with `npm test -- tests/<feature>.spec.ts`.
-- Android: from `mobile/android/`, run `./gradlew test` (Windows: `./gradlew.bat test`); it must exit 0.
-- iOS: on macOS, run `xcodebuild -list -project mobile/ios/Sonivo.xcodeproj`, then run tests with the listed scheme. Linux/Windows cannot verify the Xcode build.
+- Web: from repository root, run `npm ci` and `npm run build`; it must exit 0. Playwright journeys require the configured API/database and run from `e2e/` with `npm test -- tests/<feature>.spec.ts`.
+- Android: from `apps/android/`, run `./gradlew test` (Windows: `./gradlew.bat test`); it must exit 0.
+- iOS: on macOS, run `xcodebuild -list -project apps/ios/Sonivo.xcodeproj`, then run tests with the listed scheme. Linux/Windows cannot verify the Xcode build.
 
 Each ticket’s own focused tests remain mandatory even when these broad commands pass.
 
-For the English-prose regression check, run `node --test scripts/tests/english-doc-check.test.mjs` and `node scripts/check-english-docs.mjs`. The heuristic checks added lines in Markdown diffs; it does not translate text or validate untouched legacy documents. It skips code, quoted examples, test fixtures, and localized content. Review candidate lines manually; use `<!-- english-doc-check: ignore-line -->` only for a confirmed false positive.
+For the English-prose regression check, run `node --test tools/scripts/tests/english-doc-check.test.mjs` and `node tools/scripts/check-english-docs.mjs`. The heuristic checks added lines in Markdown diffs; it does not translate text or validate untouched legacy documents. It skips code, quoted examples, test fixtures, and localized content. Review candidate lines manually; use `<!-- english-doc-check: ignore-line -->` only for a confirmed false positive.
 
 ## ADR proposal placement
 

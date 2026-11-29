@@ -14,7 +14,7 @@ According to the infrastructure index:
 
 - **Backend:** .NET 10.0 (`Sonivo.Api`, `Sonivo.Application`, `Sonivo.Domain`, `Sonivo.Infrastructure`) with EF Core, ASP.NET Core Identity, and PostgreSQL (`compose.yaml`).
 - **Frontend:** React 19 + Vite + Tailwind CSS v4 (`sonivo-web`) with TypeScript 6, Lucide React, `qrcode.react`, and the SignalR client.
-- **Authorized skills and rules:** 14 local skills (`code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `impeccable`, `implement`, `prototype`, `research`, `resolving-merge-conflicts`, `tdd`, `to-spec`, and `to-tickets`) and the binding policy in [`TOOLING-AUDIT.md`](file:///p:/repos/sonivo/docs/tooling/TOOLING-AUDIT.md).
+- **Authorized skills and rules:** 14 local skills (`code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `impeccable`, `implement`, `prototype`, `research`, `resolving-merge-conflicts`, `tdd`, `to-spec`, and `to-tickets`) and the binding policy in [`TOOLING-AUDIT.md`](../tooling/TOOLING-AUDIT.md).
 
 ---
 

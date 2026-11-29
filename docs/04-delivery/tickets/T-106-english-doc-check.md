@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-`scripts/check-english-docs.mjs`; `scripts/tests/english-doc-check.test.mjs`; `scripts/tests/fixtures/english-doc-check/`; `.github/workflows/ci.yml`; `docs/04-delivery/README.md`.
+`tools/scripts/check-english-docs.mjs`; `tools/scripts/tests/english-doc-check.test.mjs`; `tools/scripts/tests/fixtures/english-doc-check/`; `.github/workflows/ci.yml`; `docs/04-delivery/README.md`.
 
 ## Implementation plan
 
@@ -36,7 +36,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 **Commands and expected results:** use the relevant commands in [README.md](../README.md#validation-command-reference). Commands exit 0, focused regression tests pass, and required external infrastructure is available. Report unmet prerequisites; never claim an unrun check.
 
 
-`node --test scripts/tests/english-doc-check.test.mjs`; run `node scripts/check-english-docs.mjs` against the branch diff; CI invokes both commands.
+`node --test tools/scripts/tests/english-doc-check.test.mjs`; run `node tools/scripts/check-english-docs.mjs` against the branch diff; CI invokes both commands.
 
 ## Rollback plan
 

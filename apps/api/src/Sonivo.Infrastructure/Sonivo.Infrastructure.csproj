@@ -1,0 +1,51 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <!-- SCA gate: pin patched transitive crypto packages (GHSA-* on 10.0.x). -->
+    <PackageReference Include="Stripe.net" Version="53.1.0" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" />
+
+    <ProjectReference Include="..\Sonivo.Application\Sonivo.Application.csproj" />
+    <ProjectReference Include="..\Sonivo.Domain\Sonivo.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- SECURITY-AUDIT-2026-09 M4: 9.0.18+ pulls System.Security.Cryptography.Xml >= 9.0.18,
+         clearing all 8 High advisories (CVE-2026-26171/33116/47304 et al., GHSA-37gx/w3x6/cvvh/g8r8/23rf/8q5v/mmjf/6588). -->
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="10.0.12" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.12" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+    <PackageReference Include="OpenIddict.EntityFrameworkCore" Version="7.7.2" />
+    <!-- ADR-0035 ACCEPTED: S3-compatible R2 backend (pinned v3 per the documented R2 dotnet example). -->
+    <PackageReference Include="AWSSDK.S3" Version="4.0.103.4" />
+    <!-- ADR-0068: provider-agnostic email over SMTP (the one protocol every provider speaks). -->
+    <PackageReference Include="MailKit" Version="4.18.1" />
+    <!-- ADR-0032: local whisper.cpp transcription (managed + official native runtime companion, pinned in lockstep). -->
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\..\tools\scripts\db\verify-runtime-principal.sql">
+      <LogicalName>Sonivo.Infrastructure.Persistence.verify-runtime-principal.sql</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

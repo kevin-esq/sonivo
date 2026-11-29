@@ -1,6 +1,6 @@
 ---
 name: frontend-architecture
-description: Sonivo frontend structure and language rules. Use when adding, moving, splitting, or reviewing files under web/apps/app/src (or any Sonivo UI): where a component/hook/util belongs, when to split a page, how the API layer and i18n locales are organized, and the hard rule that code/back-end/routes stay English while only user-visible UI copy is localized (es/en/pt). Do not use for backend-only or non-UI work.
+description: Sonivo frontend structure and language rules. Use when adding, moving, splitting, or reviewing files under apps/web/src (or any Sonivo UI): where a component/hook/util belongs, when to split a page, how the API layer and i18n locales are organized, and the hard rule that code/back-end/routes stay English while only user-visible UI copy is localized (es/en/pt). Do not use for backend-only or non-UI work.
 ---
 
 # Frontend Architecture (Sonivo)

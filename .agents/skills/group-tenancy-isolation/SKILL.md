@@ -98,13 +98,13 @@ modelBuilder.Entity<Song>()
 
 ## Enforcement (making it mandatory)
 
-- **Build-time:** `tests/Sonivo.Integration.Tests/GroupIsolationArchitectureTests.cs`
+- **Build-time:** `apps/api/tests/Sonivo.Integration.Tests/GroupIsolationArchitectureTests.cs`
   fails if a tenant store exposes an unscoped `GetByIdAsync(entityId)` or an
   ambient tenant accessor appears. A documented `AllowedUnscoped` set exists for
   genuinely non-tenant stores; adding to it requires justification.
 - **Generation-time:** this skill + ADR-0079.
 - **Runtime:** `GroupAccessService` + the affected service's own tenant test.
-  Existing IDOR coverage: `tests/Sonivo.Application.Tests/ApplyEventPlanUseCaseTests.cs`.
+  Existing IDOR coverage: `apps/api/tests/Sonivo.Application.Tests/ApplyEventPlanUseCaseTests.cs`.
 
 ## Current stack (do not assume otherwise)
 

@@ -24,8 +24,8 @@ accepted decisions and their scope firewalls live in
 [`docs/03-architecture/DECISIONS.md`](docs/03-architecture/DECISIONS.md).
 
 The backend is on **.NET 10 / C# 14** (native upgrade, PR
-[#214](https://github.com/kevin-esq/sonivo/pull/214)): `net10.0` across `src/` and
-`tests/`, EF Core 10 + Npgsql 10, and the CI/Docker toolchain on the .NET 10
+[#214](https://github.com/kevin-esq/sonivo/pull/214)): `net10.0` under `apps/api/src/` and
+`apps/api/tests/`, EF Core 10 + Npgsql 10, and the CI/Docker toolchain on the .NET 10
 SDK/runtime.
 
 > Product changes require explicit authorization. See [`AGENTS.md`](AGENTS.md)
@@ -49,19 +49,24 @@ event sourcing.
 
 ```text
 Sonivo.slnx
-compose.yaml                 # local PostgreSQL only (host port 5433)
+apps/
+  api/src/                   # .NET API, Application, Domain and Infrastructure
+  api/tests/                 # .NET unit, API and integration tests
+  web/                       # Next.js product application
+  marketing/                 # marketing site
+  docs-site/                 # Fumadocs site
+  android/                   # Android native app
+  ios/                       # iOS native app
+  mobile/                    # shared native mobile configuration
+infra/
+  Dockerfile                 # API + static web image
+  compose.yaml               # local PostgreSQL only (host port 5433)
+  deploy/                    # Caddy + production Compose files
+packages/                    # shared TypeScript packages
+tools/
+  scripts/                   # repository scripts and database helpers
+  lyrics-migration/          # one-off lyrics migration tool
 Directory.Build.props        # NuGet audit / DevSecOps gates
-src/
-  Sonivo.Api/                # ASP.NET Core Web API (endpoints, auth, SignalR hubs)
-  Sonivo.Application/        # use cases (commands / queries)
-  Sonivo.Domain/             # aggregates (Group, Song, Arrangement, …)
-  Sonivo.Infrastructure/     # EF Core, Identity, blobs, external services
-tests/
-  Sonivo.Domain.Tests/
-  Sonivo.Application.Tests/
-  Sonivo.Api.Tests/
-  Sonivo.Integration.Tests/  # EF model + PostgreSQL-backed
-web/apps/app/                # Next.js App Router app (React 19 + Tailwind CSS 4)
 e2e/                         # Playwright critical journeys
 docs/                        # product, domain, architecture, tooling
 .github/workflows/           # ci.yml, codeql.yml, security.yml
@@ -94,8 +99,8 @@ docs/                        # product, domain, architecture, tooling
 ### 1. Local PostgreSQL
 
 ```powershell
-docker compose up -d
-docker compose exec postgres pg_isready -U sonivo -d sonivo_dev
+docker compose -f infra/compose.yaml up -d
+docker compose -f infra/compose.yaml exec postgres pg_isready -U sonivo -d sonivo_dev
 ```
 
 The runtime uses the constrained `sonivo_app` database role. The compose
@@ -103,21 +108,21 @@ bootstrap creates it on a fresh database; apply it to an existing local volume
 once with:
 
 ```powershell
-./scripts/db/bootstrap-rls-roles.ps1
+./tools/scripts/db/bootstrap-rls-roles.ps1
 ```
 
 After provisioning or updating the role, run
-`./scripts/db/apply-migrations.ps1` to apply the reviewed table grants and
+`./tools/scripts/db/apply-migrations.ps1` to apply the reviewed table grants and
 verify the connected runtime principal before starting the API. This helper is
 local-only and always forces the Compose database at `localhost:5433`; it
 ignores inherited `SONIVO_MIGRATION_CONNECTION` values. Production migrations
 must use the separate operator-controlled deployment procedure below.
 
-Development runtime connection (`src/Sonivo.Api/appsettings.Development.json`):
+Development runtime connection (`apps/api/src/Sonivo.Api/appsettings.Development.json`):
 
 `Host=localhost;Port=5433;Database=sonivo_dev;Username=sonivo_app;Password=sonivo-app-dev-only`
 (development-only credentials). The `sonivo` owner account is reserved for
-local migrations; `./scripts/db/apply-migrations.ps1` updates the schema and
+local migrations; `./tools/scripts/db/apply-migrations.ps1` updates the schema and
 applies the reviewed runtime table grants. Run it before starting the API on a
 new database or after changing migrations.
 
@@ -125,10 +130,10 @@ new database or after changing migrations.
 
 ```powershell
 dotnet restore Sonivo.slnx
-./scripts/db/apply-migrations.ps1
+./tools/scripts/db/apply-migrations.ps1
 dotnet build Sonivo.slnx
 dotnet test Sonivo.slnx          # requires PostgreSQL for the integration project
-dotnet run --project src/Sonivo.Api --launch-profile http
+dotnet run --project apps/api/src/Sonivo.Api --launch-profile http
 ```
 
 API: `http://localhost:5171`
@@ -136,9 +141,8 @@ API: `http://localhost:5171`
 ### 3. Frontend
 
 ```powershell
-cd web/apps/app
-npm install
-npm run dev
+npm ci
+npm run app
 ```
 
 Next.js dev server: `http://localhost:5173` (proxies `/api` and `/hubs` to the API).
@@ -159,7 +163,7 @@ The API must run with the E2E-only mailbox bypass enabled (`POST
 
 ```powershell
 $env:Auth__EnableTestHook = "true"
-dotnet run --project src/Sonivo.Api --launch-profile http
+dotnet run --project apps/api/src/Sonivo.Api --launch-profile http
 ```
 
 See [`docs/03-architecture/TESTING.md`](docs/03-architecture/TESTING.md).

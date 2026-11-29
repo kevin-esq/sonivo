@@ -110,7 +110,7 @@ RLS is defense in depth against missing tenant predicates. It does not replace
 `GroupAccessService`, role capabilities, hierarchical item checks, or explicit
 Group-scoped loads. It does not protect against arbitrary SQL executed with the
 application runtime credential. See [ADR-0086](DECISIONS.md) and the
-[Phase 4.2 rollout gates](PHASE-4.2-POSTGRESQL-RLS-SPEC.md).
+[Phase 4.2 rollout gates](../04-delivery/specs/PHASE-4.2-POSTGRESQL-RLS-SPEC.md).
 
 ---
 

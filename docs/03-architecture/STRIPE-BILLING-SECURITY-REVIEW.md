@@ -58,7 +58,7 @@ The connected Stripe account is `New business sandbox` in test mode. Eight MXN P
 
 ### High: financial tables lack dedicated PostgreSQL row policies
 
-`scripts/db/grant-runtime-privileges.sql` grants the runtime role read/write access to all billing organizations, links, operations, trials and inbox rows. The isolated migrated database had zero `pg_policies` on 2026-11-03; Sonivo's broader RLS deployment remains a separate gated rollout. Application endpoints check active Group membership and billing titular, but a compromised runtime SQL context could read another organization's financial records. Keep live billing disabled until the existing RLS rollout supplies reviewed financial-table policies and negative cross-Group tests. Do not claim database isolation from the API tests alone.
+`tools/scripts/db/grant-runtime-privileges.sql` grants the runtime role read/write access to all billing organizations, links, operations, trials and inbox rows. The isolated migrated database had zero `pg_policies` on 2026-11-03; Sonivo's broader RLS deployment remains a separate gated rollout. Application endpoints check active Group membership and billing titular, but a compromised runtime SQL context could read another organization's financial records. Keep live billing disabled until the existing RLS rollout supplies reviewed financial-table policies and negative cross-Group tests. Do not claim database isolation from the API tests alone.
 
 Live writes now also require `Payments:Stripe:FinancialRlsReady=true`, defaulting to false. Set it only after the runtime-principal, policy, and negative database-test gates pass against the production schema. This configuration gate does not replace database verification.
 

@@ -43,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           failed=0
-          for proj in $(git ls-files 'src/*.csproj' 'src/*/*.csproj' 'tests/*.csproj' 'tests/*/*.csproj'); do
+          for proj in $(git ls-files 'apps/api/src/*.csproj' 'apps/api/src/*/*.csproj' 'apps/api/tests/*.csproj' 'apps/api/tests/*/*.csproj'); do
             echo "Scanning $proj"
             json=$(dotnet list package --project "$proj" --vulnerable --include-transitive --format json --output-version 1)
             count=$(jq '[.projects[]?.frameworks[]? | (.topLevelPackages // []) + (.transitivePackages // []) | .[]] | length' <<< "$json")
