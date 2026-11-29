@@ -4,13 +4,14 @@ using Microsoft.AspNetCore.Mvc;
 using Sonivo.Application.Repertoire;
 using Sonivo.Infrastructure.Identity;
 
-namespace Sonivo.Api.Repertoire;
+namespace Sonivo.Api.Endpoints.V1.Repertoire;
 
 public static class ChordProEndpoints
 {
     public static void MapChordProEndpoints(this WebApplication app)
     {
-        app.MapPost("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/chordpro/convert", async (
+        var v1 = app.MapGroup("/api/v1");
+        v1.MapPost("/groups/{groupId:guid}/arrangements/{arrangementId:guid}/chordpro/convert", async (
             Guid groupId,
             Guid arrangementId,
             ChordProConversionRequest request,

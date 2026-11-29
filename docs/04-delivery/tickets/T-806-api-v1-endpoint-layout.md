@@ -1,6 +1,6 @@
 # T-806 — Place API v1 endpoint modules under versioned feature folders
 
-**Metadata:** phase 8; status **In review**; priority P1; size M; risk medium; depends on T-201, T-203, and T-805; blocks none; suggested owner Kevin.
+**Metadata:** phase 8; status **Merged (#397)**; priority P1; size M; risk medium; depends on T-201, T-203, and T-805; blocks none; suggested owner Kevin.
 
 ## Context and why
 

@@ -1,3 +1,5 @@
+namespace Sonivo.Api.Endpoints.V1.Tenancy;
+
 internal sealed record CreateGroupRequest(string? Name);
 internal sealed record ChangeGroupSlugRequest(string? Slug);
 internal sealed record CreateRosterMemberRequest(string? DisplayName, string? Email, bool GrantAccess, string? Handle = null);
@@ -26,7 +28,6 @@ internal sealed record UpdateGroupBrandingRequest(
     bool ShowSonivoCredit);
 internal sealed record CreateInvitationRequest(string? Email);
 internal sealed record UpdateGroupRequest(string? Name, int ExpectedVersion);
-internal sealed record UpdateGroupSongTagsRequest(int ExpectedVersion, string[]? Tags);
 internal sealed record ChangeMemberRoleRequest(string? Role);
 internal sealed record SetMemberAccessRequest(bool? Enabled);
 internal sealed record SetMusicalRoleRequest(string? MusicalRole);
@@ -40,6 +41,3 @@ internal sealed record CreateGroupRoleRequest(string? Name, string? Description,
 internal sealed record UpdateGroupRoleRequest(string? Name, string? Description, string[]? Permissions, bool? ExtendsBaseRole);
 
 internal sealed record SetMemberGroupRoleRequest(Guid? GroupRoleId);
-
-
-internal sealed record SetResourceGrantRequest(string? ResourceType, Guid ResourceId, bool? Granted);

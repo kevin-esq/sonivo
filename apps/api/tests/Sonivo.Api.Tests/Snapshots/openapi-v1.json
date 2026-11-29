@@ -6926,22 +6926,22 @@
   ],
   "tags": [
     {
-      "name": "SessionHandoffEndpoints"
-    },
-    {
       "name": "Sonivo.Api"
     },
     {
-      "name": "Lyrics"
-    },
-    {
-      "name": "Repertoire"
+      "name": "SessionHandoffEndpoints"
     },
     {
       "name": "Billing Administration"
     },
     {
       "name": "Group ownership"
+    },
+    {
+      "name": "Lyrics"
+    },
+    {
+      "name": "Repertoire"
     }
   ]
 }

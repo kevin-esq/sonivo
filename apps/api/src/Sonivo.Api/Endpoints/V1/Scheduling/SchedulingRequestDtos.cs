@@ -1,3 +1,5 @@
+namespace Sonivo.Api.Endpoints.V1.Scheduling;
+
 internal sealed record CreateSetlistRequest(string? Name);
 internal sealed record UpdateSetlistRequest(string? Name, int ExpectedVersion);
 internal sealed record ReplaceSetlistItemsRequest(

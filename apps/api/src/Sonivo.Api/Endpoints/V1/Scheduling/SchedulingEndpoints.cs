@@ -6,12 +6,15 @@ using Microsoft.AspNetCore.Identity;
 using Sonivo.Application.Tenancy;
 using Sonivo.Infrastructure.Identity;
 
+
+namespace Sonivo.Api.Endpoints.V1.Scheduling;
 internal static class SchedulingEndpoints
 {
     internal static void MapSchedulingEndpoints(this WebApplication endpoints)
     {
         // ADR-0053: upcoming events across the caller's groups (Inicio dashboard).
-        endpoints.MapGet("/api/v1/activity/upcoming", async (
+        var v1 = endpoints.MapGroup("/api/v1");
+        v1.MapGet("/activity/upcoming", async (
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
             ListUpcomingActivityHandler handler,
@@ -30,7 +33,7 @@ internal static class SchedulingEndpoints
         .RequireAuthorization();
 
         // ADR-0053 addendum: general calendar across the caller's groups (read-only).
-        endpoints.MapGet("/api/v1/activity/calendar", async (
+        v1.MapGet("/activity/calendar", async (
             string? from,
             string? to,
             ClaimsPrincipal principal,

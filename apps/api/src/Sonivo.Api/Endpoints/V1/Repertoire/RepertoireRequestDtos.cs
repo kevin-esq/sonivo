@@ -1,3 +1,5 @@
+namespace Sonivo.Api.Endpoints.V1.Repertoire;
+
 /// <summary>LRC import payload. Send <c>contentBase64</c> to exercise BOM/encoding detection.</summary>
 internal sealed record ImportLrcRequest(string? Content, string? ContentBase64, int? OffsetMs);
 internal sealed record CreateSongRequest(
@@ -57,3 +59,5 @@ internal sealed record UpdateLinkResourceRequest(
     string? Part,
     string? Note);
 internal sealed record DigitizeRequest(Guid ResourceId);
+internal sealed record UpdateGroupSongTagsRequest(int ExpectedVersion, string[]? Tags);
+internal sealed record SetResourceGrantRequest(string? ResourceType, Guid ResourceId, bool? Granted);

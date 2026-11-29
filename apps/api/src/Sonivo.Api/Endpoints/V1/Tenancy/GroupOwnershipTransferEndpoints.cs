@@ -2,7 +2,7 @@ using System.Security.Claims;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Tenancy;
 
-namespace Sonivo.Api.Tenancy;
+namespace Sonivo.Api.Endpoints.V1.Tenancy;
 
 internal static class GroupOwnershipTransferEndpoints
 {
@@ -10,7 +10,8 @@ internal static class GroupOwnershipTransferEndpoints
 
     public static void MapGroupOwnershipTransferEndpoints(this WebApplication app)
     {
-        var routes = app.MapGroup("/api/v1/groups/{groupId:guid}/ownership-transfer")
+        var v1 = app.MapGroup("/api/v1");
+        var routes = v1.MapGroup("/groups/{groupId:guid}/ownership-transfer")
             .RequireAuthorization().WithTags("Group ownership");
 
         routes.MapGet("", async (Guid groupId, ClaimsPrincipal principal,
