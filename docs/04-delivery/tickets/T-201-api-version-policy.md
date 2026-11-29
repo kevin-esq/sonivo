@@ -1,6 +1,6 @@
 # T-201 — Implement approved API v1 route policy
 
-**Metadata:** phase 2; status **In review**; priority P0; size M; risk high; depends on T-202 (merged #388); blocks T-203; suggested owner Kevin.
+**Metadata:** phase 2; status **Merged (#393)**; priority P0; size M; risk high; depends on T-202 (merged #388); blocks T-203; suggested owner Kevin.
 
 ## Context and why
 

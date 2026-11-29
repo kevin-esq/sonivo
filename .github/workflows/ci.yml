@@ -94,6 +94,11 @@ jobs:
             -v "$PWD/scripts/db:/scripts:ro" \
             postgres:16.6 psql -h 127.0.0.1 -U sonivo_app -d sonivo_plans_ci \
               -v ON_ERROR_STOP=1 -f /scripts/verify-runtime-principal.sql
+      - name: Verify OpenAPI contract baseline
+        run: >
+          dotnet test tests/Sonivo.Api.Tests/Sonivo.Api.Tests.csproj
+          --no-build --configuration Release
+          --filter FullyQualifiedName~OpenApiBaselineTests
       - name: Test
         env:
           SONIVO_TEST_PG: Host=localhost;Port=5432;Database=sonivo_plans_ci;Username=sonivo;Password=sonivo

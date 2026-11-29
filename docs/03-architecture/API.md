@@ -31,10 +31,38 @@ documented by this file and tested by `EndpointInventoryTests` and
 `ProblemDetailsApiTests`; consumers must not treat the OpenAPI snapshot as a
 complete security or error contract yet.
 
-**PROPOSAL:** Extend the contract in a separate ticket before using this
-document to generate clients. Keep the endpoint-inventory snapshot as the
-authorization/rate-limit metadata guard until the OpenAPI document expresses
-those contracts directly.
+**PROPOSAL (T-203):** Keep the reviewed OpenAPI snapshot as the CI drift
+artifact. Do not generate clients from it yet. The API document does not encode
+the runtime cookie/CSRF or native bearer-auth flows, and its Problem Details
+responses are incomplete. Keep the endpoint-inventory snapshot as the
+authorization/rate-limit metadata guard until OpenAPI describes those contracts
+directly.
+
+**PROPOSAL (T-203 client-generation review):** The web
+[`client.ts`](../../web/packages/api-client/src/client.ts) owns cookie
+credentials, CSRF, and `ApiError`; Android centralizes routes in
+[`ApiEndpoints.kt`](../../mobile/android/app/src/main/java/lat/sonivo/android/data/api/ApiEndpoints.kt)
+and bearer-token requests in
+[`NativeApiClient.kt`](../../mobile/android/app/src/main/java/lat/sonivo/android/data/api/NativeApiClient.kt);
+iOS uses `URLSession`, `Codable`, and native OAuth/version-gate handling in
+[`MobileAPI.swift`](../../mobile/ios/Sonivo/Data/API/MobileAPI.swift). Generated
+transport code would replace or wrap these client-specific boundaries. OpenAPI
+currently does not describe their authentication or error contracts, so
+generated output cannot preserve those behaviors without custom
+templates/adapters and additional contract work.
+
+Two permissive-license options were reviewed, but neither is adopted:
+
+| Option | Official capability and license | Fit for this ticket |
+| ------ | -------------------------------- | -------------------- |
+| `openapi-typescript` | Generates runtime-free TypeScript types from OpenAPI 3.0/3.1; MIT ([official project documentation](https://openapi-ts.dev/introduction), [license](https://github.com/openapi-ts/openapi-typescript/blob/main/packages/openapi-typescript/LICENSE)). | Web types only; does not generate the existing fetch/CSRF/error transport and does not cover Kotlin or Swift. |
+| OpenAPI Generator | Provides stable Kotlin and Swift 6 client generators; Apache-2.0 ([Kotlin generator](https://openapi-generator.tech/docs/generators/kotlin/), [Swift 6 generator](https://openapi-generator.tech/docs/generators/swift6/), [license](https://github.com/OpenAPITools/openapi-generator/blob/master/LICENSE)). | A broad generated runtime would displace current native transport and decoding idioms. The specification's auth/error omissions need resolution first. |
+
+The generator's license does not establish the license of each generated
+runtime dependency; audit those separately. Keep generation separate. Revisit
+it only after the OpenAPI auth, nullability, and error contract is complete, a
+representative output is reviewed for each client, and the owner approves
+generated files and runtime dependencies.
 
 **ACCEPTED (ADR-0120):** Public REST routes use `/api/v1`. Legacy `/api/...`
 routes rewrite to the same v1 endpoints until three months after the first
