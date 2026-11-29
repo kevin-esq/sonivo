@@ -16,7 +16,7 @@ The document endpoint requires an authenticated cookie under the fallback
 authorization policy. No Swagger UI or build-time generator is configured.
 
 **FACT:** The reviewed snapshot is
-[`tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json`](../../tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json).
+[`apps/api/tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json`](../../apps/api/tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json).
 It includes health and client-error routes, plus the signed internal admin API
 routes. It excludes SignalR hubs, the OpenAPI endpoint itself, and API/SPA
 fallback endpoints. Admin endpoints remain disabled unless their independent
@@ -39,13 +39,13 @@ authorization/rate-limit metadata guard until OpenAPI describes those contracts
 directly.
 
 **PROPOSAL (T-203 client-generation review):** The web
-[`client.ts`](../../web/packages/api-client/src/client.ts) owns cookie
+[`client.ts`](../../packages/api-client/src/client.ts) owns cookie
 credentials, CSRF, and `ApiError`; Android centralizes routes in
-[`ApiEndpoints.kt`](../../mobile/android/app/src/main/java/lat/sonivo/android/data/api/ApiEndpoints.kt)
+[`ApiEndpoints.kt`](../../apps/android/app/src/main/java/lat/sonivo/android/data/api/ApiEndpoints.kt)
 and bearer-token requests in
-[`NativeApiClient.kt`](../../mobile/android/app/src/main/java/lat/sonivo/android/data/api/NativeApiClient.kt);
+[`NativeApiClient.kt`](../../apps/android/app/src/main/java/lat/sonivo/android/data/api/NativeApiClient.kt);
 iOS uses `URLSession`, `Codable`, and native OAuth/version-gate handling in
-[`MobileAPI.swift`](../../mobile/ios/Sonivo/Data/API/MobileAPI.swift). Generated
+[`MobileAPI.swift`](../../apps/ios/Sonivo/Data/API/MobileAPI.swift). Generated
 transport code would replace or wrap these client-specific boundaries. OpenAPI
 currently does not describe their authentication or error contracts, so
 generated output cannot preserve those behaviors without custom
@@ -74,7 +74,7 @@ Swagger UI package is configured.
 
 **Route ownership (ADR-0089):** `/api/v1/*` endpoint paths are owned by the .NET
 API and documented by this contract. Browser page routes are owned by
-`web/apps/app/src/routing/routes.ts`. Do not centralize both in one frontend
+`apps/web/src/routing/routes.ts`. Do not centralize both in one frontend
 file: the frontend BFF proxies the stable API contract, while the API performs
 authentication, antiforgery, input validation, and server-side Group
 authorization regardless of the page host.
@@ -109,11 +109,11 @@ authorization regardless of the page host.
 | Rename / settings        | PATCH  | `/api/v1/groups/{groupId}`                            | Yes  | Owner         |                                                                                                                | 200                                     | 403, 404, 409      |
 | Soft-delete Group        | DELETE | `/api/v1/groups/{groupId}`                            | Yes  | Owner         | Soft                                                                                                           | 204                                     | 403, 404           |
 | List my Groups           | GET    | `/api/v1/groups`                                      | Yes  | —             | Memberships                                                                                                    | 200                                     | 401                |
-| Invite (MVP)             | POST   | `/api/v1/groups/{groupId}/invitations`                | Yes  | Owner         | Thin 3.4 + 3.9: [`PHASE-3.9-SMTP-SPEC.md`](PHASE-3.9-SMTP-SPEC.md); optional `{ email }`; link still canonical | 201 `{ id, token, expiresAt, emailed }` | 403, 400, 404      |
-| List outstanding invites | GET    | `/api/v1/groups/{groupId}/invitations`                | Yes  | Owner         | Thin 3.8: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](PHASE-3.8-INVITE-HYGIENE-SPEC.md); no token                     | 200 `{ items }`                         | 401, 403, 404      |
+| Invite (MVP)             | POST   | `/api/v1/groups/{groupId}/invitations`                | Yes  | Owner         | Thin 3.4 + 3.9: [`PHASE-3.9-SMTP-SPEC.md`](../04-delivery/specs/PHASE-3.9-SMTP-SPEC.md); optional `{ email }`; link still canonical | 201 `{ id, token, expiresAt, emailed }` | 403, 400, 404      |
+| List outstanding invites | GET    | `/api/v1/groups/{groupId}/invitations`                | Yes  | Owner         | Thin 3.8: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](../04-delivery/specs/PHASE-3.8-INVITE-HYGIENE-SPEC.md); no token                     | 200 `{ items }`                         | 401, 403, 404      |
 | Revoke invite            | DELETE | `/api/v1/groups/{groupId}/invitations/{invitationId}` | Yes  | Owner         | Unused row hard-deleted                                                                                        | 204                                     | 401, 403, 404, 409 |
 | Accept invite            | POST   | `/api/v1/invitations/{token}/accept`                  | Yes  | Authenticated | **200** `{ groupId, role }` (spec Q-I8; not 204)                                                               | 200                                     | 400, 409           |
-| List members             | GET    | `/api/v1/groups/{groupId}/members`                    | Yes  | Member        | Thin 3.7: [`PHASE-3.7-PEOPLE-SPEC.md`](PHASE-3.7-PEOPLE-SPEC.md)                                               | 200 `{ items }`                         | 401, 404           |
+| List members             | GET    | `/api/v1/groups/{groupId}/members`                    | Yes  | Member        | Thin 3.7: [`PHASE-3.7-PEOPLE-SPEC.md`](../04-delivery/specs/PHASE-3.7-PEOPLE-SPEC.md)                                               | 200 `{ items }`                         | 401, 404           |
 | Remove member            | DELETE | `/api/v1/groups/{groupId}/members/{userId}`           | Yes  | Owner         | ADR-0013; self-remove **400** (use Leave)                                                                      | 204                                     | 400, 403, 404, 409 |
 | Promote/demote           | POST   | `/api/v1/groups/{groupId}/members/{userId}/role`      | Yes  | Owner         | body `{ role: Owner\|Member }`                                                                                 | 204                                     | 400, 403, 404, 409 |
 | Leave                    | POST   | `/api/v1/groups/{groupId}/leave`                      | Yes  | Member/Owner  | Last Owner **409**                                                                                             | 204                                     | 401, 404, 409      |
@@ -122,9 +122,9 @@ authorization regardless of the page host.
 
 ## Repertoire
 
-**Authoritative Phase 3.2 contract:** [`PHASE-3.2-REPERTOIRE-SPEC.md`](PHASE-3.2-REPERTOIRE-SPEC.md) (API DTOs, AuthZ, concurrency, tickets). Summary below.
+**Authoritative Phase 3.2 contract:** [`PHASE-3.2-REPERTOIRE-SPEC.md`](../04-delivery/specs/PHASE-3.2-REPERTOIRE-SPEC.md) (API DTOs, AuthZ, concurrency, tickets). Summary below.
 
-**Phase 3.2 status:** approved scope **COMPLETED** — T-3.2.01–05, 07, 08; **T-3.2.06 File Resource** (`IBlobStore` + Postgres `ResourceBlobs`, multipart create, `GET .../content`) — see [`PHASE-3.2.06-FILE-RESOURCE-SPEC.md`](PHASE-3.2.06-FILE-RESOURCE-SPEC.md).
+**Phase 3.2 status:** approved scope **COMPLETED** — T-3.2.01–05, 07, 08; **T-3.2.06 File Resource** (`IBlobStore` + Postgres `ResourceBlobs`, multipart create, `GET .../content`) — see [`PHASE-3.2.06-FILE-RESOURCE-SPEC.md`](../04-delivery/specs/PHASE-3.2.06-FILE-RESOURCE-SPEC.md).
 
 All `...` = `/api/v1/groups/{groupId}`. Soft-deleted Songs/Arrangements excluded (GET → **404**). No list pagination/search in MVP.
 
@@ -156,7 +156,7 @@ All `...` = `/api/v1/groups/{groupId}`. Soft-deleted Songs/Arrangements excluded
 
 ## Setlists
 
-**Phase 3.3 scheduling status:** thin S2 **COMPLETED** (T-3.3.01–05) on `develop` (PR #6) — Setlist → Event apply → React UI → Playwright. Authoritative thin contract: [`PHASE-3.3-THIN-SPEC.md`](PHASE-3.3-THIN-SPEC.md). Invites **shipped** in Phase 3.4 (PR #8). Thin RSVP **shipped** in Phase 3.5 (PR #10; [`PHASE-3.5-RSVP-SPEC.md`](PHASE-3.5-RSVP-SPEC.md)). Event PATCH/cancel **shipped** in Phase 3.6 ([`PHASE-3.6-EVENT-SPEC.md`](PHASE-3.6-EVENT-SPEC.md)). Conceptual rows below remain the broader surface; hand-built plans are **not** in 3.6.
+**Phase 3.3 scheduling status:** thin S2 **COMPLETED** (T-3.3.01–05) on `develop` (PR #6) — Setlist → Event apply → React UI → Playwright. Authoritative thin contract: [`PHASE-3.3-THIN-SPEC.md`](../04-delivery/specs/PHASE-3.3-THIN-SPEC.md). Invites **shipped** in Phase 3.4 (PR #8). Thin RSVP **shipped** in Phase 3.5 (PR #10; [`PHASE-3.5-RSVP-SPEC.md`](../04-delivery/specs/PHASE-3.5-RSVP-SPEC.md)). Event PATCH/cancel **shipped** in Phase 3.6 ([`PHASE-3.6-EVENT-SPEC.md`](../04-delivery/specs/PHASE-3.6-EVENT-SPEC.md)). Conceptual rows below remain the broader surface; hand-built plans are **not** in 3.6.
 
 | Use case | Method | Route | AuthZ | Notes | Success | Failures |
 | -------- | ------ | ----- | ----- | ----- | ------- | -------- |
@@ -179,12 +179,12 @@ All `...` = `/api/v1/groups/{groupId}`. Soft-deleted Songs/Arrangements excluded
 | List | GET | `.../events` | Member | Active; optional includeCancelled for Owner | 200 | 404 |
 | Create | POST | `.../events` | Owner | type, time, location?, notes? | 201 | 400 |
 | Get | GET | `.../events/{eventId}` | Member | Items + tombstones | 200 | 404 |
-| Update | PATCH | `.../events/{eventId}` | Owner | body `expectedVersion` + title/type/startsAt; thin contract [`PHASE-3.6-EVENT-SPEC.md`](PHASE-3.6-EVENT-SPEC.md) | 200 | 400, 403, 404, 409 |
-| Cancel / soft-hide | POST | `.../events/{eventId}/cancel` | Owner | body `expectedVersion` → 204; thin contract [`PHASE-3.6-EVENT-SPEC.md`](PHASE-3.6-EVENT-SPEC.md) | 204 | 400, 403, 404, 409 |
+| Update | PATCH | `.../events/{eventId}` | Owner | body `expectedVersion` + title/type/startsAt; thin contract [`PHASE-3.6-EVENT-SPEC.md`](../04-delivery/specs/PHASE-3.6-EVENT-SPEC.md) | 200 | 400, 403, 404, 409 |
+| Cancel / soft-hide | POST | `.../events/{eventId}/cancel` | Owner | body `expectedVersion` → 204; thin contract [`PHASE-3.6-EVENT-SPEC.md`](../04-delivery/specs/PHASE-3.6-EVENT-SPEC.md) | 204 | 400, 403, 404, 409 |
 | Replace Event Plan from Setlist | POST | `.../events/{eventId}/apply-setlist` | Owner | body: setlistId, **expectedVersion**, **confirmReplace** if items exist; full replace (ADR-0021) | 200 | 400, 409 |
 | Replace items manually | PUT | `.../events/{eventId}/items` | Owner | Hand-built plan | 200 | 400 |
 | Patch item | PATCH | `.../events/{eventId}/items/{itemId}` | Owner | Overrides | 200 | 404 |
-| RSVP | PUT | `.../events/{eventId}/rsvp` | Member (any membership: Owner + Member) | body field **`response`** (`yes`\|`no`\|`maybe`); thin contract [`PHASE-3.5-RSVP-SPEC.md`](PHASE-3.5-RSVP-SPEC.md) | 200 | 400, 404 |
+| RSVP | PUT | `.../events/{eventId}/rsvp` | Member (any membership: Owner + Member) | body field **`response`** (`yes`\|`no`\|`maybe`); thin contract [`PHASE-3.5-RSVP-SPEC.md`](../04-delivery/specs/PHASE-3.5-RSVP-SPEC.md) | 200 | 400, 404 |
 | List RSVPs | GET | `.../events/{eventId}/rsvps` | Member | | 200 | 404 |
 
 ---

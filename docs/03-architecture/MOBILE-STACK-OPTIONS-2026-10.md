@@ -7,7 +7,7 @@
 - The product's rehearsal surface combines audio or click playback with ChordPro lyrics/chords, line highlighting, and event/setlist context. The existing web client uses an HTML media element; its custom player supports seek, volume, and track selection.
 - Each musician currently plays on their own device. The Event conductor sends a playhead position at 1 Hz; it does not stream or synchronize audio. The accepted scope excludes audio streaming, stems mixing, recording, and pitch detection.
 - Mobile is meant to serve musicians during rehearsal. Audio may need to continue when the screen locks, and users expect the transport to work with headphones, Bluetooth routes, interruptions, and system controls. These are product-quality requirements to validate, not currently accepted feature scope.
-- The future mobile app is reserved at `web/apps/mobile`; its placeholder recommends Expo + React Native. Native Swift/Kotlin would live in a sibling `mobile/` directory, according to that placeholder.
+- The future mobile app is reserved at `apps/mobile`; its placeholder recommends Expo + React Native. Native Swift/Kotlin would live in a sibling `mobile/` directory, according to that placeholder.
 - The current API uses Identity cookies + antiforgery for web. Native mobile bearer authentication remains a **FUTURE ADR**. The app must use the existing ASP.NET Core API and never connect directly to PostgreSQL.
 - The current TypeScript API client has browser and Next.js-specific code. Some API contracts and translations may be shared, but not the web screens or whole client.
 

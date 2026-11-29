@@ -28,7 +28,7 @@ The application can offer renewal cancellation from Membership. The Owner confir
 | Retention and purge | The 90-day space retention/purge and 30-day Group trash are not implemented; neither are file purge nor protection against resurrection from backups. | Pending; separate financial records subject to retention obligations. |
 | Financial isolation in PostgreSQL | Financial RLS policies and their negative tests are not ready. | Pending; blocks live charges. |
 
-Code sources: `web/apps/app/src/plans/BillingPanel.tsx`, `web/apps/app/src/i18n/locales/es.ts`, `src/Sonivo.Api/Billing/BillingEndpoints.cs`, `src/Sonivo.Infrastructure/Payments/StripeBillingService.cs`, `src/Sonivo.Infrastructure/Payments/BillingWorker.cs`, `docs/03-architecture/STRIPE-BILLING-RUNBOOK.md`, and `docs/03-architecture/STRIPE-BILLING-SECURITY-REVIEW.md`.
+Code sources: `apps/web/src/plans/BillingPanel.tsx`, `apps/web/src/i18n/locales/es.ts`, `apps/api/src/Sonivo.Api/Billing/BillingEndpoints.cs`, `apps/api/src/Sonivo.Infrastructure/Payments/StripeBillingService.cs`, `apps/api/src/Sonivo.Infrastructure/Payments/BillingWorker.cs`, `docs/03-architecture/STRIPE-BILLING-RUNBOOK.md`, and `docs/03-architecture/STRIPE-BILLING-SECURITY-REVIEW.md`.
 
 ## Mexican obligations reviewed
 

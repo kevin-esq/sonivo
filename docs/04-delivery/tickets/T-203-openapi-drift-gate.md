@@ -10,7 +10,7 @@ Web/Kotlin/Swift contracts are hand-maintained; generator compatibility needs re
 
 Add a focused CI check for the reviewed OpenAPI baseline. Compare the current document and client auth/nullability/error idioms; verify official licenses. Keep generated clients separate because current OpenAPI omits security and consistent Problem Details declarations.
 
-**T-203 proposal:** `tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json` remains the reviewed drift artifact. CI runs `OpenApiBaselineTests` as a named step and the full suite. No generator, package, or generated client is adopted. See [API contract and generator review](../../03-architecture/API.md#openapi-baseline).
+**T-203 proposal:** `apps/api/tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json` remains the reviewed drift artifact. CI runs `OpenApiBaselineTests` as a named step and the full suite. No generator, package, or generated client is adopted. See [API contract and generator review](../../03-architecture/API.md#openapi-baseline).
 
 The existing `OpenApiBaselineTests.Development_openapi_document_matches_reviewed_baseline` already sorts JSON object keys, compares the reviewed snapshot, and prints a line diff on drift. No generated output was produced; client codegen remains deferred because the schema omits auth/error contracts and generated runtime licenses need separate review.
 
@@ -22,7 +22,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 Changed: `.github/workflows/ci.yml`, `docs/03-architecture/API.md`, this ticket, `docs/04-delivery/BOARD.md`, `docs/04-delivery/MASTER-PLAN.md`, `.scratch/NOW.md`, and T-201 status reconciliation.
 
-Reviewed only: `tests/Sonivo.Api.Tests/OpenApiBaselineTests.cs`, its snapshot, `web/packages/api-client/src/client.ts`, Android `ApiEndpoints.kt`/`NativeApiClient.kt`, and iOS `MobileAPI.swift`.
+Reviewed only: `apps/api/tests/Sonivo.Api.Tests/OpenApiBaselineTests.cs`, its snapshot, `packages/api-client/src/client.ts`, Android `ApiEndpoints.kt`/`NativeApiClient.kt`, and iOS `MobileAPI.swift`.
 
 ## Implementation plan
 

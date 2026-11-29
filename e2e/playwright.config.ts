@@ -29,7 +29,7 @@ export default defineConfig({
     command: useStaticExport
       ? `node ../../../e2e/scripts/static-export-host.mjs ${e2ePort}`
       : `node ../../node_modules/next/dist/bin/next dev --port ${e2ePort}`,
-    cwd: '../web/apps/app',
+    cwd: '../apps/web',
     url: `http://127.0.0.1:${e2ePort}`,
     reuseExistingServer: true,
     timeout: 120_000,

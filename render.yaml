@@ -6,7 +6,6 @@ services:
     name: sonivo-web
     runtime: node
     plan: free
-    rootDir: web
     buildCommand: npm ci && npm run build --workspace=@sonivo/app
     startCommand: npm run start --workspace=@sonivo/app
     envVars:
@@ -21,6 +20,7 @@ services:
     name: sonivo
     runtime: docker
     plan: free
+    dockerfilePath: ./infra/Dockerfile
     healthCheckPath: /api/health
     envVars:
       - key: ASPNETCORE_ENVIRONMENT

@@ -75,7 +75,7 @@ Group `PATCH` / `DELETE` already exist on the API; SPA has **create/list only**.
 
 ### Phase 3.8 — Thin invite hygiene (COMPLETED)
 
-Owner can list outstanding invites and revoke an unused token. Spec: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](../03-architecture/PHASE-3.8-INVITE-HYGIENE-SPEC.md).
+Owner can list outstanding invites and revoke an unused token. Spec: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](../04-delivery/specs/PHASE-3.8-INVITE-HYGIENE-SPEC.md).
 
 Owner can list outstanding invites and revoke a unused token. 3.4 froze create+accept only.
 
@@ -87,7 +87,7 @@ Owner can list outstanding invites and revoke a unused token. 3.4 froze create+a
 
 ### Phase 3.9 — SMTP (optional for Gate A; COMPLETED)
 
-Link invites already work. Email is “tell the team” from the origin job. Spec: [`PHASE-3.9-SMTP-SPEC.md`](../03-architecture/PHASE-3.9-SMTP-SPEC.md). T-3.9.01–04 shipped (optional `email` on create; Gmail API HTTPS best-effort via `Gmail:ClientId` / `ClientSecret` / `RefreshToken` / `From` + `PublicOrigin`; UI warning when `emailed` is false). Event/RSVP mail remains out. Generic SMTP is out (Render Free blocks 25/465/587).
+Link invites already work. Email is “tell the team” from the origin job. Spec: [`PHASE-3.9-SMTP-SPEC.md`](../04-delivery/specs/PHASE-3.9-SMTP-SPEC.md). T-3.9.01–04 shipped (optional `email` on create; Gmail API HTTPS best-effort via `Gmail:ClientId` / `ClientSecret` / `RefreshToken` / `From` + `PublicOrigin`; UI warning when `emailed` is false). Event/RSVP mail remains out. Generic SMTP is out (Render Free blocks 25/465/587).
 
 ### Ops (Gate A, does not wait on People)
 
@@ -115,7 +115,7 @@ Free-instance spin-down (~50s cold start) is **accepted** until a paid instance.
 
 ## Gate B (ACCEPTED / CLOSED)
 
-1. **Frontend redesign** of the shipped surfaces — **done** (T-GATE-B-01–05). Spec: [`PHASE-GATE-B-UI-SPEC.md`](../03-architecture/PHASE-GATE-B-UI-SPEC.md). Brief + board: [`GATE-B-DESIGN-BRIEF.md`](GATE-B-DESIGN-BRIEF.md).
+1. **Frontend redesign** of the shipped surfaces — **done** (T-GATE-B-01–05). Spec: [`PHASE-GATE-B-UI-SPEC.md`](../04-delivery/specs/PHASE-GATE-B-UI-SPEC.md). Brief + board: [`GATE-B-DESIGN-BRIEF.md`](GATE-B-DESIGN-BRIEF.md).
 2. Merge `develop` → `main` — **authorized** (ops next).
 3. Treat https://sonivo.onrender.com (or a custom domain) as the public product after `main` cut.
 

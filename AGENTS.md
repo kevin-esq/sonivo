@@ -22,7 +22,7 @@ Until the user explicitly authorizes additional work:
 - Do **not** install additional skills or tooling without explicit approval. ADR-0039/0041/0103 authorize only the documented project-local workflows; user-global tooling must not become a project dependency.
 - Do **not** recreate `.cursor/`, `.codex/`, or `.claude/` project customization trees unless a superseding decision explicitly authorizes them.
 - Do **not** push / create GitHub remotes / change branch protection unless explicitly authorized
-- Local PostgreSQL: repository `compose.yaml` (host port **5433**)
+- Local PostgreSQL: `infra/compose.yaml` (host port **5433**)
 - Google user sign-in config: `Authentication:Google:ClientId` / `ClientSecret` — **never** reuse `Gmail:*`
 
 ---
@@ -57,11 +57,11 @@ Until the user explicitly authorizes additional work:
 ## Technical context
 
 - **Backend:** .NET 10 (C# 14) / ASP.NET Core Web API, EF Core, Identity, PostgreSQL; modular monolith.
-- **Frontend:** Next.js App Router + React 19, TypeScript, Tailwind CSS 4 in a Turborepo workspace (`web/apps/*`, `web/packages/*`). Production uses the Next server/BFF on Vercel; staging can use the static export served by the .NET host (ADR-0069; parity bridge).
+- **Frontend:** Next.js App Router + React 19, TypeScript, Tailwind CSS 4 in a Turborepo workspace (`apps/*`, `packages/*`). Production uses the Next server/BFF on Vercel; staging can use the static export served by the .NET host (ADR-0069; parity bridge).
 - **Testing:** .NET unit/integration/API tests, PostgreSQL-backed CI, and Playwright critical journeys. See [`README.md`](README.md) and [`TESTING.md`](docs/03-architecture/TESTING.md) for commands and setup.
 - **C# conventions:** nullable reference types and implicit usings are enabled. Follow nearby code and repository analyzers rather than inventing a style guide.
 - **Tenancy/auth:** Group-scoped authorization is server-enforced; client-supplied Group IDs are never authorization. Web auth uses Identity cookies plus antiforgery; Next.js is the BFF per ADR-0067/0069, with no web JWT or browser token storage.
-- **Local database:** `compose.yaml`, host port 5433. CI uses PostgreSQL 16.
+- **Local database:** `infra/compose.yaml`, host port 5433. CI uses PostgreSQL 16.
 
 ---
 
@@ -175,7 +175,7 @@ Always preserve these invariants: Group-scoped server-side authorization (never 
   errors, validation messages). The client maps error codes to localized copy and never
   renders a raw back-end string.
 - **Only user-visible UI copy is localized**, always through `t()`; never hardcode a UI
-  string in JSX/TS. Locales: **es (default), en, pt** under `web/apps/app/src/i18n/locales`.
+  string in JSX/TS. Locales: **es (default), en, pt** under `apps/web/src/i18n/locales`.
 - Structure and rules: [`.agents/skills/frontend-architecture/`](.agents/skills/frontend-architecture/SKILL.md).
 
 ---

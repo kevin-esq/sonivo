@@ -144,10 +144,10 @@ Severity classification: **Critical** (exploitable authentication/authorization 
 
 | # | Change | File |
 | - | ------ | ---- |
-| 1 | **M4 fix**: EF/ASP.NET servicing train 9.0.9 → 9.0.18 (clears all 8 High advisories) | `src/Sonivo.Infrastructure/Sonivo.Infrastructure.csproj`, `src/Sonivo.Api/Sonivo.Api.csproj`, `tests/Sonivo.Api.Tests/Sonivo.Api.Tests.csproj`, `tests/Sonivo.Integration.Tests/Sonivo.Integration.Tests.csproj` |
+| 1 | **M4 fix**: EF/ASP.NET servicing train 9.0.9 → 9.0.18 (clears all 8 High advisories) | `apps/api/src/Sonivo.Infrastructure/Sonivo.Infrastructure.csproj`, `apps/api/src/Sonivo.Api/Sonivo.Api.csproj`, `apps/api/tests/Sonivo.Api.Tests/Sonivo.Api.Tests.csproj`, `apps/api/tests/Sonivo.Integration.Tests/Sonivo.Integration.Tests.csproj` |
 | 2 | **SCA gate (hard)**: NuGetAudit in `all` mode; NU1902/NU1903 as build errors | `Directory.Build.props` (new) |
 | 3 | **SAST gate (surgical)**: curated Roslyn security ruleset — deterministic dangerous-API rules at `error` (CA3061/75/76/77, CA3147, CA5350/51/58, CA5374, CA5390/91/94/98/99, CA5400), heuristic taint-review rules at `warning` (CA3001-CA3006) | `.editorconfig` (new) |
-| 4 | **Justified exception**: documented `CA5350` suppression for RFC 6238 HMAC-SHA1 TOTP test helper | `tests/Sonivo.Api.Tests/TwoFactorApiTests.cs` |
+| 4 | **Justified exception**: documented `CA5350` suppression for RFC 6238 HMAC-SHA1 TOTP test helper | `apps/api/tests/Sonivo.Api.Tests/TwoFactorApiTests.cs` |
 | 5 | **CodeQL SAST workflow** (PR/push + weekly, manual build mode, SARIF upload) | `.github/workflows/codeql.yml` (new) |
 | 6 | **SCA workflow** (explicit per-project vulnerable-package gate, independent of MSBuild warning semantics — defense-in-depth over #2) | `.github/workflows/security.yml` (new) |
 | 7 | **Dependabot** version+security updates: nuget (8 project dirs), npm (`/web/sonivo-web`, `/e2e`), github-actions | `.github/dependabot.yml` (new) |
@@ -162,13 +162,13 @@ Severity classification: **Critical** (exploitable authentication/authorization 
 
 ### P1-A (CRITICAL C1) — Full server-side WebAuthn verification
 
-> **Superseded by the shipped implementation (wave 2, PR #125).** The code below is the approved plan; the shipped `PasskeyVerifier` (`src/Sonivo.Api/Auth/PasskeysAuth.cs`) differs in three reviewed ways: (1) the COSE EC2 layout was corrected (`-1`=crv, `-2`=x, `-3`=y; the plan's version conflated `crv`/`x`), (2) legacy pre-fix credential rows now fail closed with the uniform 401 (auditor-added guard + regression test), and (3) parse failures are wrapped into the uniform 401 (no 500 oracle). Treat the shipped code and its tests as the source of truth.
+> **Superseded by the shipped implementation (wave 2, PR #125).** The code below is the approved plan; the shipped `PasskeyVerifier` (`apps/api/src/Sonivo.Api/Auth/PasskeysAuth.cs`) differs in three reviewed ways: (1) the COSE EC2 layout was corrected (`-1`=crv, `-2`=x, `-3`=y; the plan's version conflated `crv`/`x`), (2) legacy pre-fix credential rows now fail closed with the uniform 401 (auditor-added guard + regression test), and (3) parse failures are wrapped into the uniform 401 (no 500 oracle). Treat the shipped code and its tests as the source of truth.
 
 **Decision needed first:** add `System.Formats.Cbor` (Microsoft, maintained in the dotnet/runtime repo; verified NOT inbox on net9.0) to `Sonivo.Api.csproj`. Hand-rolling CBOR parsing for crypto structures is rejected (home-rolled parsing of attestation data is exactly what C1 exists to remove).
 
 **Ticket shape:** T-SEC-01 (RED→GREEN: fake-authenticator test helper first), T-SEC-02 frontend pass-through, T-SEC-03 E2E/CI rpId config.
 
-#### 6.1.1 New verifier (drop-in `src/Sonivo.Api/Auth/PasskeysAuth.cs` additions)
+#### 6.1.1 New verifier (drop-in `apps/api/src/Sonivo.Api/Auth/PasskeysAuth.cs` additions)
 
 ```csharp
 using System.Formats.Cbor;

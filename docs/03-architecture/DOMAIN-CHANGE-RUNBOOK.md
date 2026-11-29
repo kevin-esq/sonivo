@@ -2,7 +2,7 @@
 
 **Status:** reference document (D6). Apply it when a custom domain is bought or the current host changes.
 **Context (HECHO):** today the only host is `sonivo.onrender.com`, the brand name may change, and no code
-depends on the host ([`PHASE-WHITELABEL-SPEC.md`](PHASE-WHITELABEL-SPEC.md) D2/D3).
+depends on the host ([`PHASE-WHITELABEL-SPEC.md`](../04-delivery/specs/PHASE-WHITELABEL-SPEC.md) D2/D3).
 
 > Do this **before** the cut-over date in a staging copy, never against production data.
 

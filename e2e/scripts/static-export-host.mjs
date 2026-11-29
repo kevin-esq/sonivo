@@ -4,7 +4,7 @@ import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repositoryRoot = resolve(fileURLToPath(new URL('../..', import.meta.url)))
-const exportRoot = resolve(repositoryRoot, 'web/apps/app/out')
+const exportRoot = resolve(repositoryRoot, 'apps/web/out')
 const port = Number(process.argv[2] ?? 5173)
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',

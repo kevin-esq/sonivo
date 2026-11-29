@@ -10,6 +10,7 @@ This is the Obsidian entry point for durable project knowledge. It is a navigati
 - [Personas](../01-product/PERSONAS.md)
 - [Domain model](../02-domain/DOMAIN-MODEL.md)
 - [Domain language](../02-domain/DOMAIN.md)
+- [Project structure](PROJECT-STRUCTURE.md)
 
 ## Architecture and delivery
 
@@ -25,16 +26,16 @@ This is the Obsidian entry point for durable project knowledge. It is a navigati
 - [Security](../03-architecture/SECURITY.md)
 - [Persistence](../03-architecture/PERSISTENCE.md)
 - [Testing strategy](../03-architecture/TESTING.md)
-- [Phase specifications](../03-architecture/)
-- [Phase 4.0 — Insights, audit, onboarding, and Help](../03-architecture/PHASE-4.0-INSIGHTS-HELP-SPEC.md)
-- [Phase 4.1 — Hierarchical repertoire access](../03-architecture/PHASE-4.1-RESOURCE-ACCESS-SPEC.md)
-- [Phase 4.2 — PostgreSQL row-level security](../03-architecture/PHASE-4.2-POSTGRESQL-RLS-SPEC.md)
-- [Web surfaces and route ownership](../03-architecture/PHASE-WEB-BOUNDARIES-SPEC.md)
-- [Native mobile clients](../03-architecture/PHASE-MOBILE-NATIVE-SPEC.md)
-- [User-visible placeholder completion](../03-architecture/PHASE-USER-SURFACE-COMPLETION-SPEC.md)
+- [Phase specifications](../04-delivery/specs/)
+- [Phase 4.0 — Insights, audit, onboarding, and Help](../04-delivery/specs/PHASE-4.0-INSIGHTS-HELP-SPEC.md)
+- [Phase 4.1 — Hierarchical repertoire access](../04-delivery/specs/PHASE-4.1-RESOURCE-ACCESS-SPEC.md)
+- [Phase 4.2 — PostgreSQL row-level security](../04-delivery/specs/PHASE-4.2-POSTGRESQL-RLS-SPEC.md)
+- [Web surfaces and route ownership](../04-delivery/specs/PHASE-WEB-BOUNDARIES-SPEC.md)
+- [Native mobile clients](../04-delivery/specs/PHASE-MOBILE-NATIVE-SPEC.md)
+- [User-visible placeholder completion](../04-delivery/specs/PHASE-USER-SURFACE-COMPLETION-SPEC.md)
 - [PostgreSQL RLS research](../03-architecture/POSTGRESQL-RLS-RESEARCH.md)
 - [Media upload research](../03-architecture/MEDIA-UPLOAD-RESEARCH-2026-10.md)
-- [Plan-aware media upload specification](../03-architecture/PHASE-MEDIA-UPLOADS-SPEC.md)
+- [Plan-aware media upload specification](../04-delivery/specs/PHASE-MEDIA-UPLOADS-SPEC.md)
 - [Financial OSS, skills, MCPs, and Stripe research](../03-architecture/FINANCIAL-TOOLING-RESEARCH-2026-11.md) — research and adoption proposal; not an accepted architecture decision.
 - [Tooling policy](../tooling/TOOLING-AUDIT.md)
 

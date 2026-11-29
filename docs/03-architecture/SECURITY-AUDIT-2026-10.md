@@ -2,7 +2,7 @@
 
 **Date:** 2026-10-04
 **Authorization:** explicit user request 2026-10-04 ("hazlo todo… actúa como auditor… delega… entrega reporte completo").
-**Auditor scope:** full read of `src/Sonivo.Api/Program.cs` (4.3k lines), `Auth/*`, `Application/Scheduling/IcsCalendar.cs`, `Application/Tenancy/MembershipHandlers.cs`, `Infrastructure/*`, `Domain/Tenancy/*`, plus an independent third-party review of the same file (findings list below). Every finding cites `file:line` evidence read in full.
+**Auditor scope:** full read of `apps/api/src/Sonivo.Api/Program.cs` (4.3k lines), `Auth/*`, `Application/Scheduling/IcsCalendar.cs`, `Application/Tenancy/MembershipHandlers.cs`, `Infrastructure/*`, `Domain/Tenancy/*`, plus an independent third-party review of the same file (findings list below). Every finding cites `file:line` evidence read in full.
 **Predecessor:** [`SECURITY-AUDIT-2026-09.md`](SECURITY-AUDIT-2026-09.md) (findings C1–C2, M1–M6, L1–L4). This pass closes the residual items and a new batch from the independent review.
 
 ---
@@ -49,7 +49,7 @@ Status: ✅ fixed in this pass · 🔒 deployment constraint (documented) · �
 | B4 | 429/403 responses lacked security headers; missing `Referrer-Policy`/`Permissions-Policy` | Header + CSP middleware moved to the front of the pipeline; two new headers added | `Program.cs` pipeline order |
 | B5 | CSRF cookie `HttpOnly=false` | `HttpOnly=true` (token only via `/api/auth/csrf`) | `Program.cs` |
 | B6 | Uploads buffered before size checks; content-type trusted; no caching for public branding assets | `RequestSizeLimit` metadata per upload endpoint (logo/banner/favicon 3 MiB, resources 6 MiB, LRC 1 MiB, CSV 2 MiB); magic-byte validation (PNG/JPEG/GIF/WebP); `Cache-Control: public, max-age=300` on public by-slug branding assets | `Program.cs` + test `Logo_upload_enforces_type_allowlist_and_size_cap` (extended with lying-content-type case) |
-| B7 | Digitize used `Task.Run` fire-and-forget (lost on restart, no concurrency cap, no error surface) | `DigitizeJobQueue` (`Channel<T>` + `BackgroundService`, 2 workers, bounded 16); full queue fails the job visibly + 503 | `src/Sonivo.Api/Realtime/DigitizeJobQueue.cs` |
+| B7 | Digitize used `Task.Run` fire-and-forget (lost on restart, no concurrency cap, no error surface) | `DigitizeJobQueue` (`Channel<T>` + `BackgroundService`, 2 workers, bounded 16); full queue fails the job visibly + 503 | `apps/api/src/Sonivo.Api/Realtime/DigitizeJobQueue.cs` |
 | B8 | Roster create/delete not transactional (orphan accounts / dangling memberships) | Explicit transactions (Postgres only; EF InMemory does not support them — guarded via `UseInMemoryDatabase`) | `Program.cs` roster endpoints |
 | B9 | `ToDictionary(e => e.Code, …)` threw on duplicate error codes | `GroupBy` | 3 sites in `Program.cs` |
 | B10 | Handle-login rate-limit partition was case-sensitive | Slug lowercased in partition key | `Program.cs` |

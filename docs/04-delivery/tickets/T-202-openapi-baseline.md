@@ -10,7 +10,7 @@ Program.cs uses built-in OpenAPI; no committed artifact found. See [recommendati
 
 Export Development /openapi/v1.json; record auth/errors/exclusions; do not add generator.
 
-**Implementation evidence:** The authenticated Development export is captured in `tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json` and compared after sorting JSON object keys. Its OpenAPI version is `3.1.1` (the .NET 10 default is 3.1). The document lists 136 paths, including health, client-error, and signed admin routes; it excludes hubs, its own route, and API/SPA fallbacks. It has no OpenAPI security schemes or operation security and does not consistently declare Problem Details responses. `EndpointInventoryTests` remains the authorization/rate-limit metadata guard. No generator or package was added.
+**Implementation evidence:** The authenticated Development export is captured in `apps/api/tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json` and compared after sorting JSON object keys. Its OpenAPI version is `3.1.1` (the .NET 10 default is 3.1). The document lists 136 paths, including health, client-error, and signed admin routes; it excludes hubs, its own route, and API/SPA fallbacks. It has no OpenAPI security schemes or operation security and does not consistently declare Problem Details responses. `EndpointInventoryTests` remains the authorization/rate-limit metadata guard. No generator or package was added.
 
 ## Out of scope
 

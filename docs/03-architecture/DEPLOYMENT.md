@@ -16,7 +16,7 @@ ADR-0049 (hosts/subdomains), ADR-0068 (email transport), ADR-0020 (CSRF).
 ## Current operations — 2026-11-27
 
 **FACT:** Render's current live `sonivo` API service tracks `develop`,
-auto-deploys commits, uses the repository `Dockerfile`, and checks
+auto-deploys commits, uses `infra/Dockerfile`, and checks
 `/api/health`. The service sets `ASPNETCORE_ENVIRONMENT=Production`, while the
 owner identifies the connected Neon branch as `staging` and says the final
 production release is still pending. After the product is ready, the owner
@@ -77,9 +77,9 @@ configuration when the product is ready for publication.
 **FACT:** The owner confirmed on 2026-11-27 that Hetzner remains the future API
 host, consistent with accepted ADR-0069. The repository already has a
 multi-stage .NET 10 and static-export image in
-[the root Dockerfile](../../Dockerfile). `render.yaml` defines a separate Node
-Next.js service and Docker API service. The development `compose.yaml` starts
-PostgreSQL only; `deploy/docker-compose.yml` runs API plus Caddy and still names
+[the API Dockerfile](../../infra/Dockerfile). `render.yaml` defines a separate Node
+Next.js service and Docker API service. The development `infra/compose.yaml` starts
+PostgreSQL only; `infra/deploy/docker-compose.yml` runs API plus Caddy and still names
 Hetzner in its topology comments. These files represent different deployment
 paths; none was changed by this status note.
 
@@ -150,15 +150,15 @@ Next bridge and apex-host auth. Keep apex auth and existing redirects active
 until WBR-02–06 are deployed and the cross-host auth, OAuth, passkey, cookie,
 CSRF, CSP/CORS, indexing, and staging gates pass. The root `sonivo.lat` must
 remain the public canonical host; private app/auth/tenant responses must emit
-`noindex, nofollow`. See [web surface migration](PHASE-WEB-BOUNDARIES-SPEC.md).
+`noindex, nofollow`. See [web surface migration](../04-delivery/specs/PHASE-WEB-BOUNDARIES-SPEC.md).
 
 ---
 
 ## 3. Reserved slugs
 
 Reserved segments can never become a group slug (or tenant host). The
-authoritative list is `src/Sonivo.Domain/Tenancy/GroupSlug.cs`; the client
-mirrors it for UX only (`web/apps/app/src/tenancy/tenantHost.ts`, validation
+authoritative list is `apps/api/src/Sonivo.Domain/Tenancy/GroupSlug.cs`; the client
+mirrors it for UX only (`apps/web/src/tenancy/tenantHost.ts`, validation
 symmetry). The server rejects reserved, invalid and already-taken slugs on
 create/rename.
 
@@ -209,7 +209,7 @@ Handoff code guarantees: ≥256-bit CSPRNG, opaque, stored only as SHA-256 hash,
 **single-use (atomic `TryRemove`)**, TTL 90 s (≤120 s ceiling), advisory
 User-Agent binding, per-IP rate limit (`session-handoff`, 20/min).
 
-**FACT (verified by tests):** `tests/Sonivo.Api.Tests/SessionHandoff/` covers the
+**FACT (verified by tests):** `apps/api/tests/Sonivo.Api.Tests/SessionHandoff/` covers the
 ticket lifecycle and the endpoint contract (401/404, host-only cookie, single-use,
 UA mismatch).
 
@@ -233,7 +233,7 @@ Namecheap (BasicDNS) for `sonivo.lat`:
 
 - TLS at Vercel: custom + wildcard domains (`*.sonivo.lat`).
 - TLS at Hetzner: Caddy obtains `api.sonivo.lat` certificates automatically
-  (`deploy/Caddyfile`).
+  (`infra/deploy/Caddyfile`).
 - Keep the Resend DKIM/SPF/DMARC records exactly as-is when editing DNS.
 
 ---
@@ -284,10 +284,10 @@ docker --version && docker compose version
 sudo mkdir -p /opt/sonivo && sudo chown deploy:deploy /opt/sonivo
 git clone https://github.com/kevin-esq/sonivo.git /opt/sonivo
 cd /opt/sonivo
-cp deploy/env.production.example deploy/.env
-# Edit deploy/.env: Neon prod connection string, R2, email, Google, ACME_EMAIL.
-# NEVER commit deploy/.env.
-cd deploy && docker compose --env-file .env up -d --build
+cp infra/deploy/env.production.example .env
+# Edit .env: Neon prod connection string, R2, email, Google, ACME_EMAIL.
+# NEVER commit .env.
+docker compose -f infra/deploy/docker-compose.yml --env-file .env up -d --build
 ```
 
 ### 6.5 Verify
@@ -301,13 +301,13 @@ curl -fsS https://api.sonivo.lat/api/health/ready  # {"status":"ready"} (DB prob
 
 ```bash
 cd /opt/sonivo && git pull --ff-only
-cd deploy && docker compose --env-file .env up -d --build
+docker compose -f infra/deploy/docker-compose.yml --env-file .env up -d --build
 ```
 
 ### 6.7 Caddy notes
 
 - First boot may hit Let's Encrypt rate limits while iterating: temporarily
-  uncomment the `acme_ca` staging CA in `deploy/Caddyfile`, then remove it.
+  uncomment the `acme_ca` staging CA in `infra/deploy/Caddyfile`, then remove it.
 - Caddy persists certificates in the `caddy_data` volume; back it up.
 - Only Caddy binds 80/443; the API is reachable solely on the compose network.
 
@@ -316,7 +316,7 @@ cd deploy && docker compose --env-file .env up -d --build
 ## 7. Phase B — Vercel frontend (BFF)
 
 1. Create a Vercel project from `kevin-esq/sonivo` with **Root Directory**
-   `web/apps/app` (Turborepo is detected; build command `next build`).
+   `apps/web` (Turborepo is detected; build command `next build`).
 2. Environment: `API_ORIGIN=https://api.sonivo.lat`,
    `NEXT_PUBLIC_ROOT_DOMAIN=sonivo.lat`, and `NEXT_PUBLIC_APP_HOST=app.sonivo.lat`
    (the last one enables the apex -> app handoff redirect).
@@ -448,10 +448,10 @@ parity migration; do not weaken the guard with a wildcard.
        AND pid <> pg_backend_pid();
      ```
   4. After migrations create the complete schema, run
-     `scripts/db/grant-runtime-privileges.sql` as a principal allowed to grant
+     `tools/scripts/db/grant-runtime-privileges.sql` as a principal allowed to grant
      the reviewed DML privileges to `sonivo_app`.
   5. Load the exact runtime connection string intended for the API from its
-     secret store and run `scripts/db/verify-runtime-principal.sql` through that
+     secret store and run `tools/scripts/db/verify-runtime-principal.sql` through that
      connection. Its PostgreSQL `session_user` and `current_user` must both be
      `sonivo_app`; role-attribute, database-privilege, schema/ownership,
      inheritance, and migration-history checks must pass
@@ -518,6 +518,6 @@ undesirable. The sender stays `Sonivo <notificaciones@sonivo.lat>` (never
 
 ## 11. Secrets
 
-Secrets live in the VPS `deploy/.env` (never committed), Vercel environment, and
+Secrets live in the VPS `.env` (never committed), Vercel environment, and
 provider consoles (Neon, R2, email, Google). Use Infisical or the provider's
 secret store for anything shared. Never paste secrets into tickets, docs or chat.

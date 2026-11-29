@@ -50,22 +50,21 @@ contract; the frontend never accesses PostgreSQL or decides Group authorization.
 ### Web workspace structure
 
 ```text
-web/
-  apps/
-    app/        # Authenticated product and identity bridge; Next App Router host
+apps/
+  web/          # Authenticated product and identity bridge; Next App Router host
       app/      # Next routes and layouts; canonical product routes share an auth shell
       src/
         appRuntime/ # Shared session state for the root layout and route tree
         api/    # Product domain adapters; shared HTTP transport
         i18n/   # Product dictionaries and typed useT() interface
         groups/ # Group workspace capabilities and settings modules
-    marketing/  # Public, localized, indexable marketing surface
-    docs/       # Project documentation site
-  packages/
-    api-client/ # Shared HTTP transport, CSRF, and typed API adapters
-    i18n/       # Marketing copy and locale configuration
-    routes/     # Canonical browser paths, builders, hosts, and legacy aliases
-    ui/         # Brand-variable adapter for server-rendered surfaces
+  marketing/    # Public, localized, indexable marketing surface
+  docs-site/    # Project documentation site
+packages/
+  api-client/   # Shared HTTP transport, CSRF, and typed API adapters
+  i18n/         # Marketing copy and locale configuration
+  routes/       # Canonical browser paths, builders, hosts, and legacy aliases
+  ui/           # Brand-variable adapter for server-rendered surfaces
 ```
 
 ### Frontend module rules
@@ -74,16 +73,16 @@ web/
   Applications do not import from one another; reusable code belongs in a
   shared package only when at least two surfaces need the same stable interface.
 - `@sonivo/routes` is the sole source for canonical browser paths and dynamic
-  path builders. Product domain adapters in `apps/app/src/api` use the shared
+  path builders. Product domain adapters in `apps/web/src/api` use the shared
   `@sonivo/api-client` transport for HTTP, CSRF, response parsing, and normalized
   errors; API endpoint paths remain owned by the .NET application.
 - Inside the product app, organize behavior by capability. A route page
   orchestrates feature hooks and view modules; hooks own I/O and state, view
   modules own rendering, and pure transformations stay in feature-local model
   or `lib` modules. Group Settings is the first migrated module under
-  `apps/app/src/groups/settings`. The root layout owns shared client session,
+  `apps/web/src/groups/settings`. The root layout owns shared client session,
   theme, language, audio, rail-presence, and toast providers in
-  `apps/app/src/appRuntime`. Identity routes and all fixed product destinations
+  `apps/web/src/appRuntime`. Identity routes and all fixed product destinations
   (`/app`, Home, Groups, Join, Calendar, Help, Plans, and Account) are
   statically generated App Router routes. Product routes share an authenticated
   shell and route-aware navigation adapter. The Group overview, every current
@@ -133,16 +132,19 @@ Confidence: **HIGH** that modular monolith is sufficient for MVP.
 ## Solution projects
 
 ```text
-src/
-  Sonivo.Domain/
-  Sonivo.Application/
-  Sonivo.Infrastructure/
-  Sonivo.Api/
-web/
-  apps/          # Next.js application workspaces
-  packages/      # Shared routes, API client, marketing i18n, and UI tokens
-tests/
-  Sonivo.*.Tests/
+apps/
+  api/
+    src/Sonivo.{Api,Application,Domain,Infrastructure}/
+    tests/Sonivo.*.Tests/
+  web/            # Next.js product application
+  marketing/      # Marketing site
+  docs-site/      # Fumadocs application
+  android/        # Native Android client
+  ios/            # Native iOS client
+packages/         # Shared TypeScript packages
+e2e/              # Playwright critical journeys
+infra/            # Docker, Compose, Caddy and deployment config
+tools/            # Repository scripts and migration utilities
 ```
 
 Solution file: `Sonivo.slnx`.

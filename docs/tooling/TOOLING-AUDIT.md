@@ -40,7 +40,7 @@
 
 ### TENANCY — PROJECT-LOCAL — AUTHORIZED (user-authorized 2026-10-14)
 
-`group-tenancy-isolation` (authored for Sonivo) — Group is the only tenant; server-side membership check per request; `(GroupId, EntityId)` lookups; no ambient tenant filter. Rules recorded in **ADR-0079 (ACCEPTED)**; enforced by `tests/Sonivo.Integration.Tests/GroupIsolationArchitectureTests.cs`.
+`group-tenancy-isolation` (authored for Sonivo) — Group is the only tenant; server-side membership check per request; `(GroupId, EntityId)` lookups; no ambient tenant filter. Rules recorded in **ADR-0079 (ACCEPTED)**; enforced by `apps/api/tests/Sonivo.Integration.Tests/GroupIsolationArchitectureTests.cs`.
 
 ### NEON DATABASE GUIDANCE — PROJECT-LOCAL (ADR-0102, user-authorized 2026-10-27)
 

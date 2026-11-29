@@ -32,11 +32,11 @@ jobs:
         with:
           node-version: "22"
       - name: Test language heuristic
-        run: node --test scripts/tests/english-doc-check.test.mjs
+        run: node --test tools/scripts/tests/english-doc-check.test.mjs
       - name: Scan tracked Markdown
         env:
           ENGLISH_DOC_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
-        run: node scripts/check-english-docs.mjs
+        run: node tools/scripts/check-english-docs.mjs
 
   backend:
     name: Backend build & tests
@@ -66,7 +66,7 @@ jobs:
         run: |
           docker run --rm --network host \
             -e PGPASSWORD=sonivo \
-            -v "$PWD/scripts/db:/scripts:ro" \
+            -v "$PWD/tools/scripts/db:/scripts:ro" \
             postgres:16.6 psql -h 127.0.0.1 -U sonivo -d sonivo_plans_ci \
               -v ON_ERROR_STOP=1 -f /scripts/bootstrap-rls-roles.sql
       - name: Restore
@@ -78,25 +78,25 @@ jobs:
           SONIVO_MIGRATION_CONNECTION: Host=localhost;Port=5432;Database=sonivo_plans_ci;Username=sonivo;Password=sonivo
         run: >
           dotnet ef database update
-          --project src/Sonivo.Infrastructure
-          --startup-project src/Sonivo.Api
+          --project apps/api/src/Sonivo.Infrastructure
+          --startup-project apps/api/src/Sonivo.Api
       - name: Apply reviewed runtime table privileges
         run: |
           docker run --rm --network host \
             -e PGPASSWORD=sonivo \
-            -v "$PWD/scripts/db:/scripts:ro" \
+            -v "$PWD/tools/scripts/db:/scripts:ro" \
             postgres:16.6 psql -h 127.0.0.1 -U sonivo -d sonivo_plans_ci \
               -v ON_ERROR_STOP=1 -f /scripts/grant-runtime-privileges.sql
       - name: Verify constrained runtime principal
         run: |
           docker run --rm --network host \
             -e PGPASSWORD=sonivo-app-dev-only \
-            -v "$PWD/scripts/db:/scripts:ro" \
+            -v "$PWD/tools/scripts/db:/scripts:ro" \
             postgres:16.6 psql -h 127.0.0.1 -U sonivo_app -d sonivo_plans_ci \
               -v ON_ERROR_STOP=1 -f /scripts/verify-runtime-principal.sql
       - name: Verify OpenAPI contract baseline
         run: >
-          dotnet test tests/Sonivo.Api.Tests/Sonivo.Api.Tests.csproj
+          dotnet test apps/api/tests/Sonivo.Api.Tests/Sonivo.Api.Tests.csproj
           --no-build --configuration Release
           --filter FullyQualifiedName~OpenApiBaselineTests
       - name: Test
@@ -108,16 +108,13 @@ jobs:
   frontend:
     name: Frontend build
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: web
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm run build
 
@@ -152,15 +149,17 @@ jobs:
           node-version: "20"
           cache: npm
           cache-dependency-path: |
-            web/package-lock.json
+            package-lock.json
             e2e/package-lock.json
       - name: Install EF Core tools
         run: dotnet tool install --global dotnet-ef --version 10.0.12
+      - name: Install monorepo frontend dependencies
+        run: npm ci
       - name: Provision constrained application role
         run: |
           docker run --rm --network host \
             -e PGPASSWORD=sonivo \
-            -v "$PWD/scripts/db:/scripts:ro" \
+            -v "$PWD/tools/scripts/db:/scripts:ro" \
             postgres:16.6 psql -h 127.0.0.1 -U sonivo -d sonivo_plans_ci \
               -v ON_ERROR_STOP=1 -f /scripts/bootstrap-rls-roles.sql
       - name: Restore & migrate
@@ -168,24 +167,21 @@ jobs:
           SONIVO_MIGRATION_CONNECTION: Host=localhost;Port=5432;Database=sonivo_plans_ci;Username=sonivo;Password=sonivo
         run: |
           dotnet restore Sonivo.slnx
-          dotnet ef database update --project src/Sonivo.Infrastructure --startup-project src/Sonivo.Api
+          dotnet ef database update --project apps/api/src/Sonivo.Infrastructure --startup-project apps/api/src/Sonivo.Api
       - name: Apply reviewed runtime table privileges
         run: |
           docker run --rm --network host \
             -e PGPASSWORD=sonivo \
-            -v "$PWD/scripts/db:/scripts:ro" \
+            -v "$PWD/tools/scripts/db:/scripts:ro" \
             postgres:16.6 psql -h 127.0.0.1 -U sonivo -d sonivo_plans_ci \
               -v ON_ERROR_STOP=1 -f /scripts/grant-runtime-privileges.sql
       - name: Verify constrained runtime principal
         run: |
           docker run --rm --network host \
             -e PGPASSWORD=sonivo-app-dev-only \
-            -v "$PWD/scripts/db:/scripts:ro" \
+            -v "$PWD/tools/scripts/db:/scripts:ro" \
             postgres:16.6 psql -h 127.0.0.1 -U sonivo_app -d sonivo_plans_ci \
               -v ON_ERROR_STOP=1 -f /scripts/verify-runtime-principal.sql
-      - name: Install frontend deps
-        working-directory: web
-        run: npm ci
       - name: Install E2E deps
         working-directory: e2e
         run: npm ci
@@ -193,7 +189,7 @@ jobs:
         working-directory: e2e
         run: npx playwright install chromium --with-deps
       - name: Build static-export routing smoke target
-        working-directory: web
+        working-directory: .
         env:
           NEXT_EXPORT: "1"
         run: npm run build --workspace=@sonivo/app
@@ -212,7 +208,7 @@ jobs:
           # Existing product journeys run without billing; Stripe journeys use a separate API below.
           Payments__Provider: manual
         run: |
-          nohup dotnet run --project src/Sonivo.Api --no-launch-profile --urls http://127.0.0.1:5171 > /tmp/sonivo-api.log 2>&1 &
+          nohup dotnet run --project apps/api/src/Sonivo.Api --no-launch-profile --urls http://127.0.0.1:5171 > /tmp/sonivo-api.log 2>&1 &
           echo $! > /tmp/sonivo-api.pid
           for i in $(seq 1 60); do
             if curl -sf http://127.0.0.1:5171/api/health >/dev/null; then
@@ -223,7 +219,7 @@ jobs:
           done
           echo "API failed to start"; cat /tmp/sonivo-api.log; exit 1
       - name: Start frontend
-        working-directory: web
+        working-directory: .
         run: |
           nohup npm run dev --workspace @sonivo/app > /tmp/sonivo-web.log 2>&1 &
           echo $! > /tmp/sonivo-web.pid
@@ -250,7 +246,7 @@ jobs:
           Auth__EnableTestHook: "true"
           Payments__Provider: stripe
         run: |
-          nohup dotnet run --project src/Sonivo.Api --no-launch-profile --urls http://127.0.0.1:5172 > /tmp/sonivo-billing-api.log 2>&1 &
+          nohup dotnet run --project apps/api/src/Sonivo.Api --no-launch-profile --urls http://127.0.0.1:5172 > /tmp/sonivo-billing-api.log 2>&1 &
           echo $! > /tmp/sonivo-billing-api.pid
           for i in $(seq 1 60); do
             if curl -sf http://127.0.0.1:5172/api/health >/dev/null; then

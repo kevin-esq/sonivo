@@ -2,19 +2,19 @@
 
 Product sequencing.
 
-**Phase 0–3.1 CLOSED.**  
-**Phase 3.2 approved scope COMPLETED** — `Song → Arrangement → Link Resource` + React Library Shell + sparse Playwright E2E (T-3.2.01–05, 07, 08) on `develop`.  
-**Phase 3.3 thin S2 COMPLETED** — Setlist → Event apply → React UI → Playwright (T-3.3.01–05) on `develop` (PR [#6](https://github.com/kevin-esq/sonivo/pull/6)).  
-**Phase 3.4 thin invites COMPLETED** — T-3.4.01–03 on `develop` (PR [#8](https://github.com/kevin-esq/sonivo/pull/8)).  
-**Phase 3.5 thin RSVP COMPLETED** — T-3.5.01–03 on `develop` (PR [#10](https://github.com/kevin-esq/sonivo/pull/10)). Spec: [`PHASE-3.5-RSVP-SPEC.md`](../03-architecture/PHASE-3.5-RSVP-SPEC.md).  
-**Phase 3.6 thin Event PATCH/cancel COMPLETED** — T-3.6.01–03. Spec: [`PHASE-3.6-EVENT-SPEC.md`](../03-architecture/PHASE-3.6-EVENT-SPEC.md).  
-**Phase 3.7 thin People COMPLETED** — T-3.7.01–03. Spec: [`PHASE-3.7-PEOPLE-SPEC.md`](../03-architecture/PHASE-3.7-PEOPLE-SPEC.md).  
-**Phase 3.8 thin invite hygiene COMPLETED** — T-3.8.01–03. Spec: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](../03-architecture/PHASE-3.8-INVITE-HYGIENE-SPEC.md).  
-**Phase 3.9 thin invite email COMPLETED** — T-3.9.01–04 (Gmail API HTTPS). Spec: [`PHASE-3.9-SMTP-SPEC.md`](../03-architecture/PHASE-3.9-SMTP-SPEC.md).  
-**T-3.2.06 File Resource COMPLETED** — Postgres `IBlobStore`, multipart, `content`, TC-LIB-04 (PR [#35](https://github.com/kevin-esq/sonivo/pull/35)). Spec: [`PHASE-3.2.06-FILE-RESOURCE-SPEC.md`](../03-architecture/PHASE-3.2.06-FILE-RESOURCE-SPEC.md).  
-**Google OAuth thin COMPLETED** — ADR-0026; T-OAUTH-01–03 (PR [#40](https://github.com/kevin-esq/sonivo/pull/40)). Spec: [`PHASE-OAUTH-GOOGLE-SPEC.md`](../03-architecture/PHASE-OAUTH-GOOGLE-SPEC.md).  
-**Thin Practice / karaoke COMPLETED** — ADR-0027; T-KARAOKE-01–02 (PR [#45](https://github.com/kevin-esq/sonivo/pull/45)). Spec: [`PHASE-KARAOKE-THIN-SPEC.md`](../03-architecture/PHASE-KARAOKE-THIN-SPEC.md).  
-**System close:** [`SYSTEM-CLOSE-PLAN.md`](SYSTEM-CLOSE-PLAN.md) — Gate A **CLOSED**; Gate B **ACCEPTED / CLOSED**.  
+**Phase 0–3.1 CLOSED.**\
+**Phase 3.2 approved scope COMPLETED** — `Song → Arrangement → Link Resource` + React Library Shell + sparse Playwright E2E (T-3.2.01–05, 07, 08) on `develop`.\
+**Phase 3.3 thin S2 COMPLETED** — Setlist → Event apply → React UI → Playwright (T-3.3.01–05) on `develop` (PR [#6](https://github.com/kevin-esq/sonivo/pull/6)).\
+**Phase 3.4 thin invites COMPLETED** — T-3.4.01–03 on `develop` (PR [#8](https://github.com/kevin-esq/sonivo/pull/8)).\
+**Phase 3.5 thin RSVP COMPLETED** — T-3.5.01–03 on `develop` (PR [#10](https://github.com/kevin-esq/sonivo/pull/10)). Spec: [`PHASE-3.5-RSVP-SPEC.md`](../04-delivery/specs/PHASE-3.5-RSVP-SPEC.md).\
+**Phase 3.6 thin Event PATCH/cancel COMPLETED** — T-3.6.01–03. Spec: [`PHASE-3.6-EVENT-SPEC.md`](../04-delivery/specs/PHASE-3.6-EVENT-SPEC.md).\
+**Phase 3.7 thin People COMPLETED** — T-3.7.01–03. Spec: [`PHASE-3.7-PEOPLE-SPEC.md`](../04-delivery/specs/PHASE-3.7-PEOPLE-SPEC.md).\
+**Phase 3.8 thin invite hygiene COMPLETED** — T-3.8.01–03. Spec: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](../04-delivery/specs/PHASE-3.8-INVITE-HYGIENE-SPEC.md).\
+**Phase 3.9 thin invite email COMPLETED** — T-3.9.01–04 (Gmail API HTTPS). Spec: [`PHASE-3.9-SMTP-SPEC.md`](../04-delivery/specs/PHASE-3.9-SMTP-SPEC.md).\
+**T-3.2.06 File Resource COMPLETED** — Postgres `IBlobStore`, multipart, `content`, TC-LIB-04 (PR [#35](https://github.com/kevin-esq/sonivo/pull/35)). Spec: [`PHASE-3.2.06-FILE-RESOURCE-SPEC.md`](../04-delivery/specs/PHASE-3.2.06-FILE-RESOURCE-SPEC.md).\
+**Google OAuth thin COMPLETED** — ADR-0026; T-OAUTH-01–03 (PR [#40](https://github.com/kevin-esq/sonivo/pull/40)). Spec: [`PHASE-OAUTH-GOOGLE-SPEC.md`](../04-delivery/specs/PHASE-OAUTH-GOOGLE-SPEC.md).\
+**Thin Practice / karaoke COMPLETED** — ADR-0027; T-KARAOKE-01–02 (PR [#45](https://github.com/kevin-esq/sonivo/pull/45)). Spec: [`PHASE-KARAOKE-THIN-SPEC.md`](../04-delivery/specs/PHASE-KARAOKE-THIN-SPEC.md).\
+**System close:** [`SYSTEM-CLOSE-PLAN.md`](SYSTEM-CLOSE-PLAN.md) — Gate A **CLOSED**; Gate B **ACCEPTED / CLOSED**.\
 **Next:** no automatic next; Event/RSVP mail · Q9 realtime · S3 blob adapter remain **DEFERRED**.
 
 Product/code features beyond authorized tickets require **explicit** human approval.
@@ -31,7 +31,7 @@ Product/code features beyond authorized tickets require **explicit** human appro
 
 Approved slice (original): **Song → Arrangement → Link Resource**. **T-3.2.06 File Resource** later authorized and **COMPLETED** (PR #35).
 
-- [x] Spec [`PHASE-3.2-REPERTOIRE-SPEC.md`](../03-architecture/PHASE-3.2-REPERTOIRE-SPEC.md) + docs sync (nested Resource routes, PATCH semantics)
+- [x] Spec [`PHASE-3.2-REPERTOIRE-SPEC.md`](../04-delivery/specs/PHASE-3.2-REPERTOIRE-SPEC.md) + docs sync (nested Resource routes, PATCH semantics)
 - [x] T-3.2.01 Schema alignment migration
 - [x] T-3.2.02 Song CRUD
 - [x] T-3.2.04 Arrangement CRUD
@@ -46,7 +46,7 @@ Approved slice (original): **Song → Arrangement → Link Resource**. **T-3.2.0
 
 Setlist → Event apply → copied Event Plan + React UI + sparse Playwright. RSVP / Event cancel remain outside this closed scope.
 
-- [x] Spec [`PHASE-3.3-THIN-SPEC.md`](../03-architecture/PHASE-3.3-THIN-SPEC.md)
+- [x] Spec [`PHASE-3.3-THIN-SPEC.md`](../04-delivery/specs/PHASE-3.3-THIN-SPEC.md)
 - [x] T-3.3.01 Setlist Application + API
 - [x] T-3.3.02 Event Application + API
 - [x] T-3.3.03 Apply Setlist → Event Plan
@@ -55,7 +55,7 @@ Setlist → Event apply → copied Event Plan + React UI + sparse Playwright. RS
 
 ### Phase 3.4 — Thin invites (COMPLETED)
 
-Link token, no email. Spec: [`PHASE-3.4-INVITE-SPEC.md`](../03-architecture/PHASE-3.4-INVITE-SPEC.md). Shipped on `develop` (PR [#8](https://github.com/kevin-esq/sonivo/pull/8)).
+Link token, no email. Spec: [`PHASE-3.4-INVITE-SPEC.md`](../04-delivery/specs/PHASE-3.4-INVITE-SPEC.md). Shipped on `develop` (PR [#8](https://github.com/kevin-esq/sonivo/pull/8)).
 
 - [x] T-3.4.01 Invitation Application + API + migration
 - [x] T-3.4.02 React invite + join UI
@@ -63,7 +63,7 @@ Link token, no email. Spec: [`PHASE-3.4-INVITE-SPEC.md`](../03-architecture/PHAS
 
 ### Phase 3.5 — Thin RSVP (COMPLETED)
 
-Yes / no / maybe on a dated Event. Spec: [`PHASE-3.5-RSVP-SPEC.md`](../03-architecture/PHASE-3.5-RSVP-SPEC.md). Shipped on `develop` (PR [#10](https://github.com/kevin-esq/sonivo/pull/10)).
+Yes / no / maybe on a dated Event. Spec: [`PHASE-3.5-RSVP-SPEC.md`](../04-delivery/specs/PHASE-3.5-RSVP-SPEC.md). Shipped on `develop` (PR [#10](https://github.com/kevin-esq/sonivo/pull/10)).
 
 - [x] T-3.5.01 RSVP Application + API
 - [x] T-3.5.02 React Event Attendance UI
@@ -71,7 +71,7 @@ Yes / no / maybe on a dated Event. Spec: [`PHASE-3.5-RSVP-SPEC.md`](../03-archit
 
 ### Phase 3.6 — Thin Event PATCH + cancel (COMPLETED)
 
-Owner corrects title / type / startsAt and cancels (soft-hide). Spec: [`PHASE-3.6-EVENT-SPEC.md`](../03-architecture/PHASE-3.6-EVENT-SPEC.md). T-3.2.06 and SMTP remain deferred. No merge to `main`.
+Owner corrects title / type / startsAt and cancels (soft-hide). Spec: [`PHASE-3.6-EVENT-SPEC.md`](../04-delivery/specs/PHASE-3.6-EVENT-SPEC.md). T-3.2.06 and SMTP remain deferred. No merge to `main`.
 
 - [x] T-3.6.01 Event PATCH + cancel Application + API
 - [x] T-3.6.02 React Event edit + Cancel event UI
@@ -79,7 +79,7 @@ Owner corrects title / type / startsAt and cancels (soft-hide). Spec: [`PHASE-3.
 
 ### Phase 3.7 — Thin People + Group lifecycle (COMPLETED)
 
-Who is in the Group; Owner remove/role; Member leave; Owner rename/soft-delete. Spec: [`PHASE-3.7-PEOPLE-SPEC.md`](../03-architecture/PHASE-3.7-PEOPLE-SPEC.md).
+Who is in the Group; Owner remove/role; Member leave; Owner rename/soft-delete. Spec: [`PHASE-3.7-PEOPLE-SPEC.md`](../04-delivery/specs/PHASE-3.7-PEOPLE-SPEC.md).
 
 - [x] T-3.7.01 Members Application + API
 - [x] T-3.7.02 React People + Group lifecycle chrome
@@ -87,7 +87,7 @@ Who is in the Group; Owner remove/role; Member leave; Owner rename/soft-delete. 
 
 ### Phase 3.8 — Thin invite hygiene (COMPLETED)
 
-Owner lists outstanding unused invites and revokes a token. Spec: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](../03-architecture/PHASE-3.8-INVITE-HYGIENE-SPEC.md).
+Owner lists outstanding unused invites and revokes a token. Spec: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](../04-delivery/specs/PHASE-3.8-INVITE-HYGIENE-SPEC.md).
 
 - [x] T-3.8.01 List + revoke Application + API
 - [x] T-3.8.02 React on People
@@ -95,7 +95,7 @@ Owner lists outstanding unused invites and revokes a token. Spec: [`PHASE-3.8-IN
 
 ### Phase 3.9 — Thin invite email (COMPLETED)
 
-Optional Gmail API HTTPS outbound of the existing join link (not Resend; not generic SMTP). Spec: [`PHASE-3.9-SMTP-SPEC.md`](../03-architecture/PHASE-3.9-SMTP-SPEC.md) Q-M2/Q-M3.
+Optional Gmail API HTTPS outbound of the existing join link (not Resend; not generic SMTP). Spec: [`PHASE-3.9-SMTP-SPEC.md`](../04-delivery/specs/PHASE-3.9-SMTP-SPEC.md) Q-M2/Q-M3.
 
 - [x] T-3.9.01 IEmailSender + create-invite `email`/`emailed`
 - [x] T-3.9.02 React optional invite email + warning
@@ -120,10 +120,10 @@ Authoritative sequence: [`SYSTEM-CLOSE-PLAN.md`](SYSTEM-CLOSE-PLAN.md). UI redes
 
 ### Later (only when authorized)
 
-- Event/RSVP notification mail  
-- Q9 realtime / conductor karaoke  
-- Object-storage blob adapter (S3/R2) replacing Postgres bytea if needed  
-- Pitch detection · ChordPro · YouTube embed  
+- Event/RSVP notification mail\
+- Q9 realtime / conductor karaoke\
+- Object-storage blob adapter (S3/R2) replacing Postgres bytea if needed\
+- Pitch detection · ChordPro · YouTube embed\
 
 ---
 

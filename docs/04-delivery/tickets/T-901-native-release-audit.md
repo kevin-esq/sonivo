@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-mobile/android; mobile/ios; middleware; mobile README; CI
+apps/android; apps/ios; middleware; mobile README; CI
 
 ## Implementation plan
 

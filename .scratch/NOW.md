@@ -1,5 +1,15 @@
 # NOW — current work and Git checkpoint
 
+## T-805 — Consolidate monorepo deployable and package layout
+
+**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-monorepo`. **Branch:** `chore/monorepo-restructure-complete`. **Base:** `origin/develop` at `ee5cea2` (includes merged PR #395).
+**Authorization:** Owner explicitly requests the complete physical folder restructure as one PR. Work stays in this isolated worktree; the dirty `P:\repos\sonivo` worktree remains untouched. The PR will contain implementation and path/config updates, not just a plan.
+**Scope:** Move existing .NET, web, native-client, tooling, and deployment files into a coherent `apps/`, `packages/`, `tools/`, and `infra/` layout. Preserve runtime behavior, route/OpenAPI snapshots, RLS, auth, CSRF, SignalR, worker registration, and deployment semantics. Keep `.scratch/NOW.md` tracked and retain the canonical ADR ledger.
+**Baseline:** .NET Domain 251/251, Application 254/254, API 356/356. Integration 104/127; 23 pre-existing failures from missing `sonivo_rls_reader`, stale `Groups.ArchivedAt`, and local runtime-role grants. Do not modify the shared local database to hide these failures.
+**Implementation:** COMPLETE. **Human approval:** APPROVED for implementation; PR review pending. **Git checkpoint:** PENDING. **Remote:** NOT PUSHED. **CI:** NOT RUN.
+**Validation:** API 356/356, Domain 251/251, Application 254/254; web build and app tests 2/2; lyrics migration build; Docker image and Compose checks pass; 284 Markdown files scanned with 0 broken links; English-doc check 6/6; `git diff --check` passes. Local integration baseline remains 104/127 with 23 existing DB setup/schema/grant failures. Android/iOS builds unavailable on this Windows host. Endpoint inventory and OpenAPI snapshots unchanged.
+**Next action:** Commit, push one implementation PR to `develop`, then review hosted CI. Do not merge the resulting PR.
+
 ## Monorepo architecture plan reconciliation — documentation PR
 
 **Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-monorepo`. **Branch:** `chore/monorepo-restructure`. **Base:** `origin/develop` at `05a0623854f2873db2f666bb0637a795367b395a`.

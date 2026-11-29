@@ -1,0 +1,111 @@
+# PHASE-NEXTJS-MULTITENANT-BFF-SPEC — Next.js multi-tenant shell (BFF over the .NET API)
+
+- **Status:** ACCEPTED — user-authorized 2026-10-05 (owner: "Sí: ADR superador + implementar").
+- **ADR:** ADR-0067 (see [`DECISIONS.md`](../../03-architecture/DECISIONS.md)).
+- **Related:** ADR-0009/0010/0011 (stack, Identity cookie), ADR-0043 (i18n), ADR-0048/0049 (white-label, hosts), ADR-0070 (typography), ADR-0054 (branding), ADR-0020 (CSRF).
+- **Branch:** `feature/nextjs-multitenant-bff`.
+
+---
+
+## 1. Decision summary (ADR-0067)
+
+Sonivo introduces a **Next.js App Router frontend** that behaves as a **BFF over the existing ASP.NET Core API**:
+
+- The **.NET modular monolith remains the only backend** (domain, Identity, EF Core, SignalR, OpenAPI contract). Next never touches PostgreSQL.
+- Tenancy is **host-based**: `slug.sonivo.lat` is rewritten internally to `/[tenant]/[locale]/...`. The apex (`sonivo.lat`) serves marketing/auth pages.
+- **i18n**: Spanish default, English and Portuguese selectable. `Locale` negotiation happens in middleware; dictionaries are loaded server-side and hydrated into a client provider that preserves the existing `useT()` shape.
+- **Branding**: group colours/typography/theme are fetched server-side and injected as native CSS variables (`--color-primary`, `--color-secondary`) on `<html>`/`<body>`.
+- **Session across subdomains**: central authentication at the apex + **single-use, short-lived handoff code** exchanged on the tenant host for a **host-only session cookie**. A parent-domain cookie (`Domain=.sonivo.lat`) is **PROHIBITED**.
+
+`ADR-0067` **amends** the frontend row and the "Do not introduce Next.js" principle of **ADR-0010**; the .NET backend decision stands. It **unblocks the host/subdomain work of ADR-0049** (documentation-only until now) and **extends ADR-0043** to Portuguese. Backend message/mail localisation stays out of scope (ADR-0043 phase 2).
+
+## 2. Migration status
+
+- The Next app lives in the **Turborepo workspace** (`apps/web/`). The ported
+  product SPA runs in Next and the legacy Vite SPA (`web/sonivo-web`) has been
+  **removed** (see `PHASE-NEXTJS-PARITY-MIGRATION.md`).
+- The .NET API keeps its routes and contract; the handoff capability is **additive** (`/api/session/handoff*`).
+- Decomposition of the bridge into idiomatic App Router routes (and restoring
+  subdomain tenancy) continues per the parity migration plan.
+
+## 3. Security model (binding)
+
+| Control | Requirement | Source |
+|---|---|---|
+| Session cookie scope | Host-only; `Domain` omitted. `SameSite=Lax`, `HttpOnly`, `Secure`. Prefer `__Host-` prefix in non-dev. | OWASP Session Management; OWASP Subdomain Takeover; MDN |
+| Cross-subdomain SSO | Never a parent-domain cookie. Central auth at apex + **handoff code** per tenant host. | ADR-0049; OWASP; IETF `draft-moros-oauth-browser-session-handoff` |
+| Handoff code | ≥256-bit CSPRNG, opaque, **single-use (atomic)**, TTL ≤ 120 s, stored server-side (hashed), bound to issuing UA hash (advisory), rate-limited redemption. | IETF draft §4.1/§6 |
+| Handoff page | `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, no third-party scripts, generic errors. | IETF draft §6.2/§6.4/§6.6 |
+| Tenant identity | `slug` from the `Host` header is a **selector only**; membership is verified server-side for the authenticated principal. | OWASP Multi-Tenant |
+| Passkeys / OAuth | Registered at the **apex origin only**; never rely on cross-subdomain WebAuthn or wildcard redirect URIs. | W3C WebAuthn; OWASP Subdomain Takeover |
+| CSP / CORS | No `*.sonivo.lat` wildcards; explicit allowlists; exact-match OAuth `redirect_uri`. | OWASP Subdomain Takeover |
+| DNS / TLS | Wildcard `*.sonivo.lat` + wildcard TLS; decommissioning runbook; CT-log monitoring. Requires a verified custom domain (ADR-0049 D2). | OWASP Subdomain Takeover |
+
+## 4. Architecture
+
+```
+Browser ──host: slug.sonivo.lat──► Next middleware ──rewrite──► /[tenant]/[locale]/...
+   │                                                     │
+   │                                                     └─ SSR fetches branding (public API)
+   │
+   └─ /api/*  and  /hubs/*  ──rewrites──► ASP.NET Core API (:5171)
+                                           ├─ Identity cookie (host-only)
+                                           ├─ antiforgery (X-CSRF-TOKEN)
+                                           ├─ SignalR hub
+                                           └─ /api/session/handoff/start|redeem
+```
+
+### Monorepo layout (`web/`)
+
+```text
+web/                          # Turborepo workspace (root package.json + turbo.json)
+  apps/
+    app/                      # @sonivo/app — the product (Next.js)
+      app/page.tsx            # client mount of the ported SPA (src/Mount.tsx)
+      src/**                  # ported product source (components, pages, providers)
+      next.config.ts          # API proxy (dev); server build (production), static export (staging)
+    docs/                     # @sonivo/docs — Fumadocs (docs.sonivo.lat / /docs)
+      app/docs/[[...slug]]/page.tsx  app/api/search/route.ts
+      content/docs/*.mdx  lib/source.ts
+  packages/                   # shared code: @sonivo/api-client, @sonivo/i18n, @sonivo/ui
+```
+
+Each app owns its own `package.json`, `next.config` and `tsconfig`. Production
+runs the Next server/BFF on Vercel as decided by ADR-0069. The static export
+served by the .NET host is the staging/parity-bridge shape only. Host-based
+subdomain tenancy (`middleware.ts` + `[tenant]/[locale]` routes) remains a
+separate decomposition step tracked by `PHASE-NEXTJS-PARITY-MIGRATION.md`.
+
+### Backend additions (.NET, additive)
+
+`apps/api/src/Sonivo.Api/Session/` — `SessionHandoffService`, `ISessionHandoffStore`, `InMemorySessionHandoffStore`, `SessionHandoffEndpoints`; cookie host-only; handoff rate-limit policy. No schema change (slug resolution reuses `ITenantResolver`; `GroupDomain` for custom domains is deferred to the custom-domain phase per ADR-0049 D3).
+
+## 5. Tickets / waves
+
+| ID | Deliverable | Depends on | Status |
+|---|---|---|---|
+| **T-NEXT-01** | ADR-0067 + this spec | — | done (this PR) |
+| **T-NEXT-02** | Next.js BFF scaffold: middleware (subdomain + i18n), root/tenant layouts with SSR theme, marketing + tenant pages | T-NEXT-01 | done (this PR) |
+| **T-NEXT-03** | i18n es/en/pt extracted, `useT()` preserved, `AttendanceTracker` client component | T-NEXT-02 | done (this PR) |
+| **T-NEXT-04** | .NET session-handoff backend + host-only cookie + tests | T-NEXT-01 | done (this PR) |
+| **T-NEXT-05** | Edge/hosting: wildcard DNS + TLS, custom domain verification, `PublicOrigin`/passkey rpId per host | T-NEXT-04 | FUTURE (infra) |
+| **T-NEXT-06** | Page-by-page strangler migration of remaining Vite routes | T-NEXT-02 | FUTURE |
+| **T-NEXT-07** | Backend message/mail localisation (ADR-0043 phase 2) | T-NEXT-03 | FUTURE |
+| **T-NEXT-08** | `GroupDomain` table + TXT/CNAME verification + custom domains | T-NEXT-05 | FUTURE (ADR-0049 D3) |
+| **T-NEXT-09** | Mobile app at `apps/mobile` (Expo/React Native) consuming shared `packages/*` + the .NET API | T-NEXT-02 | FUTURE (placeholder reserved) |
+
+## 6. Out of scope (explicit)
+
+- No rewrite of the .NET domain, EF Core model, or Identity internals.
+- No web JWT/BFF token storage (ADR-0009/0011 unchanged).
+- No parent-domain session cookie (PROHIBITED).
+- No backend string/mail localisation in this phase.
+- No custom-domain storage (`GroupDomain`) in this phase.
+- No wildcard CSP/CORS or wildcard OAuth redirect URIs.
+
+## 7. Validation
+
+- `dotnet build Sonivo.slnx -c Release` → green.
+- `dotnet test Sonivo.slnx -c Release --filter SessionHandoff` → green (handoff service).
+- `web`: `npm install` + `turbo run build` (builds `@sonivo/app` and `@sonivo/docs`).
+- Manual: middleware host/locale matrix; handoff single-use/expiry/replay/UA-mismatch/non-member cases.

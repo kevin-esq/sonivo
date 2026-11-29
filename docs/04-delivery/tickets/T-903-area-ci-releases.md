@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-ci.yml; mobile/android; mobile/ios; release docs; CODEOWNERS if approved
+ci.yml; apps/android; apps/ios; release docs; CODEOWNERS if approved
 
 ## Implementation plan
 
