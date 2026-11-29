@@ -1,14 +1,14 @@
 # T-108 — Ignore and untrack versioned scratch screenshots
 
-**Metadata:** phase 1; status **Backlog**; priority P2; size S; risk medium; depends on T-101; blocks none; suggested owner Kevin.
+**Metadata:** phase 1; status **In review**; priority P2; size S; risk medium; depends on T-101; blocks none; suggested owner Kevin.
 
 ## Context and why
 
-**FACT:** `git ls-files .scratch/shots` reports 102 tracked PNG files in the current base. These local screenshots are temporary review artifacts and add binary churn. Recommendation R7 estimated about 110.
+**FACT:** `git ls-files .scratch/shots` reports 102 tracked PNG files in the current base. `.gitignore` already excludes `.scratch/shots/`; only index entries need removal. A reference audit found no matching screenshot paths or filenames in Markdown. Preserve the local files and history.
 
 ## Exact scope
 
-Add a precise ignore rule for `.scratch/shots/` and remove those paths from the Git index while preserving local files. Do not rewrite history or delete screenshots from the developer’s working copy. Confirm whether any image has durable evidence value before untracking.
+Remove only the verified `.scratch/shots/*.png` paths from the Git index while preserving local files. Do not rewrite history or delete screenshots from the developer’s working copy. The existing precise ignore rule remains unchanged.
 
 ## Out of scope
 
@@ -16,21 +16,20 @@ No screenshot deletion, history rewrite, broad `.scratch/` ignore rule, or chang
 
 ## Files/paths likely touched
 
-`.gitignore`; index entries under `.scratch/shots/`; documentation only if existing guidance needs clarification.
+Index entries for the 102 verified PNG paths under `.scratch/shots/`.
 
 ## Implementation plan
 
-1. Confirm current count and inspect whether any screenshots are referenced by active docs or tests.
-2. Add the narrow ignore rule.
-3. Untrack only the verified screenshot paths while keeping local copies.
-4. Verify tracked status and ignore behavior.
+1. Confirm current count and search documentation for paths and filenames.
+2. Untrack only the verified screenshot paths while keeping local copies.
+3. Verify no screenshot remains tracked, each local file still exists, and the ignore rule applies.
 
 ## Acceptance criteria
 
-- [ ] No screenshot under `.scratch/shots/` remains tracked after the change.
-- [ ] Existing local screenshots remain on disk and are ignored.
-- [ ] No other `.scratch/` files are ignored or removed.
-- [ ] One small PR using the repository PR template.
+- [x] No screenshot under `.scratch/shots/` remains tracked after the change.
+- [x] Existing local screenshots remain on disk and are ignored; no screenshot is deleted.
+- [x] No other `.scratch/` files are ignored or removed.
+- [x] Included in the owner-requested Phase 1 hygiene PR using the repository template.
 
 ## Tests to add or update
 **Commands and expected results:** use the relevant commands in [README.md](../README.md#validation-command-reference). Commands exit 0, focused regression tests pass, and required external infrastructure is available. Report unmet prerequisites; never claim an unrun check.
