@@ -1,6 +1,6 @@
 # T-103 — Translate domain/architecture documentation
 
-**Metadata:** phase 1; status **Backlog**; priority P2; size L; risk high; depends on T-101; blocks T-106; suggested owner Kevin.
+**Metadata:** phase 1; status **In review**; priority P2; size L; risk high; depends on T-101; blocks T-106; suggested owner Kevin.
 
 ## Context and why
 
@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-docs/02-domain/; PLAN_IMPLEMENTACION_MASTER.md; PAYMENTS-BILLING-MEXICO-LEGAL-READINESS-2026-11.md; SONG-EDITOR-OPEN-SOURCE-RESEARCH.md
+`docs/03-architecture/PLAN_IMPLEMENTACION_MASTER.md`; `docs/03-architecture/PAYMENTS-BILLING-MEXICO-LEGAL-READINESS-2026-11.md`; `docs/03-architecture/SONG-EDITOR-OPEN-SOURCE-RESEARCH.md`. `docs/02-domain/` was reviewed and had no Spanish engineering prose in scope.
 
 ## Implementation plan
 
@@ -27,15 +27,15 @@ docs/02-domain/; PLAN_IMPLEMENTACION_MASTER.md; PAYMENTS-BILLING-MEXICO-LEGAL-RE
 
 ## Acceptance criteria
 
-- [ ] English prose preserves meaning, citations, status, and links; no ADR changes.
-- [ ] No secret, personal data, localized UI copy, or unrelated file changes.
-- [ ] One small PR using the repository template.
+- [x] English prose preserves meaning, citations, status, and links; no ADR changes.
+- [x] No secret, personal data, localized UI copy, or unrelated file changes.
+- [x] Combined owner-requested documentation PR uses the repository template.
 
 ## Tests to add or update
 **Commands and expected results:** use the relevant commands in [README.md](../README.md#validation-command-reference). Commands exit 0, focused regression tests pass, and required external infrastructure is available. Report unmet prerequisites; never claim an unrun check.
 
 
-Paragraph comparison; link check; legal review; git diff --check.
+Paragraph and heading review; link and citation comparison; `git diff --check`. Legal/tax review remains required before relying on the historical readiness analysis.
 
 ## Rollback plan
 

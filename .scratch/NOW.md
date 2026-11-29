@@ -1,14 +1,15 @@
 # NOW — current work and Git checkpoint
 
-## T-102 — Translate context/product documentation
+## T-103/T-104/T-105 — Batch translation
 
-**Updated:** 2026-11-28. **Worktree:** `P:\repos\sonivo-t102-pr`. **Branch:** `docs/t-102-translate-context-product-pr`, based on `origin/develop` at `fde897dd05c93147a96fda90b76cbea7decb79cd`.
-**Scope:** Translate verified Spanish engineering prose in the Gate B design brief. No code, product behavior, locale files, fixtures, or user content changes.
-**FACT:** `docs/00-context/CONTEXT.md`, `GLOSSARY.md`, `INDEX.md`, and `docs/01-product/PRODUCT.md` use English prose. Approved product names and Spanish UI labels remain as-is. `docs/01-product/GATE-B-DESIGN-BRIEF.md` is the only in-scope Spanish prose document.
-**Implementation:** COMPLETE. **Human approval:** APPROVED (owner authorized full T-102 completion). **Git checkpoint:** COMMITTED. **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **Remote:** PUSHED. **CI:** RUNNING on PR #389; Frontend build and SCA passed, Backend build & tests and Analyze (C#) are running.
-**Validation:** `GATE-B-DESIGN-BRIEF.md` translation retains all 14 headings in order; relative links resolve; `git diff --check` passes. No local build or tests run.
-**PR:** [#389](https://github.com/kevin-esq/sonivo/pull/389), open against `develop`; no merge authorized or performed.
-**Next action:** Review remaining PR checks. Start T-103 after T-102 is merged.
+**Updated:** 2026-11-28. **Worktree:** `P:\repos\sonivo-t102-pr`. **Branch:** `docs/t-103-105-translation-batch`, based on `origin/develop` at `2ef3be25b443110abfe63cda9ab50c00b12eb38c` (includes merged PR #389).
+**Scope:** Translate verified Spanish engineering prose in three architecture/research documents, two AppSec/skill documents, and two historical security reports. Preserve evidence, legal qualifications, citations, paths, examples, and localized UI/user content. No code, product behavior, or dependencies changed.
+**FACT:** `docs/02-domain/` has no in-scope Spanish engineering prose. `docs/design/` has no in-scope untranslated engineering prose. `.scratch/NOW.md` was reviewed; localized labels are not translated.
+**Implementation:** COMPLETE, awaiting review. **Human approval:** PENDING. **Git checkpoint:** COMMITTED (`ca80450` translations). **Commit:** YES. **Push:** YES. **Uncommitted changes:** YES (this checkpoint update). **Remote:** PUSHED. **CI:** IN PROGRESS on PR #390 (backend build/tests, C# analysis, SCA, frontend build).
+**Validation:** `git diff --check` passed; seven translated documents retain their heading counts, all original Markdown links remain, and added relative links resolve. No builds or tests run locally for this documentation-only batch.
+**Tickets:** T-103, T-104, and T-105 are combined as one owner-requested PR. T-102 is merged as PR #389.
+**PR:** [#390](https://github.com/kevin-esq/sonivo/pull/390), open against `develop`; no merge authorized or performed.
+**Next action:** Review PR #390 checks and owner review; do not merge.
 
 ## T-202 — Capture reproducible OpenAPI baseline
 

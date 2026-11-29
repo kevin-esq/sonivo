@@ -7,10 +7,10 @@
 | ID | Phase | Title | Status | Depends on | Risk / size |
 |---|---:|---|---|---|---|
 | [T-101](tickets/T-101-doc-source-reconciliation.md) | 1 | Reconcile phase status and document ownership | Merged (#382) | — | P0 · S · Low |
-| [T-102](tickets/T-102-translate-context-product.md) | 1 | Translate context/product documentation | In review | T-101 | P2 · M · Medium |
-| [T-103](tickets/T-103-translate-domain-architecture.md) | 1 | Translate domain/architecture documentation | Backlog | T-101 | P2 · L · High |
-| [T-104](tickets/T-104-translate-design-tooling.md) | 1 | Translate design/tooling guidance | Backlog | T-101 | P2 · M · Medium |
-| [T-105](tickets/T-105-translate-historical-notes.md) | 1 | Translate or archive historical Spanish notes | Backlog | T-101 | P3 · L · High |
+| [T-102](tickets/T-102-translate-context-product.md) | 1 | Translate context/product documentation | Merged (#389) | T-101 | P2 · M · Medium |
+| [T-103](tickets/T-103-translate-domain-architecture.md) | 1 | Translate domain/architecture documentation | In review | T-101 | P2 · L · High |
+| [T-104](tickets/T-104-translate-design-tooling.md) | 1 | Translate design/tooling guidance | In review | T-101 | P2 · M · Medium |
+| [T-105](tickets/T-105-translate-historical-notes.md) | 1 | Translate historical security notes | In review | T-101 | P3 · L · High |
 | [T-106](tickets/T-106-english-doc-check.md) | 1 | Add English-prose regression check | Backlog | T-102–T-104 | P2 · S · Medium |
 | [T-107](tickets/T-107-documentation-taxonomy.md) | 1 | Define documentation taxonomy and contributor entry points | Backlog | T-101 | P2 · M · Medium |
 | [T-108](tickets/T-108-ignore-scratch-shots.md) | 1 | Ignore and untrack versioned scratch screenshots | Backlog | T-101 | P2 · S · Medium |
