@@ -30,6 +30,8 @@ Run only commands relevant to a ticket, and report unmet infrastructure rather t
 
 Each ticket’s own focused tests remain mandatory even when these broad commands pass.
 
+For the English-prose regression check, run `node --test scripts/tests/english-doc-check.test.mjs` and `node scripts/check-english-docs.mjs`. The heuristic checks added lines in Markdown diffs; it does not translate text or validate untouched legacy documents. It skips code, quoted examples, test fixtures, and localized content. Review candidate lines manually; use `<!-- english-doc-check: ignore-line -->` only for a confirmed false positive.
+
 ## ADR proposal placement
 
 The repository's [`decision-record` procedure](../../.agents/skills/decision-record/SKILL.md) and [`DECISIONS.md`](../03-architecture/DECISIONS.md) define one canonical ADR ledger. To avoid creating a competing `docs/03-architecture/adr/` source, requested decision drafts live under [`adr-proposals/`](adr-proposals/). They are planning artifacts only; an owner-approved decision must later be entered in `DECISIONS.md` using the repository's numbering and status rules.

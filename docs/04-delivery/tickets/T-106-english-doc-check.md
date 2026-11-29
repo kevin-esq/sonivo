@@ -1,6 +1,6 @@
 # T-106 — Add English-prose regression check
 
-**Metadata:** phase 1; status **Backlog**; priority P2; size S; risk medium; depends on T-102, T-103, T-104; blocks None; suggested owner Kevin.
+**Metadata:** phase 1; status **In review**; priority P2; size S; risk medium; depends on T-102, T-103, T-104; blocks none; suggested owner Kevin.
 
 ## Context and why
 
@@ -8,7 +8,7 @@ Docs policy requires English; locale dictionaries and fixtures are excluded. See
 
 ## Exact scope
 
-Inspect conventions; add a prose heuristic with fixtures, exclusions, false-positive and override rules.
+Add a dependency-free Node.js heuristic that checks newly added Markdown lines in the Git diff. Do not fail on unchanged legacy prose. Exclude test fixtures and localized content; ignore code fences, inline code, and quoted examples. Provide a documented false-positive override.
 
 ## Out of scope
 
@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-Existing script convention; .github/workflows/ci.yml; docs/00-context/INDEX.md; CONTRIBUTING.md
+`scripts/check-english-docs.mjs`; `scripts/tests/english-doc-check.test.mjs`; `scripts/tests/fixtures/english-doc-check/`; `.github/workflows/ci.yml`; `docs/04-delivery/README.md`.
 
 ## Implementation plan
 
@@ -27,15 +27,16 @@ Existing script convention; .github/workflows/ci.yml; docs/00-context/INDEX.md; 
 
 ## Acceptance criteria
 
-- [ ] Spanish fixture fails; English and excluded content pass.
-- [ ] No secret, personal data, localized UI copy, or unrelated file changes.
-- [ ] One small PR using the repository template.
+- [x] Spanish fixture is detected; English, quoted examples, code, fixture paths, and locale paths are excluded as specified.
+- [x] Existing untouched Markdown is not scanned; the check evaluates added diff lines only.
+- [x] No dependency, product behavior, or locale data changed.
+- [x] Included in the owner-requested Phase 1 hygiene PR using the repository template.
 
 ## Tests to add or update
 **Commands and expected results:** use the relevant commands in [README.md](../README.md#validation-command-reference). Commands exit 0, focused regression tests pass, and required external infrastructure is available. Report unmet prerequisites; never claim an unrun check.
 
 
-Run script on positive/negative fixtures and CI command.
+`node --test scripts/tests/english-doc-check.test.mjs`; run `node scripts/check-english-docs.mjs` against the branch diff; CI invokes both commands.
 
 ## Rollback plan
 
@@ -47,7 +48,7 @@ Stop on ADR/phase conflict, public contract/security change, missing evidence, o
 
 ## Suggested branch and commits
 
-- Branch: chore/english-doc-check
+- Branch: chore/phase-1-hygiene-closeout
 - Commit: ci(docs): flag non-English documentation prose
 
 ## Definition of Done
