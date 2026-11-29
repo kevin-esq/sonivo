@@ -1,13 +1,21 @@
 # NOW — current work and Git checkpoint
 
+## Monorepo architecture plan reconciliation — documentation PR
+
+**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-monorepo`. **Branch:** `chore/monorepo-restructure`. **Base:** `origin/develop` at `05a0623854f2873db2f666bb0637a795367b395a`.
+**Authorization:** Owner requested the verified monorepo plan consolidated in one reviewable PR. Scope follows the supplied Phase 0 task: update planning documents and continuity state only. Product-code moves, history rewriting, dependency installation, and infrastructure changes are outside this checkpoint.
+**Implementation:** IN PROGRESS. **Human approval:** PENDING. **Git checkpoint:** PENDING. **Remote:** NOT PUSHED. **CI:** NOT RUN.
+**Current change:** Reconcile T-203 and API versioning/OpenAPI planning status with merged PRs #393 and #394. Keep existing verified phase/ticket plan; no duplicate ticket set.
+**Next action:** Finish document/link checks, build required by the handoff instructions, then commit, push, open one PR to `develop`, and stop for review.
+
 ## T-203 — Add OpenAPI drift gate and review client generation
 
-**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-openapi-drift`. **Branch:** `chore/t-203-openapi-drift`. **Base:** `origin/develop` at `5618e84` (PR #393 merged).
-**Authorization:** Owner directed T-203 implementation and delivery in one PR. No merge authorized.
+**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-openapi-drift`. **Branch:** `chore/t-203-openapi-drift`. **Base:** `origin/develop` at `05a0623` (PR #394 merged).
+**Authorization:** Owner directed T-203 implementation and delivery in one PR; owner later merged #394.
 **Scope:** Add an explicit CI step for the existing OpenAPI baseline test; record the client compatibility and generator/license review. No generated clients, dependencies, API behavior, or client source changes.
 **Decision proposed for review:** Keep `tests/Sonivo.Api.Tests/Snapshots/openapi-v1.json` as the drift artifact. Defer generation until auth, nullability, and Problem Details contracts are described and representative output is reviewed for web, Android, and iOS.
 **Validation:** `dotnet restore Sonivo.slnx` passed (10 projects, 3 existing NU1510 warnings); Release solution build passed (10 projects, 0 errors, 3 warnings); focused OpenAPI baseline test passed 1/1; API suite passed 356/356; `git diff --check` passed; English documentation check found no candidates in 63 added Markdown lines. No generated output or dependency was added. A deliberate snapshot-mutation command was blocked by execution policy before execution; no mutation occurred.
-**Implementation:** COMPLETE locally. **Human approval:** PENDING PR review. **Git checkpoint:** COMMITTED (`65971dd`, `a9a24a6`; this checkpoint update is a third commit). **Commit:** YES. **Push:** YES. **Uncommitted changes:** YES (this checkpoint update). **Remote:** PUSHED. **PR:** [#394](https://github.com/kevin-esq/sonivo/pull/394), open against `develop`; no merge authorized. **CI:** Last observed on `a9a24a6`: six checks passed; Playwright E2E was in progress. The checkpoint-only push triggers a fresh run.
+**Implementation:** COMPLETE and merged. **Human approval:** APPROVED by merge. **Git checkpoint:** COMMITTED (`65971dd`, `a9a24a6`; checkpoint commit `a388bc4`). **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **Remote:** MERGED. **PR:** [#394](https://github.com/kevin-esq/sonivo/pull/394), merged into `develop` as `05a0623`. **CI:** Latest observed `develop` runs passed Security, CodeQL, and CI.
 
 ## T-201 — Implement approved API v1 route policy (merged PR #393)
 
