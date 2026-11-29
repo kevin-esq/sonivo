@@ -24,7 +24,7 @@ export async function ensureCsrfToken(): Promise<string> {
     return csrfToken
   }
 
-  const response = await fetch('/api/auth/csrf', {
+  const response = await fetch('/api/v1/auth/csrf', {
     credentials: 'include',
   })
   if (!response.ok) {
@@ -166,7 +166,7 @@ export async function fetchHealth(): Promise<{ status: string }> {
 
 export async function fetchCurrentUser(): Promise<CurrentUser | null> {
   try {
-    return await apiRequest<CurrentUser>('/api/auth/me')
+    return await apiRequest<CurrentUser>('/api/v1/auth/me')
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       return null
@@ -179,7 +179,7 @@ export async function changePassword(input: {
   currentPassword: string
   newPassword: string
 }): Promise<void> {
-  await apiRequest('/api/auth/change-password', { method: 'POST', body: input })
+  await apiRequest('/api/v1/auth/change-password', { method: 'POST', body: input })
 }
 
 export async function registerUser(input: {
@@ -189,7 +189,7 @@ export async function registerUser(input: {
 }): Promise<CurrentUser & { mailed: boolean }> {
   clearCsrfToken()
   await ensureCsrfToken()
-  return apiRequest<CurrentUser & { mailed: boolean }>('/api/auth/register', {
+  return apiRequest<CurrentUser & { mailed: boolean }>('/api/v1/auth/register', {
     method: 'POST',
     body: input,
   })
@@ -202,7 +202,7 @@ export async function loginUser(input: {
 }): Promise<CurrentUser | { requiresTwoFactor: true }> {
   clearCsrfToken()
   await ensureCsrfToken()
-  const result = await apiRequest<CurrentUser | { requiresTwoFactor: true }>('/api/auth/login', {
+  const result = await apiRequest<CurrentUser | { requiresTwoFactor: true }>('/api/v1/auth/login', {
     method: 'POST',
     body: input,
   })
@@ -224,7 +224,7 @@ export async function loginWithHandle(input: {
   clearCsrfToken()
   await ensureCsrfToken()
   const result = await apiRequest<CurrentUser | { requiresTwoFactor: true }>(
-    `/api/auth/login/handle/${encodeURIComponent(input.slug)}`,
+    `/api/v1/auth/login/handle/${encodeURIComponent(input.slug)}`,
     { method: 'POST', body: { handle: input.handle, password: input.password, rememberMe: input.rememberMe } },
   )
   clearCsrfToken()
@@ -240,7 +240,7 @@ export function isSecondStepRequired(
 }
 
 export async function logoutUser(): Promise<void> {
-  await apiRequest<void>('/api/auth/logout', { method: 'POST' })
+  await apiRequest<void>('/api/v1/auth/logout', { method: 'POST' })
   clearCsrfToken()
 }
 
@@ -249,7 +249,7 @@ export async function confirmEmail(input: {
   email: string
   token: string
 }): Promise<{ emailConfirmed: boolean }> {
-  return apiRequest<{ emailConfirmed: boolean }>('/api/auth/confirm-email', {
+  return apiRequest<{ emailConfirmed: boolean }>('/api/v1/auth/confirm-email', {
     method: 'POST',
     body: input,
   })
@@ -259,7 +259,7 @@ export async function resendConfirmation(
   email: string,
 ): Promise<{ accepted: boolean; mailed: boolean }> {
   return apiRequest<{ accepted: boolean; mailed: boolean }>(
-    '/api/auth/resend-confirmation',
+    '/api/v1/auth/resend-confirmation',
     { method: 'POST', body: { email } },
   )
 }
@@ -267,7 +267,7 @@ export async function resendConfirmation(
 export async function forgotPassword(
   email: string,
 ): Promise<{ accepted: boolean; mailed: boolean }> {
-  return apiRequest<{ accepted: boolean; mailed: boolean }>('/api/auth/forgot-password', {
+  return apiRequest<{ accepted: boolean; mailed: boolean }>('/api/v1/auth/forgot-password', {
     method: 'POST',
     body: { email },
   })
@@ -278,7 +278,7 @@ export async function resetPassword(input: {
   token: string
   newPassword: string
 }): Promise<{ passwordReset: boolean }> {
-  return apiRequest<{ passwordReset: boolean }>('/api/auth/reset-password', {
+  return apiRequest<{ passwordReset: boolean }>('/api/v1/auth/reset-password', {
     method: 'POST',
     body: input,
   })
@@ -291,11 +291,11 @@ export type TwoFactorStatus = {
 }
 
 export async function fetchTwoFactorStatus(): Promise<TwoFactorStatus> {
-  return apiRequest<TwoFactorStatus>('/api/auth/2fa/status')
+  return apiRequest<TwoFactorStatus>('/api/v1/auth/2fa/status')
 }
 
 export async function startTwoFactorEnroll(): Promise<{ uri: string; manualKey: string }> {
-  return apiRequest<{ uri: string; manualKey: string }>('/api/auth/2fa/enroll-start', {
+  return apiRequest<{ uri: string; manualKey: string }>('/api/v1/auth/2fa/enroll-start', {
     method: 'POST',
     body: {},
   })
@@ -304,14 +304,14 @@ export async function startTwoFactorEnroll(): Promise<{ uri: string; manualKey: 
 export async function verifyTwoFactorEnroll(
   code: string,
 ): Promise<{ enabled: boolean; recoveryCodes: string[] }> {
-  return apiRequest<{ enabled: boolean; recoveryCodes: string[] }>('/api/auth/2fa/enroll-verify', {
+  return apiRequest<{ enabled: boolean; recoveryCodes: string[] }>('/api/v1/auth/2fa/enroll-verify', {
     method: 'POST',
     body: { code },
   })
 }
 
 export async function disableTwoFactor(password?: string): Promise<{ disabled: boolean }> {
-  return apiRequest<{ disabled: boolean }>('/api/auth/2fa/disable', {
+  return apiRequest<{ disabled: boolean }>('/api/v1/auth/2fa/disable', {
     method: 'POST',
     body: password === undefined ? {} : { password },
   })
@@ -321,7 +321,7 @@ export async function challengeTwoFactor(
   code: string,
   rememberMe = false,
 ): Promise<CurrentUser> {
-  const user = await apiRequest<CurrentUser>('/api/auth/2fa/challenge', {
+  const user = await apiRequest<CurrentUser>('/api/v1/auth/2fa/challenge', {
     method: 'POST',
     body: { code, rememberMe },
   })
@@ -331,7 +331,7 @@ export async function challengeTwoFactor(
 }
 
 export async function recoverTwoFactor(code: string): Promise<CurrentUser> {
-  const user = await apiRequest<CurrentUser>('/api/auth/2fa/recover', {
+  const user = await apiRequest<CurrentUser>('/api/v1/auth/2fa/recover', {
     method: 'POST',
     body: { code },
   })
@@ -343,7 +343,7 @@ export async function recoverTwoFactor(code: string): Promise<CurrentUser> {
 export async function regenerateRecoveryCodes(
   password?: string,
 ): Promise<{ recoveryCodes: string[] }> {
-  return apiRequest<{ recoveryCodes: string[] }>('/api/auth/2fa/recovery-codes/regenerate', {
+  return apiRequest<{ recoveryCodes: string[] }>('/api/v1/auth/2fa/recovery-codes/regenerate', {
     method: 'POST',
     body: password === undefined ? {} : { password },
   })
@@ -373,11 +373,11 @@ export type PasskeyLoginOptions = {
 }
 
 export async function fetchPasskeys(): Promise<PasskeyItem[]> {
-  return apiRequest<PasskeyItem[]>('/api/auth/passkeys')
+  return apiRequest<PasskeyItem[]>('/api/v1/auth/passkeys')
 }
 
 export async function startPasskeyRegistration(): Promise<PasskeyRegistrationOptions> {
-  return apiRequest<PasskeyRegistrationOptions>('/api/auth/passkeys/register-start', {
+  return apiRequest<PasskeyRegistrationOptions>('/api/v1/auth/passkeys/register-start', {
     method: 'POST',
     body: {},
   })
@@ -388,20 +388,20 @@ export async function finishPasskeyRegistration(input: {
   clientData: string
   deviceName?: string
 }): Promise<{ registered: boolean; credentialId: string }> {
-  return apiRequest<{ registered: boolean; credentialId: string }>('/api/auth/passkeys/register-finish', {
+  return apiRequest<{ registered: boolean; credentialId: string }>('/api/v1/auth/passkeys/register-finish', {
     method: 'POST',
     body: input,
   })
 }
 
 export async function deletePasskey(id: string): Promise<{ deleted: boolean }> {
-  return apiRequest<{ deleted: boolean }>(`/api/auth/passkeys/${encodeURIComponent(id)}`, {
+  return apiRequest<{ deleted: boolean }>(`/api/v1/auth/passkeys/${encodeURIComponent(id)}`, {
     method: 'DELETE',
   })
 }
 
 export async function startPasskeyLogin(): Promise<PasskeyLoginOptions> {
-  return apiRequest<PasskeyLoginOptions>('/api/auth/passkeys/login-start', {
+  return apiRequest<PasskeyLoginOptions>('/api/v1/auth/passkeys/login-start', {
     method: 'POST',
     body: {},
   })
@@ -415,7 +415,7 @@ export async function finishPasskeyLogin(input: {
 }): Promise<CurrentUser> {
   clearCsrfToken()
   await ensureCsrfToken()
-  const user = await apiRequest<CurrentUser>('/api/auth/passkeys/login-finish', {
+  const user = await apiRequest<CurrentUser>('/api/v1/auth/passkeys/login-finish', {
     method: 'POST',
     body: input,
   })
@@ -429,19 +429,19 @@ export type AuthProviders = {
 }
 
 export async function fetchAuthProviders(): Promise<AuthProviders> {
-  return apiRequest<AuthProviders>('/api/auth/providers')
+  return apiRequest<AuthProviders>('/api/v1/auth/providers')
 }
 
 /** Full-page navigation into the Google OAuth challenge (not a fetch). */
 export function googleChallengeHref(next?: string | null): string {
   if (next) {
-    return `/api/auth/google?next=${encodeURIComponent(next)}`
+    return `/api/v1/auth/google?next=${encodeURIComponent(next)}`
   }
-  return '/api/auth/google'
+  return '/api/v1/auth/google'
 }
 
 export async function listMyGroups(): Promise<GroupSummary[]> {
-  return apiRequest<GroupSummary[]>('/api/groups')
+  return apiRequest<GroupSummary[]>('/api/v1/groups')
 }
 
 export type UpcomingActivity = {
@@ -457,40 +457,40 @@ export type UpcomingActivity = {
 
 /** Upcoming events across every group the caller belongs to (ADR-0053). */
 export async function listUpcomingActivity(): Promise<UpcomingActivity[]> {
-  return apiRequest<UpcomingActivity[]>('/api/activity/upcoming')
+  return apiRequest<UpcomingActivity[]>('/api/v1/activity/upcoming')
 }
 
 /** Read-only general calendar: events across the caller's groups in a date range. */
 export async function listCalendarEvents(from: string, to: string): Promise<UpcomingActivity[]> {
   return apiRequest<UpcomingActivity[]>(
-    `/api/activity/calendar?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
+    `/api/v1/activity/calendar?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
   )
 }
 
 /** ADR-0053 addendum: persist the profile display name ("Editar perfil"). */
 export async function updateProfile(displayName: string): Promise<CurrentUser> {
-  return apiRequest<CurrentUser>('/api/auth/me', {
+  return apiRequest<CurrentUser>('/api/v1/auth/me', {
     method: 'PATCH',
     body: { displayName },
   })
 }
 
 export async function createGroup(name: string): Promise<GroupDetail> {
-  return apiRequest<GroupDetail>('/api/groups', {
+  return apiRequest<GroupDetail>('/api/v1/groups', {
     method: 'POST',
     body: { name },
   })
 }
 
 export async function getGroup(groupId: string): Promise<GroupDetail> {
-  return apiRequest<GroupDetail>(`/api/groups/${groupId}`)
+  return apiRequest<GroupDetail>(`/api/v1/groups/${groupId}`)
 }
 
 export type GroupBySlug = GroupDetail & { moved?: boolean }
 
 /** Resolves a path slug to its group (current or historical, with `moved`). */
 export async function getGroupBySlug(slug: string): Promise<GroupBySlug> {
-  return apiRequest<GroupBySlug>(`/api/groups/by-slug/${encodeURIComponent(slug)}`)
+  return apiRequest<GroupBySlug>(`/api/v1/groups/by-slug/${encodeURIComponent(slug)}`)
 }
 
 export type GroupBranding = {
@@ -534,7 +534,7 @@ export type PublicBranding = {
 }
 
 export async function getGroupBranding(groupId: string): Promise<GroupBranding> {
-  return apiRequest<GroupBranding>(`/api/groups/${groupId}/branding`)
+  return apiRequest<GroupBranding>(`/api/v1/groups/${groupId}/branding`)
 }
 
 export async function updateGroupBranding(
@@ -560,7 +560,7 @@ export async function updateGroupBranding(
     showSonivoCredit?: boolean
   },
 ): Promise<GroupBranding> {
-  return apiRequest<GroupBranding>(`/api/groups/${groupId}/branding`, {
+  return apiRequest<GroupBranding>(`/api/v1/groups/${groupId}/branding`, {
     method: 'PUT',
     body: input,
   })
@@ -572,7 +572,7 @@ export async function uploadGroupBrandingImage(
   kind: 'logo' | 'banner',
   file: File,
 ): Promise<GroupBranding> {
-  return apiUpload<GroupBranding>(`/api/groups/${groupId}/branding/${kind}`, file)
+  return apiUpload<GroupBranding>(`/api/v1/groups/${groupId}/branding/${kind}`, file)
 }
 
 /** Uploads the group favicon/app icon (multipart). */
@@ -580,26 +580,26 @@ export async function uploadGroupBrandingFavicon(
   groupId: string,
   file: File,
 ): Promise<GroupBranding> {
-  return apiUpload<GroupBranding>(`/api/groups/${groupId}/branding/favicon`, file)
+  return apiUpload<GroupBranding>(`/api/v1/groups/${groupId}/branding/favicon`, file)
 }
 
 /** Anonymous, uniform branding read for the branded access screen. */
 export async function getPublicBranding(slug: string): Promise<PublicBranding> {
-  return apiRequest<PublicBranding>(`/api/groups/by-slug/${encodeURIComponent(slug)}/branding`)
+  return apiRequest<PublicBranding>(`/api/v1/groups/by-slug/${encodeURIComponent(slug)}/branding`)
 }
 
 export async function updateGroup(
   groupId: string,
   input: { name: string; expectedVersion: number },
 ): Promise<GroupDetail> {
-  return apiRequest<GroupDetail>(`/api/groups/${groupId}`, {
+  return apiRequest<GroupDetail>(`/api/v1/groups/${groupId}`, {
     method: 'PATCH',
     body: input,
   })
 }
 
 export async function deleteGroup(groupId: string, expectedVersion: number): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}`, {
     method: 'DELETE',
     body: { expectedVersion },
   })
@@ -616,13 +616,13 @@ export type MemberListItem = {
 }
 
 export async function listMembers(groupId: string): Promise<MemberListItem[]> {
-  const payload = await apiRequest<{ items: MemberListItem[] }>(`/api/groups/${groupId}/members`)
+  const payload = await apiRequest<{ items: MemberListItem[] }>(`/api/v1/groups/${groupId}/members`)
   return payload.items
 }
 
 /** ADR-0055 W-E: best-effort presence heartbeat (throttled server-side). */
 export async function presenceHeartbeat(): Promise<void> {
-  await apiRequest('/api/presence/heartbeat', { method: 'POST' })
+  await apiRequest('/api/v1/presence/heartbeat', { method: 'POST' })
 }
 
 /** ADR-0055 W-G: group tasks. */
@@ -640,14 +640,14 @@ export type TaskItem = {
 }
 
 export async function listTasks(groupId: string): Promise<TaskItem[]> {
-  return apiRequest<TaskItem[]>(`/api/groups/${groupId}/tasks`)
+  return apiRequest<TaskItem[]>(`/api/v1/groups/${groupId}/tasks`)
 }
 
 export async function createTask(
   groupId: string,
   input: { title: string; notes?: string | null; dueAt?: string | null; assigneeUserId?: string | null },
 ): Promise<TaskItem> {
-  return apiRequest<TaskItem>(`/api/groups/${groupId}/tasks`, { method: 'POST', body: input })
+  return apiRequest<TaskItem>(`/api/v1/groups/${groupId}/tasks`, { method: 'POST', body: input })
 }
 
 export async function updateTask(
@@ -655,7 +655,7 @@ export async function updateTask(
   taskId: string,
   input: { title: string; notes?: string | null; dueAt?: string | null; assigneeUserId?: string | null; expectedVersion: number },
 ): Promise<TaskItem> {
-  return apiRequest<TaskItem>(`/api/groups/${groupId}/tasks/${taskId}`, {
+  return apiRequest<TaskItem>(`/api/v1/groups/${groupId}/tasks/${taskId}`, {
     method: 'PATCH',
     body: input,
   })
@@ -666,21 +666,21 @@ export async function setTaskStatus(
   taskId: string,
   input: { status: string; expectedVersion: number },
 ): Promise<TaskItem> {
-  return apiRequest<TaskItem>(`/api/groups/${groupId}/tasks/${taskId}/status`, {
+  return apiRequest<TaskItem>(`/api/v1/groups/${groupId}/tasks/${taskId}/status`, {
     method: 'POST',
     body: input,
   })
 }
 
 export async function deleteTask(groupId: string, taskId: string, expectedVersion: number): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/tasks/${taskId}`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/tasks/${taskId}`, {
     method: 'DELETE',
     body: { expectedVersion },
   })
 }
 
 export async function removeMember(groupId: string, userId: string): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}`, { method: 'DELETE' })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}`, { method: 'DELETE' })
 }
 
 export async function changeMemberRole(
@@ -688,7 +688,7 @@ export async function changeMemberRole(
   userId: string,
   role: 'Owner' | 'Manager' | 'Member' | 'Viewer',
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}/role`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}/role`, {
     method: 'POST',
     body: { role },
   })
@@ -700,14 +700,14 @@ export async function setMemberMusicalRole(
   userId: string,
   musicalRole: string | null,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}/musical-role`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}/musical-role`, {
     method: 'PUT',
     body: { musicalRole },
   })
 }
 
 export async function leaveGroup(groupId: string): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/leave`, { method: 'POST' })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/leave`, { method: 'POST' })
 }
 
 export type OutstandingInvitation = {
@@ -718,13 +718,13 @@ export type OutstandingInvitation = {
 
 export async function listInvitations(groupId: string): Promise<OutstandingInvitation[]> {
   const payload = await apiRequest<{ items: OutstandingInvitation[] }>(
-    `/api/groups/${groupId}/invitations`,
+    `/api/v1/groups/${groupId}/invitations`,
   )
   return payload.items
 }
 
 export async function revokeInvitation(groupId: string, invitationId: string): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/invitations/${invitationId}`, { method: 'DELETE' })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/invitations/${invitationId}`, { method: 'DELETE' })
 }
 
 export type InvitationCreated = {
@@ -744,7 +744,7 @@ export async function createInvitation(
   email?: string,
 ): Promise<InvitationCreated> {
   const trimmed = email?.trim()
-  return apiRequest<InvitationCreated>(`/api/groups/${groupId}/invitations`, {
+  return apiRequest<InvitationCreated>(`/api/v1/groups/${groupId}/invitations`, {
     method: 'POST',
     body: trimmed ? { email: trimmed } : {},
   })
@@ -752,7 +752,7 @@ export async function createInvitation(
 
 export async function acceptInvitation(token: string): Promise<InvitationAccepted> {
   return apiRequest<InvitationAccepted>(
-    `/api/invitations/${encodeURIComponent(token)}/accept`,
+    `/api/v1/invitations/${encodeURIComponent(token)}/accept`,
     { method: 'POST' },
   )
 }
@@ -854,7 +854,7 @@ export type ArrangementDetail = ArrangementListItem & {
 export type ResourceDetail = ResourceSummary
 
 export async function listSongs(groupId: string): Promise<SongListItem[]> {
-  return apiRequest<SongListItem[]>(`/api/groups/${groupId}/songs`)
+  return apiRequest<SongListItem[]>(`/api/v1/groups/${groupId}/songs`)
 }
 
 export async function createSong(
@@ -870,14 +870,14 @@ export async function createSong(
     tags?: string[]
   },
 ): Promise<SongDetail> {
-  return apiRequest<SongDetail>(`/api/groups/${groupId}/songs`, {
+  return apiRequest<SongDetail>(`/api/v1/groups/${groupId}/songs`, {
     method: 'POST',
     body: input,
   })
 }
 
 export async function getSong(groupId: string, songId: string): Promise<SongDetail> {
-  return apiRequest<SongDetail>(`/api/groups/${groupId}/songs/${songId}`)
+  return apiRequest<SongDetail>(`/api/v1/groups/${groupId}/songs/${songId}`)
 }
 
 export async function updateSong(
@@ -896,14 +896,14 @@ export async function updateSong(
     tags?: string[]
   },
 ): Promise<SongDetail> {
-  return apiRequest<SongDetail>(`/api/groups/${groupId}/songs/${songId}`, {
+  return apiRequest<SongDetail>(`/api/v1/groups/${groupId}/songs/${songId}`, {
     method: 'PATCH',
     body: input,
   })
 }
 
 export function songCoverImageUrl(groupId: string, songId: string, version?: number): string {
-  const path = `/api/groups/${encodeURIComponent(groupId)}/songs/${encodeURIComponent(songId)}/cover`
+  const path = `/api/v1/groups/${encodeURIComponent(groupId)}/songs/${encodeURIComponent(songId)}/cover`
   return version == null ? path : `${path}?v=${version}`
 }
 
@@ -923,7 +923,7 @@ export async function deleteSong(
   songId: string,
   expectedVersion: number,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/songs/${songId}`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/songs/${songId}`, {
     method: 'DELETE',
     body: { expectedVersion },
   })
@@ -934,7 +934,7 @@ export async function listArrangements(
   songId: string,
 ): Promise<ArrangementListItem[]> {
   return apiRequest<ArrangementListItem[]>(
-    `/api/groups/${groupId}/songs/${songId}/arrangements`,
+    `/api/v1/groups/${groupId}/songs/${songId}/arrangements`,
   )
 }
 
@@ -952,7 +952,7 @@ export async function createArrangement(
   },
 ): Promise<ArrangementDetail> {
   return apiRequest<ArrangementDetail>(
-    `/api/groups/${groupId}/songs/${songId}/arrangements`,
+    `/api/v1/groups/${groupId}/songs/${songId}/arrangements`,
     { method: 'POST', body: input },
   )
 }
@@ -962,7 +962,7 @@ export async function getArrangement(
   arrangementId: string,
 ): Promise<ArrangementDetail> {
   return apiRequest<ArrangementDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}`,
   )
 }
 
@@ -975,7 +975,7 @@ export type FeatureFlags = {
 }
 
 export async function fetchFeatures(): Promise<FeatureFlags> {
-  return apiRequest<FeatureFlags>('/api/features')
+  return apiRequest<FeatureFlags>('/api/v1/features')
 }
 
 export type LrcPreview = {
@@ -1001,7 +1001,7 @@ export async function importArrangementLrc(
   input: { content?: string; contentBase64?: string; offsetMs?: number },
 ): Promise<LrcPreview> {
   return apiRequest<LrcPreview>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/lyrics/import-lrc`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/lyrics/import-lrc`,
     { method: 'POST', body: input },
   )
 }
@@ -1012,7 +1012,7 @@ export async function exportArrangementLrc(
   arrangementId: string,
 ): Promise<string> {
   const response = await fetch(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/lyrics/export.lrc`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/lyrics/export.lrc`,
     { credentials: 'include' },
   )
   if (!response.ok) {
@@ -1038,7 +1038,7 @@ export async function updateArrangement(
   },
 ): Promise<ArrangementDetail> {
   return apiRequest<ArrangementDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}`,
     { method: 'PATCH', body: input },
   )
 }
@@ -1048,7 +1048,7 @@ export async function deleteArrangement(
   arrangementId: string,
   expectedVersion: number,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/arrangements/${arrangementId}`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/arrangements/${arrangementId}`, {
     method: 'DELETE',
     body: { expectedVersion },
   })
@@ -1059,7 +1059,7 @@ export async function listResources(
   arrangementId: string,
 ): Promise<ResourceSummary[]> {
   return apiRequest<ResourceSummary[]>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources`,
   )
 }
 
@@ -1083,7 +1083,7 @@ export type GroupResourceItem = {
 }
 
 export async function listGroupResources(groupId: string): Promise<GroupResourceItem[]> {
-  return apiRequest<GroupResourceItem[]>(`/api/groups/${groupId}/resources`)
+  return apiRequest<GroupResourceItem[]>(`/api/v1/groups/${groupId}/resources`)
 }
 
 export async function createLinkResource(
@@ -1098,7 +1098,7 @@ export async function createLinkResource(
   },
 ): Promise<ResourceDetail> {
   return apiRequest<ResourceDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources`,
     {
       method: 'POST',
       body: {
@@ -1137,7 +1137,7 @@ export async function createFileResource(
   }
 
   const response = await fetch(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources`,
     {
       method: 'POST',
       credentials: 'include',
@@ -1164,7 +1164,7 @@ export function resourceContentUrl(
   arrangementId: string,
   resourceId: string,
 ): string {
-  return `/api/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}/content`
+  return `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}/content`
 }
 
 export async function getResource(
@@ -1173,7 +1173,7 @@ export async function getResource(
   resourceId: string,
 ): Promise<ResourceDetail> {
   return apiRequest<ResourceDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
   )
 }
 
@@ -1189,7 +1189,7 @@ export async function updateLinkResource(
   },
 ): Promise<ResourceDetail> {
   return apiRequest<ResourceDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
     { method: 'PATCH', body: input },
   )
 }
@@ -1255,18 +1255,18 @@ export type EventDetail = {
 }
 
 export async function listSetlists(groupId: string): Promise<SetlistListItem[]> {
-  return apiRequest<SetlistListItem[]>(`/api/groups/${groupId}/setlists`)
+  return apiRequest<SetlistListItem[]>(`/api/v1/groups/${groupId}/setlists`)
 }
 
 export async function createSetlist(groupId: string, name: string): Promise<SetlistDetail> {
-  return apiRequest<SetlistDetail>(`/api/groups/${groupId}/setlists`, {
+  return apiRequest<SetlistDetail>(`/api/v1/groups/${groupId}/setlists`, {
     method: 'POST',
     body: { name },
   })
 }
 
 export async function getSetlist(groupId: string, setlistId: string): Promise<SetlistDetail> {
-  return apiRequest<SetlistDetail>(`/api/groups/${groupId}/setlists/${setlistId}`)
+  return apiRequest<SetlistDetail>(`/api/v1/groups/${groupId}/setlists/${setlistId}`)
 }
 
 export async function renameSetlist(
@@ -1275,7 +1275,7 @@ export async function renameSetlist(
   expectedVersion: number,
   name: string,
 ): Promise<SetlistDetail> {
-  return apiRequest<SetlistDetail>(`/api/groups/${groupId}/setlists/${setlistId}`, {
+  return apiRequest<SetlistDetail>(`/api/v1/groups/${groupId}/setlists/${setlistId}`, {
     method: 'PATCH',
     body: { expectedVersion, name },
   })
@@ -1287,28 +1287,28 @@ export async function replaceSetlistItems(
   expectedVersion: number,
   items: { arrangementId: string; sortOrder: number }[],
 ): Promise<SetlistDetail> {
-  return apiRequest<SetlistDetail>(`/api/groups/${groupId}/setlists/${setlistId}/items`, {
+  return apiRequest<SetlistDetail>(`/api/v1/groups/${groupId}/setlists/${setlistId}/items`, {
     method: 'PUT',
     body: { expectedVersion, items },
   })
 }
 
 export async function listEvents(groupId: string): Promise<EventListItem[]> {
-  return apiRequest<EventListItem[]>(`/api/groups/${groupId}/events`)
+  return apiRequest<EventListItem[]>(`/api/v1/groups/${groupId}/events`)
 }
 
 export async function createEvent(
   groupId: string,
   input: { title: string; type: EventType; startsAt: string },
 ): Promise<EventDetail> {
-  return apiRequest<EventDetail>(`/api/groups/${groupId}/events`, {
+  return apiRequest<EventDetail>(`/api/v1/groups/${groupId}/events`, {
     method: 'POST',
     body: input,
   })
 }
 
 export async function getEvent(groupId: string, eventId: string): Promise<EventDetail> {
-  return apiRequest<EventDetail>(`/api/groups/${groupId}/events/${eventId}`)
+  return apiRequest<EventDetail>(`/api/v1/groups/${groupId}/events/${eventId}`)
 }
 
 export async function patchEvent(
@@ -1316,7 +1316,7 @@ export async function patchEvent(
   eventId: string,
   input: { expectedVersion: number; title?: string; type?: EventType; startsAt?: string },
 ): Promise<EventDetail> {
-  return apiRequest<EventDetail>(`/api/groups/${groupId}/events/${eventId}`, {
+  return apiRequest<EventDetail>(`/api/v1/groups/${groupId}/events/${eventId}`, {
     method: 'PATCH',
     body: input,
   })
@@ -1327,7 +1327,7 @@ export async function cancelEvent(
   eventId: string,
   expectedVersion: number,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/events/${eventId}/cancel`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/events/${eventId}/cancel`, {
     method: 'POST',
     body: { expectedVersion },
   })
@@ -1339,7 +1339,7 @@ export async function duplicateEvent(
   expectedVersion: number,
 ): Promise<EventDetail> {
   return apiRequest<EventDetail>(
-    `/api/groups/${groupId}/events/${eventId}/duplicate`,
+    `/api/v1/groups/${groupId}/events/${eventId}/duplicate`,
     { method: 'POST', body: { expectedVersion } },
   )
 }
@@ -1350,7 +1350,7 @@ export async function applySetlistToEvent(
   input: { setlistId: string; expectedVersion: number; confirmReplace?: boolean },
 ): Promise<EventDetail> {
   return apiRequest<EventDetail>(
-    `/api/groups/${groupId}/events/${eventId}/apply-setlist`,
+    `/api/v1/groups/${groupId}/events/${eventId}/apply-setlist`,
     { method: 'POST', body: input },
   )
 }
@@ -1380,7 +1380,7 @@ export async function upsertEventRsvp(
   response: EventRsvpResponse,
 ): Promise<EventRsvpUpsertResult> {
   return apiRequest<EventRsvpUpsertResult>(
-    `/api/groups/${groupId}/events/${eventId}/rsvp`,
+    `/api/v1/groups/${groupId}/events/${eventId}/rsvp`,
     { method: 'PUT', body: { response } },
   )
 }
@@ -1389,7 +1389,7 @@ export async function listEventRsvps(
   groupId: string,
   eventId: string,
 ): Promise<EventRsvpList> {
-  return apiRequest<EventRsvpList>(`/api/groups/${groupId}/events/${eventId}/rsvps`)
+  return apiRequest<EventRsvpList>(`/api/v1/groups/${groupId}/events/${eventId}/rsvps`)
 }
 
 export async function deleteResource(
@@ -1398,7 +1398,7 @@ export async function deleteResource(
   resourceId: string,
 ): Promise<void> {
   await apiRequest<void>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
     { method: 'DELETE' },
   )
 }
@@ -1424,7 +1424,7 @@ export async function startDigitizeJob(
   resourceId: string,
 ): Promise<{ jobId: string; status: DigitizeJobStatus }> {
   return apiRequest<{ jobId: string; status: DigitizeJobStatus }>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/digitize`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/digitize`,
     { method: 'POST', body: { resourceId } },
   )
 }
@@ -1435,13 +1435,13 @@ export async function getDigitizeJob(
   jobId: string,
 ): Promise<DigitizeJob> {
   return apiRequest<DigitizeJob>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/digitize/${jobId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/digitize/${jobId}`,
   )
 }
 
 /** Redeem a single-use handoff code; the .NET API sets the host-only cookie (ADR-0067). */
 export async function redeemHandoff(code: string): Promise<{ redirect: string }> {
-  return apiRequest<{ redirect: string }>('/api/session/handoff/redeem', {
+  return apiRequest<{ redirect: string }>('/api/v1/session/handoff/redeem', {
     method: 'POST',
     body: { code },
   })

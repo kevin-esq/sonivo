@@ -10,7 +10,7 @@ public static class ChordProEndpoints
 {
     public static void MapChordProEndpoints(this WebApplication app)
     {
-        app.MapPost("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/chordpro/convert", async (
+        app.MapPost("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/chordpro/convert", async (
             Guid groupId,
             Guid arrangementId,
             ChordProConversionRequest request,

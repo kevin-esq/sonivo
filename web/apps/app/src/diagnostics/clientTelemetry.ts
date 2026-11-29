@@ -15,7 +15,7 @@ export function reportClientError(payload: ClientErrorPayload): void {
   void (async () => {
     try {
       const token = await ensureCsrfToken()
-      await fetch('/api/client-errors', {
+      await fetch('/api/v1/client-errors', {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },

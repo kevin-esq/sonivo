@@ -1,6 +1,6 @@
-# T-201 — Approve API version and deprecation policy
+# T-201 — Implement approved API v1 route policy
 
-**Metadata:** phase 2; status **Backlog**; priority P0; size S; risk high; depends on T-202; blocks T-203; suggested owner Kevin.
+**Metadata:** phase 2; status **In progress**; priority P0; size M; risk high; depends on T-202 (merged #388); blocks T-203; suggested owner Kevin.
 
 ## Context and why
 
@@ -8,7 +8,7 @@ Current routes use /api/... and web/mobile/E2E consume them. Versioning alters p
 
 ## Exact scope
 
-Inventory callers; draft URL/header, aliases, retirement, exclusions. Record binding ADR only after approval.
+Implement accepted ADR-0120: canonical `/api/v1` REST routes, temporary `/api/...` aliases, first-party web/Android/iOS migration, named v1 OpenAPI JSON in Development and Staging only, and compatibility tests. Preserve health, SignalR, signed administration, Stripe webhook, OAuth callbacks, and OpenID Connect protocol routes.
 
 ## Out of scope
 
@@ -16,19 +16,23 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-Program.cs; API.md; DECISIONS.md; web/packages/api-client; mobile/android; mobile/ios
+Program.cs; ApiVersioning middleware; API endpoint files; API.md; DECISIONS.md; API tests/snapshots; web API callers; native API endpoint catalogs; BOARD.md; .scratch/NOW.md
 
 ## Implementation plan
 
-1. Confirm source and dependencies on approved branch.
-2. Make smallest change satisfying acceptance criteria.
-3. Update canonical docs, BOARD.md, and .scratch/NOW.md only when status changes.
-4. Report contract, security, or scope questions before proceeding.
+1. Rewrite eligible legacy paths before routing so they select the same v1 endpoint.
+2. Move canonical route declarations and first-party clients to `/api/v1` without duplicating endpoint mappings.
+3. Keep the existing built-in OpenAPI generator and expose its v1 JSON only in Development and Staging.
+4. Update API route documentation, characterization snapshots, and ticket tracking.
 
 ## Acceptance criteria
 
-- [ ] Owner approves policy; existing routes remain until separately tested implementation.
-- [ ] No secret, personal data, localized UI copy, or unrelated file changes.
+- [x] Owner approved URL path versioning, old aliases, and alias retirement three months after the first public v1 release.
+- [x] Public REST endpoints and first-party clients use `/api/v1`; old routes resolve through tested aliases.
+- [x] Health, hubs, signed admin routes, Stripe webhook, Google callbacks, and OpenID Connect paths remain unchanged.
+- [x] OpenAPI v1 JSON is available in Development and Staging, absent in Production; no Swagger UI package is added.
+- [x] Endpoint inventory, OpenAPI baseline, route alias behavior, and relevant web/native route tests pass.
+- [x] No secret, personal data, localized UI copy, or unrelated file changes.
 - [ ] One small PR using the repository template.
 
 ## Tests to add or update
@@ -39,20 +43,20 @@ Review route/client inventory and OpenAPI doc names.
 
 ## Rollback plan
 
-Edit proposal before acceptance; supersede accepted ADR after.
+Revert the route/client commit and its tests, then revert ADR-0120 and document edits in the same PR. Alias middleware can be removed only after the owner-approved retirement window and compatibility review.
 
 ## Risks and warning signs
 
-Stop on ADR/phase conflict, public contract/security change, missing evidence, or dependency/provider cost. Record conflict; do not infer approval.
+Alias rewrite must run before routing. Exclusion mistakes could alter signed webhook verification, OAuth redirects, health monitoring, or authorization paths. Stop if route inventory shows a changed exclusion or auth/rate-limit metadata.
 
 ## Suggested branch and commits
 
-- Branch: docs/api-version-policy
-- Commit: docs(api): define versioning and deprecation policy
+- Branch: feature/t-201-api-versioning
+- Commit: feat(api): version public routes under v1
 
 ## Definition of Done
 
-Acceptance passes; applicable checks green; docs English; BOARD.md and .scratch/NOW.md reflect actual state; PR uses .github/pull_request_template.md; owner review and Git authorization are explicit.
+Acceptance passes; applicable checks green; docs English; BOARD.md and .scratch/NOW.md reflect actual state; PR uses .github/pull_request_template.md; owner review and Git authorization are explicit. Merge remains a separate owner action.
 
 ## Execution prompt
 

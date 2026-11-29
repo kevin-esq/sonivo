@@ -17,12 +17,12 @@ export type MemberListItem = {
 }
 
 export async function listMembers(groupId: string): Promise<MemberListItem[]> {
-  const payload = await apiRequest<{ items: MemberListItem[] }>(`/api/groups/${groupId}/members`)
+  const payload = await apiRequest<{ items: MemberListItem[] }>(`/api/v1/groups/${groupId}/members`)
   return payload.items
 }
 
 export async function removeMember(groupId: string, userId: string): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}`, { method: 'DELETE' })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}`, { method: 'DELETE' })
 }
 
 export async function setMemberAccessEnabled(
@@ -30,7 +30,7 @@ export async function setMemberAccessEnabled(
   userId: string,
   enabled: boolean,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}/access`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}/access`, {
     method: 'PUT',
     body: { enabled },
   })
@@ -41,7 +41,7 @@ export async function changeMemberRole(
   userId: string,
   role: 'Owner' | 'Manager' | 'Member' | 'Viewer',
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}/role`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}/role`, {
     method: 'POST',
     body: { role },
   })
@@ -53,7 +53,7 @@ export async function setMemberMusicalRole(
   userId: string,
   musicalRole: string | null,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}/musical-role`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}/musical-role`, {
     method: 'PUT',
     body: { musicalRole },
   })
@@ -65,14 +65,14 @@ export async function setMemberDescription(
   userId: string,
   description: string | null,
 ): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/members/${userId}/description`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/members/${userId}/description`, {
     method: 'PUT',
     body: { description },
   })
 }
 
 export async function leaveGroup(groupId: string): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/leave`, { method: 'POST' })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/leave`, { method: 'POST' })
 }
 
 export type OutstandingInvitation = {
@@ -83,13 +83,13 @@ export type OutstandingInvitation = {
 
 export async function listInvitations(groupId: string): Promise<OutstandingInvitation[]> {
   const payload = await apiRequest<{ items: OutstandingInvitation[] }>(
-    `/api/groups/${groupId}/invitations`,
+    `/api/v1/groups/${groupId}/invitations`,
   )
   return payload.items
 }
 
 export async function revokeInvitation(groupId: string, invitationId: string): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/invitations/${invitationId}`, { method: 'DELETE' })
+  await apiRequest<void>(`/api/v1/groups/${groupId}/invitations/${invitationId}`, { method: 'DELETE' })
 }
 
 export type InvitationCreated = {
@@ -109,7 +109,7 @@ export async function createInvitation(
   email?: string,
 ): Promise<InvitationCreated> {
   const trimmed = email?.trim()
-  return apiRequest<InvitationCreated>(`/api/groups/${groupId}/invitations`, {
+  return apiRequest<InvitationCreated>(`/api/v1/groups/${groupId}/invitations`, {
     method: 'POST',
     body: trimmed ? { email: trimmed } : {},
   })
@@ -117,7 +117,7 @@ export async function createInvitation(
 
 export async function acceptInvitation(token: string): Promise<InvitationAccepted> {
   return apiRequest<InvitationAccepted>(
-    `/api/invitations/${encodeURIComponent(token)}/accept`,
+    `/api/v1/invitations/${encodeURIComponent(token)}/accept`,
     { method: 'POST' },
   )
 }

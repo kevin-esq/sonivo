@@ -11,7 +11,7 @@ internal static class PresenceEndpoints
     public static void MapPresenceEndpoints(this WebApplication endpoints)
     {
         // ADR-0055 W-E: best-effort presence heartbeat (throttled server-side, never authorizes).
-        endpoints.MapPost("/api/presence/heartbeat", async (
+        endpoints.MapPost("/api/v1/presence/heartbeat", async (
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
             PresenceHeartbeatHandler handler,

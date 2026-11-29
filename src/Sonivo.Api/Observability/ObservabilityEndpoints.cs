@@ -34,7 +34,7 @@ namespace Sonivo.Api.Observability
         {
             // Observability (ADR-0076): authenticated client error reports are best-effort.
             // Only bounded source/message values are logged; legacy URL/stack fields are discarded.
-            app.MapPost("/api/client-errors", (
+            app.MapPost("/api/v1/client-errors", (
                 ClientErrorReport request,
                 ILoggerFactory loggerFactory) =>
             {

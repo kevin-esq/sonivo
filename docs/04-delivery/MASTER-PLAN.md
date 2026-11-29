@@ -61,6 +61,7 @@ The diagram is a proposal. Tickets list exact dependencies. No stage implies per
 
 ## Resolved owner decisions
 
+- **API contract (2026-11-28):** Accepted ADR-0120 selects canonical `/api/v1` REST paths, temporary legacy aliases until three months after the first public v1 release, and built-in OpenAPI JSON in Development and Staging only. Health, hubs, signed administration, payment webhook, OAuth callbacks, and OpenID Connect protocol paths remain outside this route migration.
 - **API host (2026-11-27):** The owner reconfirmed accepted ADR-0069: Hetzner
   Cloud for the API, Vercel for the BFF, Neon production, and R2. Render remains
   the current live `develop` deployment; production release moves to `main`
@@ -70,20 +71,19 @@ The diagram is a proposal. Tickets list exact dependencies. No stage implies per
 
 ## Blocking pending decisions — owner Kevin
 
-1. **API contract:** approve URL versioning/deprecation policy and whether `/api/v1` aliases or a new base path is acceptable. Existing `/api/...` consumers must keep working until an approved migration.
-2. **Domains:** approve which hosts are current vs target, whether Vercel nameservers are acceptable for wildcard tenant domains, and whether host-only session handoff remains the sole cross-host design.
-3. **OpenAPI clients:** decide artifact ownership and supported generator/runtime after compatibility review. No client generation or generated files are approved by this plan.
-4. **Telemetry:** choose data minimization, retention, access, and vendor only if platform logs are insufficient; avoid adding personal data capture.
-5. **Outbox:** define which emails/notifications require durable delivery and duplicate/ordering semantics. Existing best-effort email ADR remains binding until superseded.
-6. **Data recovery:** define PITR/backup retention, restore rehearsal cadence, and preview-branch cost/lifetime.
-7. **Documentation translation:** resolved for T-103/T-104/T-105 by owner-approved in-place translation merged in PR #390. Preserve historical evidence; legal review remains owner-controlled.
-8. **Desktop:** define minimum user requirements (multi-monitor, MIDI, local audio device, offline content rights) before selecting PWA, Tauri, or Electron.
-9. **CI/release:** approve platform-specific release ownership, iOS signing boundary, required checks, and tag/version policy.
+1. **Domains:** approve which hosts are current vs target, whether Vercel nameservers are acceptable for wildcard tenant domains, and whether host-only session handoff remains the sole cross-host design.
+2. **OpenAPI clients:** decide artifact ownership and supported generator/runtime after compatibility review. No client generation or generated files are approved by this plan.
+3. **Telemetry:** choose data minimization, retention, access, and vendor only if platform logs are insufficient; avoid adding personal data capture.
+4. **Outbox:** define which emails/notifications require durable delivery and duplicate/ordering semantics. Existing best-effort email ADR remains binding until superseded.
+5. **Data recovery:** define PITR/backup retention, restore rehearsal cadence, and preview-branch cost/lifetime.
+6. **Documentation translation:** resolved for T-103/T-104/T-105 by owner-approved in-place translation merged in PR #390. Preserve historical evidence; legal review remains owner-controlled.
+7. **Desktop:** define minimum user requirements (multi-monitor, MIDI, local audio device, offline content rights) before selecting PWA, Tauri, or Electron.
+8. **CI/release:** approve platform-specific release ownership, iOS signing boundary, required checks, and tag/version policy.
 
 ## Proposal status
 
-The six requested decision drafts are under [`adr-proposals/`](adr-proposals/). They are intentionally non-binding. `DECISIONS.md` remains canonical; only owner-approved decisions may be recorded there.
+Five remaining decision drafts are under [`adr-proposals/`](adr-proposals/). The API-versioning draft is historical and superseded by ADR-0120. `DECISIONS.md` remains canonical; only owner-approved decisions may be recorded there.
 
 ## First recommended ticket
 
-Start with [T-101 — reconcile durable phase and documentation sources](tickets/T-101-doc-source-reconciliation.md). It resolves the current `CONTEXT.md` status contradiction and compares root/canonical docs before broader reorganization. It changes documentation only and blocks no code work.
+After T-201 merges, start [T-203 — add an OpenAPI drift gate and decide client generation](tickets/T-203-openapi-drift-gate.md). T-202's reproducible baseline and the accepted v1 contract are now in place. Keep generated client adoption behind the compatibility and owner-decision gates in that ticket.

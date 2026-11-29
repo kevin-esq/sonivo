@@ -237,11 +237,11 @@ internal static class ApiEndpointHelpers
         tagline = branding.Tagline,
         verse = branding.Verse,
         hasLogo = branding.HasLogo,
-        logoUrl = branding.HasLogo ? $"/api/groups/{branding.GroupId}/branding/logo" : null,
+        logoUrl = branding.HasLogo ? $"/api/v1/groups/{branding.GroupId}/branding/logo" : null,
         hasBanner = branding.HasBanner,
-        bannerUrl = branding.HasBanner ? $"/api/groups/{branding.GroupId}/branding/banner" : null,
+        bannerUrl = branding.HasBanner ? $"/api/v1/groups/{branding.GroupId}/branding/banner" : null,
         hasFavicon = branding.HasFavicon,
-        faviconUrl = branding.HasFavicon ? $"/api/groups/{branding.GroupId}/branding/favicon" : null,
+        faviconUrl = branding.HasFavicon ? $"/api/v1/groups/{branding.GroupId}/branding/favicon" : null,
         showSonivoCredit = branding.ShowSonivoCredit,
         version = branding.Version
     };

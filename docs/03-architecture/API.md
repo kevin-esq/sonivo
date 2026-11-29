@@ -3,14 +3,14 @@
 HTTP API conceptual surface. **No controllers.** Phase 2.2 **CLOSED**. ADR-0019–0023 **ACCEPTED**.
 
 Auth: cookie session (ADR-0011). CSRF: [`SECURITY.md`](SECURITY.md) / ADR-0020.  
-Tenancy: `/api/groups/{groupId}/...` + membership (ADR-0019). **CLIENT-SUPPLIED GROUP ID ≠ AUTHORIZATION.**
+Tenancy: `/api/v1/groups/{groupId}/...` + membership (ADR-0019). **CLIENT-SUPPLIED GROUP ID ≠ AUTHORIZATION.**
 
 Convention: JSON; Problem Details ([`TECHNICAL-SPEC.md`](TECHNICAL-SPEC.md) §8).
 
 ## OpenAPI baseline
 
 **FACT:** `Microsoft.AspNetCore.OpenApi` 10.0.12 serves `/openapi/v1.json` in
-Development only. The captured document declares OpenAPI `3.1.1`; [Microsoft
+Development and Staging only. The captured document declares OpenAPI `3.1.1`; [Microsoft
 documents OpenAPI 3.1 as the .NET 10 default](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/aspnetcore-openapi?view=aspnetcore-10.0).
 The document endpoint requires an authenticated cookie under the fallback
 authorization policy. No Swagger UI or build-time generator is configured.
@@ -20,7 +20,7 @@ authorization policy. No Swagger UI or build-time generator is configured.
 It includes health and client-error routes, plus the signed internal admin API
 routes. It excludes SignalR hubs, the OpenAPI endpoint itself, and API/SPA
 fallback endpoints. Admin endpoints remain disabled unless their independent
-configuration gates pass; listing them in this Development-only document does
+configuration gates pass; listing them in this Development/Staging-only document does
 not enable them.
 
 **FACT:** The generated document currently has no `securitySchemes` or
@@ -36,7 +36,15 @@ document to generate clients. Keep the endpoint-inventory snapshot as the
 authorization/rate-limit metadata guard until the OpenAPI document expresses
 those contracts directly.
 
-**Route ownership (ADR-0089):** `/api/*` endpoint paths are owned by the .NET
+**ACCEPTED (ADR-0120):** Public REST routes use `/api/v1`. Legacy `/api/...`
+routes rewrite to the same v1 endpoints until three months after the first
+public v1 release. Web, Android, and iOS callers use the canonical prefix.
+Health checks, SignalR hubs, signed `/api/admin/v1` routes, the Stripe webhook,
+Google OAuth callbacks, and OpenID Connect protocol routes remain unchanged.
+The built-in OpenAPI JSON is available only in Development and Staging; no
+Swagger UI package is configured.
+
+**Route ownership (ADR-0089):** `/api/v1/*` endpoint paths are owned by the .NET
 API and documented by this contract. Browser page routes are owned by
 `web/apps/app/src/routing/routes.ts`. Do not centralize both in one frontend
 file: the frontend BFF proxies the stable API contract, while the API performs
@@ -49,18 +57,18 @@ authorization regardless of the page host.
 
 | Use case | Method | Route | Auth | AuthZ | Input | Output | Success | Failures | Idempotent |
 | -------- | ------ | ----- | ---- | ----- | ----- | ------ | ------- | -------- | ---------- |
-| CSRF bootstrap | GET | `/api/auth/csrf` | No | — | — | `{ token }` + antiforgery cookie | 200 | — | Yes |
-| Register | POST | `/api/auth/register` | No | — | email, password, displayName? | user id / pending verify | 201 | 400, 409 | No |
-| Login | POST | `/api/auth/login` | No | — | email, password, rememberMe? | user summary; Set-Cookie | 200 | 400, 401 | No |
-| Logout | POST | `/api/auth/logout` | Yes | — | — | — | 204 | 401 | Yes |
-| Current user | GET | `/api/auth/me` | Yes | — | — | user + memberships summary | 200 | 401 | Yes |
-| Verify email | POST | `/api/auth/verify-email` | No* | — | token | — | 204 | 400 | Yes |
-| Forgot password | POST | `/api/auth/forgot-password` | No | — | email | always opaque 202/204 | 202 | 400 | Yes |
-| Reset password | POST | `/api/auth/reset-password` | No | — | token, newPassword | — | 204 | 400 | No |
+| CSRF bootstrap | GET | `/api/v1/auth/csrf` | No | — | — | `{ token }` + antiforgery cookie | 200 | — | Yes |
+| Register | POST | `/api/v1/auth/register` | No | — | email, password, displayName? | user id / pending verify | 201 | 400, 409 | No |
+| Login | POST | `/api/v1/auth/login` | No | — | email, password, rememberMe? | user summary; Set-Cookie | 200 | 400, 401 | No |
+| Logout | POST | `/api/v1/auth/logout` | Yes | — | — | — | 204 | 401 | Yes |
+| Current user | GET | `/api/v1/auth/me` | Yes | — | — | user + memberships summary | 200 | 401 | Yes |
+| Verify email | POST | `/api/v1/auth/verify-email` | No* | — | token | — | 204 | 400 | Yes |
+| Forgot password | POST | `/api/v1/auth/forgot-password` | No | — | email | always opaque 202/204 | 202 | 400 | Yes |
+| Reset password | POST | `/api/v1/auth/reset-password` | No | — | token, newPassword | — | 204 | 400 | No |
 
 \*May require logged-out token flow only.
 
-**CSRF:** All POST/PUT/PATCH/DELETE send `X-CSRF-TOKEN` (ADR-0020). GET `/api/auth/me` does not. Missing/invalid CSRF → **400**.
+**CSRF:** All POST/PUT/PATCH/DELETE send `X-CSRF-TOKEN` (ADR-0020). GET `/api/v1/auth/me` does not. Missing/invalid CSRF → **400**.
 
 ---
 
@@ -68,19 +76,19 @@ authorization regardless of the page host.
 
 | Use case                 | Method | Route                                              | Auth | AuthZ         | Notes                                                                                                          | Success                                 | Failures           |
 | ------------------------ | ------ | -------------------------------------------------- | ---- | ------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------ |
-| Create Group             | POST   | `/api/groups`                                      | Yes  | Authenticated | Creator becomes Owner                                                                                          | 201                                     | 400                |
-| Get Group                | GET    | `/api/groups/{groupId}`                            | Yes  | Member        |                                                                                                                | 200                                     | 401, 404           |
-| Rename / settings        | PATCH  | `/api/groups/{groupId}`                            | Yes  | Owner         |                                                                                                                | 200                                     | 403, 404, 409      |
-| Soft-delete Group        | DELETE | `/api/groups/{groupId}`                            | Yes  | Owner         | Soft                                                                                                           | 204                                     | 403, 404           |
-| List my Groups           | GET    | `/api/groups`                                      | Yes  | —             | Memberships                                                                                                    | 200                                     | 401                |
-| Invite (MVP)             | POST   | `/api/groups/{groupId}/invitations`                | Yes  | Owner         | Thin 3.4 + 3.9: [`PHASE-3.9-SMTP-SPEC.md`](PHASE-3.9-SMTP-SPEC.md); optional `{ email }`; link still canonical | 201 `{ id, token, expiresAt, emailed }` | 403, 400, 404      |
-| List outstanding invites | GET    | `/api/groups/{groupId}/invitations`                | Yes  | Owner         | Thin 3.8: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](PHASE-3.8-INVITE-HYGIENE-SPEC.md); no token                     | 200 `{ items }`                         | 401, 403, 404      |
-| Revoke invite            | DELETE | `/api/groups/{groupId}/invitations/{invitationId}` | Yes  | Owner         | Unused row hard-deleted                                                                                        | 204                                     | 401, 403, 404, 409 |
-| Accept invite            | POST   | `/api/invitations/{token}/accept`                  | Yes  | Authenticated | **200** `{ groupId, role }` (spec Q-I8; not 204)                                                               | 200                                     | 400, 409           |
-| List members             | GET    | `/api/groups/{groupId}/members`                    | Yes  | Member        | Thin 3.7: [`PHASE-3.7-PEOPLE-SPEC.md`](PHASE-3.7-PEOPLE-SPEC.md)                                               | 200 `{ items }`                         | 401, 404           |
-| Remove member            | DELETE | `/api/groups/{groupId}/members/{userId}`           | Yes  | Owner         | ADR-0013; self-remove **400** (use Leave)                                                                      | 204                                     | 400, 403, 404, 409 |
-| Promote/demote           | POST   | `/api/groups/{groupId}/members/{userId}/role`      | Yes  | Owner         | body `{ role: Owner\|Member }`                                                                                 | 204                                     | 400, 403, 404, 409 |
-| Leave                    | POST   | `/api/groups/{groupId}/leave`                      | Yes  | Member/Owner  | Last Owner **409**                                                                                             | 204                                     | 401, 404, 409      |
+| Create Group             | POST   | `/api/v1/groups`                                      | Yes  | Authenticated | Creator becomes Owner                                                                                          | 201                                     | 400                |
+| Get Group                | GET    | `/api/v1/groups/{groupId}`                            | Yes  | Member        |                                                                                                                | 200                                     | 401, 404           |
+| Rename / settings        | PATCH  | `/api/v1/groups/{groupId}`                            | Yes  | Owner         |                                                                                                                | 200                                     | 403, 404, 409      |
+| Soft-delete Group        | DELETE | `/api/v1/groups/{groupId}`                            | Yes  | Owner         | Soft                                                                                                           | 204                                     | 403, 404           |
+| List my Groups           | GET    | `/api/v1/groups`                                      | Yes  | —             | Memberships                                                                                                    | 200                                     | 401                |
+| Invite (MVP)             | POST   | `/api/v1/groups/{groupId}/invitations`                | Yes  | Owner         | Thin 3.4 + 3.9: [`PHASE-3.9-SMTP-SPEC.md`](PHASE-3.9-SMTP-SPEC.md); optional `{ email }`; link still canonical | 201 `{ id, token, expiresAt, emailed }` | 403, 400, 404      |
+| List outstanding invites | GET    | `/api/v1/groups/{groupId}/invitations`                | Yes  | Owner         | Thin 3.8: [`PHASE-3.8-INVITE-HYGIENE-SPEC.md`](PHASE-3.8-INVITE-HYGIENE-SPEC.md); no token                     | 200 `{ items }`                         | 401, 403, 404      |
+| Revoke invite            | DELETE | `/api/v1/groups/{groupId}/invitations/{invitationId}` | Yes  | Owner         | Unused row hard-deleted                                                                                        | 204                                     | 401, 403, 404, 409 |
+| Accept invite            | POST   | `/api/v1/invitations/{token}/accept`                  | Yes  | Authenticated | **200** `{ groupId, role }` (spec Q-I8; not 204)                                                               | 200                                     | 400, 409           |
+| List members             | GET    | `/api/v1/groups/{groupId}/members`                    | Yes  | Member        | Thin 3.7: [`PHASE-3.7-PEOPLE-SPEC.md`](PHASE-3.7-PEOPLE-SPEC.md)                                               | 200 `{ items }`                         | 401, 404           |
+| Remove member            | DELETE | `/api/v1/groups/{groupId}/members/{userId}`           | Yes  | Owner         | ADR-0013; self-remove **400** (use Leave)                                                                      | 204                                     | 400, 403, 404, 409 |
+| Promote/demote           | POST   | `/api/v1/groups/{groupId}/members/{userId}/role`      | Yes  | Owner         | body `{ role: Owner\|Member }`                                                                                 | 204                                     | 400, 403, 404, 409 |
+| Leave                    | POST   | `/api/v1/groups/{groupId}/leave`                      | Yes  | Member/Owner  | Last Owner **409**                                                                                             | 204                                     | 401, 404, 409      |
 
 ---
 
@@ -90,7 +98,7 @@ authorization regardless of the page host.
 
 **Phase 3.2 status:** approved scope **COMPLETED** — T-3.2.01–05, 07, 08; **T-3.2.06 File Resource** (`IBlobStore` + Postgres `ResourceBlobs`, multipart create, `GET .../content`) — see [`PHASE-3.2.06-FILE-RESOURCE-SPEC.md`](PHASE-3.2.06-FILE-RESOURCE-SPEC.md).
 
-All `...` = `/api/groups/{groupId}`. Soft-deleted Songs/Arrangements excluded (GET → **404**). No list pagination/search in MVP.
+All `...` = `/api/v1/groups/{groupId}`. Soft-deleted Songs/Arrangements excluded (GET → **404**). No list pagination/search in MVP.
 
 **PATCH (Song / Arrangement / Resource):** omitted or JSON `null` → keep; non-null → apply; optional whitespace-only text → store `null`. JSON `null` does **not** clear. Arrangement `defaultBpm` (1–400) cannot be cleared via PATCH in current MVP.
 

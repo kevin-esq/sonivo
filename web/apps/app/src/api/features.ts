@@ -10,5 +10,5 @@ export type FeatureFlags = {
 }
 
 export async function fetchFeatures(): Promise<FeatureFlags> {
-  return apiRequest<FeatureFlags>('/api/features')
+  return apiRequest<FeatureFlags>('/api/v1/features')
 }

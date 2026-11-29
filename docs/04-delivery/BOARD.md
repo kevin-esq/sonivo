@@ -14,7 +14,7 @@
 | [T-106](tickets/T-106-english-doc-check.md) | 1 | Add English-prose regression check | Merged (#391) | T-102–T-104 | P2 · S · Medium |
 | [T-107](tickets/T-107-documentation-taxonomy.md) | 1 | Define documentation taxonomy and contributor entry points | Merged (#391) | T-101 | P2 · M · Medium |
 | [T-108](tickets/T-108-ignore-scratch-shots.md) | 1 | Ignore and untrack versioned scratch screenshots | Merged (#391) | T-101 | P2 · S · Medium |
-| [T-201](tickets/T-201-api-version-policy.md) | 2 | Approve API version and deprecation policy | Backlog | T-202 | P0 · S · High |
+| [T-201](tickets/T-201-api-version-policy.md) | 2 | Implement approved API v1 routes and compatibility aliases | In progress | T-202 | P0 · M · High |
 | [T-202](tickets/T-202-openapi-baseline.md) | 2 | Capture reproducible OpenAPI baseline | Merged (#388) | — | P1 · S · Low |
 | [T-203](tickets/T-203-openapi-drift-gate.md) | 2 | Add OpenAPI drift gate and client-generation decision | Backlog | T-201, T-202 | P1 · M · High |
 | [T-204](tickets/T-204-mobile-version-contract.md) | 2 | Document native minimum-version and auth contract | Backlog | T-202 | P2 · S · Medium |

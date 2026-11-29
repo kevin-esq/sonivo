@@ -50,7 +50,7 @@ export async function listGroupAudit(
   if (query.skip != null) params.set('skip', String(query.skip))
   if (query.take != null) params.set('take', String(query.take))
   const qs = params.toString()
-  return apiRequest<GroupAuditPage>(`/api/groups/${groupId}/audit${qs ? `?${qs}` : ''}`)
+  return apiRequest<GroupAuditPage>(`/api/v1/groups/${groupId}/audit${qs ? `?${qs}` : ''}`)
 }
 
 /** The signed-in user's own account audit (security events). */
@@ -63,6 +63,6 @@ export type AccountAuditEntry = {
 }
 
 export async function listAccountAudit(): Promise<AccountAuditEntry[]> {
-  const payload = await apiRequest<{ items: AccountAuditEntry[] }>('/api/account/audit')
+  const payload = await apiRequest<{ items: AccountAuditEntry[] }>('/api/v1/account/audit')
   return payload.items
 }

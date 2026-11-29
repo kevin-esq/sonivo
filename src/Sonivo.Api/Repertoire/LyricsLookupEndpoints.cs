@@ -15,7 +15,7 @@ public static class LyricsLookupEndpoints
 {
     public static void MapLyricsLookup(this WebApplication app)
     {
-        app.MapGet("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/export.{format}", async (
+        app.MapGet("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/export.{format}", async (
             Guid groupId, Guid arrangementId, string format, ClaimsPrincipal principal, UserManager<ApplicationUser> users,
             GetArrangementHandler arrangements, CancellationToken cancellationToken) =>
         {
@@ -29,7 +29,7 @@ public static class LyricsLookupEndpoints
                 : Results.Text(source ?? string.Empty, "text/plain; charset=utf-8");
         }).WithName("ExportArrangementLyricsDocument").WithTags("Lyrics").RequireAuthorization();
 
-        app.MapPost("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/lookup", async (
+        app.MapPost("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/lookup", async (
             Guid groupId, Guid arrangementId, LyricsLookupRequest request, ClaimsPrincipal principal,
             UserManager<ApplicationUser> users, GetArrangementHandler arrangements, IGroupStore groups,
             IHttpClientFactory clients, ILoggerFactory loggerFactory, CancellationToken cancellationToken) =>

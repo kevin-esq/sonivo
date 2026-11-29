@@ -155,7 +155,7 @@ export function EventListPage({ user }: { user: CurrentUser }) {
                     <a
                       data-testid="events-calendar-feed"
                       className="inline-flex min-h-11 items-center text-sm font-semibold text-primary-ink no-underline hover:underline"
-                      href={`/api/groups/${groupId}/calendar.ics`}
+                      href={`/api/v1/groups/${groupId}/calendar.ics`}
                     >
                       {t('schedule.calendarFeed')}
                     </a>

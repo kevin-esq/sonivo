@@ -27,18 +27,18 @@ export type SetlistDetail = {
 }
 
 export async function listSetlists(groupId: string): Promise<SetlistListItem[]> {
-  return apiRequest<SetlistListItem[]>(`/api/groups/${groupId}/setlists`)
+  return apiRequest<SetlistListItem[]>(`/api/v1/groups/${groupId}/setlists`)
 }
 
 export async function createSetlist(groupId: string, name: string): Promise<SetlistDetail> {
-  return apiRequest<SetlistDetail>(`/api/groups/${groupId}/setlists`, {
+  return apiRequest<SetlistDetail>(`/api/v1/groups/${groupId}/setlists`, {
     method: 'POST',
     body: { name },
   })
 }
 
 export async function getSetlist(groupId: string, setlistId: string): Promise<SetlistDetail> {
-  return apiRequest<SetlistDetail>(`/api/groups/${groupId}/setlists/${setlistId}`)
+  return apiRequest<SetlistDetail>(`/api/v1/groups/${groupId}/setlists/${setlistId}`)
 }
 
 export async function renameSetlist(
@@ -47,7 +47,7 @@ export async function renameSetlist(
   expectedVersion: number,
   name: string,
 ): Promise<SetlistDetail> {
-  return apiRequest<SetlistDetail>(`/api/groups/${groupId}/setlists/${setlistId}`, {
+  return apiRequest<SetlistDetail>(`/api/v1/groups/${groupId}/setlists/${setlistId}`, {
     method: 'PATCH',
     body: { expectedVersion, name },
   })
@@ -59,7 +59,7 @@ export async function replaceSetlistItems(
   expectedVersion: number,
   items: { arrangementId: string; sortOrder: number }[],
 ): Promise<SetlistDetail> {
-  return apiRequest<SetlistDetail>(`/api/groups/${groupId}/setlists/${setlistId}/items`, {
+  return apiRequest<SetlistDetail>(`/api/v1/groups/${groupId}/setlists/${setlistId}/items`, {
     method: 'PUT',
     body: { expectedVersion, items },
   })

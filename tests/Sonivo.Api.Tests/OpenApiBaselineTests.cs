@@ -33,10 +33,13 @@ public sealed class OpenApiBaselineTests : IClassFixture<SonivoApiFactory>
         var paths = root.GetProperty("paths");
         Assert.Contains("/api/health", paths.EnumerateObject().Select(path => path.Name));
         Assert.Contains("/api/health/ready", paths.EnumerateObject().Select(path => path.Name));
-        Assert.Contains("/api/client-errors", paths.EnumerateObject().Select(path => path.Name));
+        Assert.Contains("/api/v1/client-errors", paths.EnumerateObject().Select(path => path.Name));
+        Assert.Contains("/api/v1/auth/me", paths.EnumerateObject().Select(path => path.Name));
         Assert.Contains("/api/admin/v1/accounts", paths.EnumerateObject().Select(path => path.Name));
         Assert.DoesNotContain(paths.EnumerateObject(), path => path.Name.StartsWith("/hubs/", StringComparison.Ordinal));
         Assert.DoesNotContain(paths.EnumerateObject(), path => path.Name.StartsWith("/openapi/", StringComparison.Ordinal));
+        Assert.DoesNotContain("/api/auth/providers", paths.EnumerateObject().Select(path => path.Name));
+        Assert.DoesNotContain("/api/client-errors", paths.EnumerateObject().Select(path => path.Name));
         Assert.DoesNotContain(paths.EnumerateObject(), path => path.Name is "/api/{**path}" or "{*path:nonfile}");
 
         var fallbackPolicy = _factory.Services
@@ -82,7 +85,7 @@ public sealed class OpenApiBaselineTests : IClassFixture<SonivoApiFactory>
         var email = $"openapi-{Guid.NewGuid():N}@example.com";
         await EnsureCsrfAsync(client);
 
-        using var registration = await client.PostAsJsonAsync("/api/auth/register", new
+        using var registration = await client.PostAsJsonAsync("/api/v1/auth/register", new
         {
             email,
             password = "Password1",
@@ -92,7 +95,7 @@ public sealed class OpenApiBaselineTests : IClassFixture<SonivoApiFactory>
         await AuthTestHelper.ConfirmEmailAsync(_factory.Services, email);
 
         await EnsureCsrfAsync(client);
-        using var login = await client.PostAsJsonAsync("/api/auth/login", new
+        using var login = await client.PostAsJsonAsync("/api/v1/auth/login", new
         {
             email,
             password = "Password1",
@@ -104,7 +107,7 @@ public sealed class OpenApiBaselineTests : IClassFixture<SonivoApiFactory>
 
     private static async Task EnsureCsrfAsync(HttpClient client)
     {
-        using var response = await client.GetAsync("/api/auth/csrf");
+        using var response = await client.GetAsync("/api/v1/auth/csrf");
         response.EnsureSuccessStatusCode();
         using var body = await response.Content.ReadFromJsonAsync<JsonDocument>();
         var token = body!.RootElement.GetProperty("token").GetString();

@@ -17,7 +17,7 @@ namespace Sonivo.Api.Repertoire;
 internal static class ResourceEndpoints
 {    internal static void MapResourceEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapGet("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources", async (
             Guid groupId,
             Guid arrangementId,
             ClaimsPrincipal principal,
@@ -37,7 +37,7 @@ internal static class ResourceEndpoints
         .WithName("ListResources")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/resources", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/resources", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -56,7 +56,7 @@ internal static class ResourceEndpoints
         .WithName("ListGroupResources")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources", async (
             Guid groupId,
             Guid arrangementId,
             HttpRequest httpRequest,
@@ -110,7 +110,7 @@ internal static class ResourceEndpoints
                     cancellationToken);
 
                 return Results.Created(
-                    $"/api/groups/{groupId}/arrangements/{arrangementId}/resources/{createdFile.Id}",
+                    $"/api/v1/groups/{groupId}/arrangements/{arrangementId}/resources/{createdFile.Id}",
                     ApiEndpointHelpers.ToResourceDetailResponse(createdFile));
             }
 
@@ -137,7 +137,7 @@ internal static class ResourceEndpoints
                 cancellationToken);
 
             return Results.Created(
-                $"/api/groups/{groupId}/arrangements/{arrangementId}/resources/{created.Id}",
+                $"/api/v1/groups/{groupId}/arrangements/{arrangementId}/resources/{created.Id}",
                 ApiEndpointHelpers.ToResourceDetailResponse(created));
         })
         .WithName("CreateResource")
@@ -150,7 +150,7 @@ internal static class ResourceEndpoints
             MultipartBodyLengthLimit = 251L * 1024 * 1024
         });
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources/{resourceId:guid}", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources/{resourceId:guid}", async (
             Guid groupId,
             Guid arrangementId,
             Guid resourceId,
@@ -171,7 +171,7 @@ internal static class ResourceEndpoints
         .WithName("GetResource")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources/{resourceId:guid}/content", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources/{resourceId:guid}/content", async (
             Guid groupId,
             Guid arrangementId,
             Guid resourceId,
@@ -214,7 +214,7 @@ internal static class ResourceEndpoints
         .WithName("GetResourceContent")
         .RequireAuthorization();
 
-        endpoints.MapPatch("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources/{resourceId:guid}", async (
+        endpoints.MapPatch("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources/{resourceId:guid}", async (
             Guid groupId,
             Guid arrangementId,
             Guid resourceId,
@@ -247,7 +247,7 @@ internal static class ResourceEndpoints
         .WithName("UpdateLinkResource")
         .RequireAuthorization();
 
-        endpoints.MapDelete("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources/{resourceId:guid}", async (
+        endpoints.MapDelete("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources/{resourceId:guid}", async (
             Guid groupId,
             Guid arrangementId,
             Guid resourceId,
@@ -271,7 +271,7 @@ internal static class ResourceEndpoints
         // ADR-0032 Q-W32-4: async digitizer job. POST validates eligibility and
         // returns 202; transcription runs in the background and never writes
         // Arrangement fields — the Owner saves drafts via the existing PATCH.
-        endpoints.MapPost("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/digitize", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/digitize", async (
             Guid groupId,
             Guid arrangementId,
             DigitizeRequest request,
@@ -303,14 +303,14 @@ internal static class ResourceEndpoints
             }
 
             return Results.Accepted(
-                $"/api/groups/{groupId}/arrangements/{arrangementId}/digitize/{jobId}",
+                $"/api/v1/groups/{groupId}/arrangements/{arrangementId}/digitize/{jobId}",
                 new { jobId, status = started.Status });
         })
         .WithName("StartDigitize")
         .RequireAuthorization()
         .RequireRateLimiting("digitize");
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/digitize/{jobId:guid}", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/digitize/{jobId:guid}", async (
             Guid groupId,
             Guid arrangementId,
             Guid jobId,
@@ -347,7 +347,7 @@ internal static class ResourceEndpoints
     {
         // ---- ADR-0085: hierarchical repertoire access overrides ----
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/members/{targetUserId:guid}/resource-grants", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/members/{targetUserId:guid}/resource-grants", async (
             Guid groupId,
             Guid targetUserId,
             ClaimsPrincipal principal,
@@ -388,7 +388,7 @@ internal static class ResourceEndpoints
         .WithName("ListMemberResourceGrants")
         .RequireAuthorization();
 
-        endpoints.MapPut("/api/groups/{groupId:guid}/members/{targetUserId:guid}/resource-grants", async (
+        endpoints.MapPut("/api/v1/groups/{groupId:guid}/members/{targetUserId:guid}/resource-grants", async (
             Guid groupId,
             Guid targetUserId,
             SetResourceGrantRequest request,

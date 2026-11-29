@@ -31,7 +31,7 @@ export async function listResources(
   arrangementId: string,
 ): Promise<ResourceSummary[]> {
   return apiRequest<ResourceSummary[]>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources`,
   )
 }
 
@@ -55,7 +55,7 @@ export type GroupResourceItem = {
 }
 
 export async function listGroupResources(groupId: string): Promise<GroupResourceItem[]> {
-  return apiRequest<GroupResourceItem[]>(`/api/groups/${groupId}/resources`)
+  return apiRequest<GroupResourceItem[]>(`/api/v1/groups/${groupId}/resources`)
 }
 
 export async function createLinkResource(
@@ -70,7 +70,7 @@ export async function createLinkResource(
   },
 ): Promise<ResourceDetail> {
   return apiRequest<ResourceDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources`,
     {
       method: 'POST',
       body: {
@@ -109,7 +109,7 @@ export async function createFileResource(
   }
 
   const response = await fetch(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources`,
     {
       method: 'POST',
       credentials: 'include',
@@ -136,7 +136,7 @@ export function resourceContentUrl(
   arrangementId: string,
   resourceId: string,
 ): string {
-  return `/api/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}/content`
+  return `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}/content`
 }
 
 export async function getResource(
@@ -145,7 +145,7 @@ export async function getResource(
   resourceId: string,
 ): Promise<ResourceDetail> {
   return apiRequest<ResourceDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
   )
 }
 
@@ -161,7 +161,7 @@ export async function updateLinkResource(
   },
 ): Promise<ResourceDetail> {
   return apiRequest<ResourceDetail>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
     { method: 'PATCH', body: input },
   )
 }
@@ -172,7 +172,7 @@ export async function deleteResource(
   resourceId: string,
 ): Promise<void> {
   await apiRequest<void>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/resources/${resourceId}`,
     { method: 'DELETE' },
   )
 }
@@ -198,7 +198,7 @@ export async function startDigitizeJob(
   resourceId: string,
 ): Promise<{ jobId: string; status: DigitizeJobStatus }> {
   return apiRequest<{ jobId: string; status: DigitizeJobStatus }>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/digitize`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/digitize`,
     { method: 'POST', body: { resourceId } },
   )
 }
@@ -209,6 +209,6 @@ export async function getDigitizeJob(
   jobId: string,
 ): Promise<DigitizeJob> {
   return apiRequest<DigitizeJob>(
-    `/api/groups/${groupId}/arrangements/${arrangementId}/digitize/${jobId}`,
+    `/api/v1/groups/${groupId}/arrangements/${arrangementId}/digitize/${jobId}`,
   )
 }

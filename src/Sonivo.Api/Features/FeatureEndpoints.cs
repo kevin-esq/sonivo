@@ -8,7 +8,7 @@ internal static class FeatureEndpoints
 {
     public static void MapFeatureEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapGet("/api/features", (IConfiguration configuration) => Results.Ok(new
+        endpoints.MapGet("/api/v1/features", (IConfiguration configuration) => Results.Ok(new
         {
             lrc = configuration.GetValue("Features:Lrc", false),
             stageMode = configuration.GetValue("Features:StageMode", false),

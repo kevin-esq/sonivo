@@ -38,11 +38,11 @@ export async function listNotifications(
   scope: NotificationScope,
   groupId?: string | null,
 ): Promise<NotificationInbox> {
-  return apiRequest<NotificationInbox>(`/api/notifications?${scopeQuery(scope, groupId)}`)
+  return apiRequest<NotificationInbox>(`/api/v1/notifications?${scopeQuery(scope, groupId)}`)
 }
 
 export async function markNotificationRead(notificationId: string): Promise<void> {
-  await apiRequest<void>(`/api/notifications/${notificationId}/read`, { method: 'POST' })
+  await apiRequest<void>(`/api/v1/notifications/${notificationId}/read`, { method: 'POST' })
 }
 
 export async function markAllNotificationsRead(
@@ -50,7 +50,7 @@ export async function markAllNotificationsRead(
   groupId?: string | null,
 ): Promise<number> {
   const result = await apiRequest<{ updated: number }>(
-    `/api/notifications/read-all?${scopeQuery(scope, groupId)}`,
+    `/api/v1/notifications/read-all?${scopeQuery(scope, groupId)}`,
     { method: 'POST' },
   )
   return result.updated

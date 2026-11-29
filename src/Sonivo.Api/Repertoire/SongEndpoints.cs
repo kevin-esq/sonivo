@@ -16,7 +16,7 @@ namespace Sonivo.Api.Repertoire;
 internal static class SongEndpoints
 {    internal static void MapSongTagEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapGet("/api/groups/{groupId:guid}/song-tags", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/song-tags", async (
             Guid groupId, ClaimsPrincipal principal, UserManager<ApplicationUser> users,
             GetGroupSongTagsHandler handler, CancellationToken cancellationToken) =>
         {
@@ -28,7 +28,7 @@ internal static class SongEndpoints
         .WithName("GetGroupSongTags")
         .RequireAuthorization();
 
-        endpoints.MapPut("/api/groups/{groupId:guid}/song-tags", async (
+        endpoints.MapPut("/api/v1/groups/{groupId:guid}/song-tags", async (
             Guid groupId, UpdateGroupSongTagsRequest request, ClaimsPrincipal principal,
             UserManager<ApplicationUser> users, UpdateGroupSongTagsHandler handler,
             CancellationToken cancellationToken) =>
@@ -45,7 +45,7 @@ internal static class SongEndpoints
 
     internal static void MapSongEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapGet("/api/groups/{groupId:guid}/songs", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/songs", async (
             Guid groupId,
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
@@ -88,7 +88,7 @@ internal static class SongEndpoints
         .WithName("ListSongs")
         .RequireAuthorization();
 
-        endpoints.MapPut("/api/groups/{groupId:guid}/songs/{songId:guid}/favorite", async (
+        endpoints.MapPut("/api/v1/groups/{groupId:guid}/songs/{songId:guid}/favorite", async (
             Guid groupId,
             Guid songId,
             ClaimsPrincipal principal,
@@ -104,7 +104,7 @@ internal static class SongEndpoints
         .WithName("FavoriteSong")
         .RequireAuthorization();
 
-        endpoints.MapDelete("/api/groups/{groupId:guid}/songs/{songId:guid}/favorite", async (
+        endpoints.MapDelete("/api/v1/groups/{groupId:guid}/songs/{songId:guid}/favorite", async (
             Guid groupId,
             Guid songId,
             ClaimsPrincipal principal,
@@ -120,7 +120,7 @@ internal static class SongEndpoints
         .WithName("UnfavoriteSong")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/groups/{groupId:guid}/songs", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/songs", async (
             Guid groupId,
             CreateSongRequest request,
             ClaimsPrincipal principal,
@@ -148,12 +148,12 @@ internal static class SongEndpoints
                     request.ReleaseYear),
                 cancellationToken);
 
-            return Results.Created($"/api/groups/{groupId}/songs/{created.Id}", ApiEndpointHelpers.ToSongDetailResponse(created));
+            return Results.Created($"/api/v1/groups/{groupId}/songs/{created.Id}", ApiEndpointHelpers.ToSongDetailResponse(created));
         })
         .WithName("CreateSong")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/songs/{songId:guid}", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/songs/{songId:guid}", async (
             Guid groupId,
             Guid songId,
             ClaimsPrincipal principal,
@@ -173,7 +173,7 @@ internal static class SongEndpoints
         .WithName("GetSong")
         .RequireAuthorization();
 
-        endpoints.MapPatch("/api/groups/{groupId:guid}/songs/{songId:guid}", async (
+        endpoints.MapPatch("/api/v1/groups/{groupId:guid}/songs/{songId:guid}", async (
             Guid groupId,
             Guid songId,
             UpdateSongRequest request,
@@ -210,7 +210,7 @@ internal static class SongEndpoints
         .WithName("UpdateSong")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/groups/{groupId:guid}/songs/{songId:guid}/cover", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/songs/{songId:guid}/cover", async (
             Guid groupId, Guid songId, int expectedVersion, HttpRequest httpRequest,
             ClaimsPrincipal principal, UserManager<ApplicationUser> users,
             UploadSongCoverHandler handler, CancellationToken cancellationToken) =>
@@ -243,7 +243,7 @@ internal static class SongEndpoints
         .RequireRateLimiting("group-upload")
         .WithMetadata(new RequestSizeLimitAttribute(3 * 1024 * 1024));
 
-        endpoints.MapDelete("/api/groups/{groupId:guid}/songs/{songId:guid}/cover", async (
+        endpoints.MapDelete("/api/v1/groups/{groupId:guid}/songs/{songId:guid}/cover", async (
             Guid groupId, Guid songId, [FromBody] SoftDeleteSongRequest request, ClaimsPrincipal principal,
             UserManager<ApplicationUser> users, RemoveSongCoverHandler handler, CancellationToken cancellationToken) =>
         {
@@ -255,7 +255,7 @@ internal static class SongEndpoints
         .WithName("RemoveSongCoverImage")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/songs/{songId:guid}/cover", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/songs/{songId:guid}/cover", async (
             Guid groupId, Guid songId, ClaimsPrincipal principal, UserManager<ApplicationUser> users,
             GetSongCoverHandler handler, CancellationToken cancellationToken) =>
         {
@@ -267,7 +267,7 @@ internal static class SongEndpoints
         .WithName("GetSongCoverImage")
         .RequireAuthorization();
 
-        endpoints.MapPut("/api/groups/{groupId:guid}/songs/{songId:guid}/default-arrangement", async (
+        endpoints.MapPut("/api/v1/groups/{groupId:guid}/songs/{songId:guid}/default-arrangement", async (
             Guid groupId, Guid songId, SetDefaultArrangementRequest request, ClaimsPrincipal principal,
             UserManager<ApplicationUser> users, SetDefaultArrangementHandler handler, CancellationToken cancellationToken) =>
         {
@@ -280,7 +280,7 @@ internal static class SongEndpoints
         .WithName("SetDefaultArrangement")
         .RequireAuthorization();
 
-        endpoints.MapDelete("/api/groups/{groupId:guid}/songs/{songId:guid}", async (
+        endpoints.MapDelete("/api/v1/groups/{groupId:guid}/songs/{songId:guid}", async (
             Guid groupId,
             Guid songId,
             [FromBody] SoftDeleteSongRequest? request,
@@ -308,7 +308,7 @@ internal static class SongEndpoints
         .WithName("SoftDeleteSong")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/songs/{songId:guid}/arrangements", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/songs/{songId:guid}/arrangements", async (
             Guid groupId,
             Guid songId,
             ClaimsPrincipal principal,
@@ -328,7 +328,7 @@ internal static class SongEndpoints
         .WithName("ListArrangements")
         .RequireAuthorization();
 
-        endpoints.MapPost("/api/groups/{groupId:guid}/songs/{songId:guid}/arrangements", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/songs/{songId:guid}/arrangements", async (
             Guid groupId,
             Guid songId,
             CreateArrangementRequest request,
@@ -359,13 +359,13 @@ internal static class SongEndpoints
                 cancellationToken);
 
             return Results.Created(
-                $"/api/groups/{groupId}/arrangements/{created.Id}",
+                $"/api/v1/groups/{groupId}/arrangements/{created.Id}",
                 ApiEndpointHelpers.ToArrangementDetailResponse(created));
         })
         .WithName("CreateArrangement")
         .RequireAuthorization();
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}", async (
             Guid groupId,
             Guid arrangementId,
             ClaimsPrincipal principal,
@@ -385,7 +385,7 @@ internal static class SongEndpoints
         .WithName("GetArrangement")
         .RequireAuthorization();
 
-        endpoints.MapPatch("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}", async (
+        endpoints.MapPatch("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}", async (
             Guid groupId,
             Guid arrangementId,
             UpdateArrangementRequest request,
@@ -427,7 +427,7 @@ internal static class SongEndpoints
 
     internal static void MapArrangementLyricsEndpoints(this WebApplication endpoints)
     {
-        endpoints.MapPost("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/import-lrc", async (
+        endpoints.MapPost("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/import-lrc", async (
             Guid groupId,
             Guid arrangementId,
             ImportLrcRequest request,
@@ -517,7 +517,7 @@ internal static class SongEndpoints
         .RequireRateLimiting("group-upload")
         .WithMetadata(new RequestSizeLimitAttribute(1024 * 1024));
 
-        endpoints.MapGet("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/export.lrc", async (
+        endpoints.MapGet("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/export.lrc", async (
             Guid groupId,
             Guid arrangementId,
             ClaimsPrincipal principal,
@@ -561,7 +561,7 @@ internal static class SongEndpoints
 
     internal static void MapArrangementDeleteEndpoint(this WebApplication endpoints)
     {
-        endpoints.MapDelete("/api/groups/{groupId:guid}/arrangements/{arrangementId:guid}", async (
+        endpoints.MapDelete("/api/v1/groups/{groupId:guid}/arrangements/{arrangementId:guid}", async (
             Guid groupId,
             Guid arrangementId,
             [FromBody] SoftDeleteArrangementRequest? request,

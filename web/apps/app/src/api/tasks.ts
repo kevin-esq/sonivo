@@ -15,14 +15,14 @@ export type TaskItem = {
 }
 
 export async function listTasks(groupId: string): Promise<TaskItem[]> {
-  return apiRequest<TaskItem[]>(`/api/groups/${groupId}/tasks`)
+  return apiRequest<TaskItem[]>(`/api/v1/groups/${groupId}/tasks`)
 }
 
 export async function createTask(
   groupId: string,
   input: { title: string; notes?: string | null; dueAt?: string | null; assigneeUserId?: string | null },
 ): Promise<TaskItem> {
-  return apiRequest<TaskItem>(`/api/groups/${groupId}/tasks`, { method: 'POST', body: input })
+  return apiRequest<TaskItem>(`/api/v1/groups/${groupId}/tasks`, { method: 'POST', body: input })
 }
 
 export async function updateTask(
@@ -30,7 +30,7 @@ export async function updateTask(
   taskId: string,
   input: { title: string; notes?: string | null; dueAt?: string | null; assigneeUserId?: string | null; expectedVersion: number },
 ): Promise<TaskItem> {
-  return apiRequest<TaskItem>(`/api/groups/${groupId}/tasks/${taskId}`, {
+  return apiRequest<TaskItem>(`/api/v1/groups/${groupId}/tasks/${taskId}`, {
     method: 'PATCH',
     body: input,
   })
@@ -41,14 +41,14 @@ export async function setTaskStatus(
   taskId: string,
   input: { status: string; expectedVersion: number },
 ): Promise<TaskItem> {
-  return apiRequest<TaskItem>(`/api/groups/${groupId}/tasks/${taskId}/status`, {
+  return apiRequest<TaskItem>(`/api/v1/groups/${groupId}/tasks/${taskId}/status`, {
     method: 'POST',
     body: input,
   })
 }
 
 export async function deleteTask(groupId: string, taskId: string, expectedVersion: number): Promise<void> {
-  await apiRequest<void>(`/api/groups/${groupId}/tasks/${taskId}`, {
+  await apiRequest<void>(`/api/v1/groups/${groupId}/tasks/${taskId}`, {
     method: 'DELETE',
     body: { expectedVersion },
   })
