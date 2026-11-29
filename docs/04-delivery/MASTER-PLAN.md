@@ -72,7 +72,7 @@ The diagram is a proposal. Tickets list exact dependencies. No stage implies per
 ## Blocking pending decisions — owner Kevin
 
 1. **Domains:** approve which hosts are current vs target, whether Vercel nameservers are acceptable for wildcard tenant domains, and whether host-only session handoff remains the sole cross-host design.
-2. **OpenAPI clients:** decide artifact ownership and supported generator/runtime after compatibility review. No client generation or generated files are approved by this plan.
+2. **OpenAPI clients:** T-203 proposes using the reviewed test snapshot as the drift-gate artifact. Client generation remains deferred until auth, nullability, and error contracts are complete and representative output is reviewed for each client. No generated client or runtime dependency is approved by this plan.
 3. **Telemetry:** choose data minimization, retention, access, and vendor only if platform logs are insufficient; avoid adding personal data capture.
 4. **Outbox:** define which emails/notifications require durable delivery and duplicate/ordering semantics. Existing best-effort email ADR remains binding until superseded.
 5. **Data recovery:** define PITR/backup retention, restore rehearsal cadence, and preview-branch cost/lifetime.
@@ -86,4 +86,4 @@ Five remaining decision drafts are under [`adr-proposals/`](adr-proposals/). The
 
 ## First recommended ticket
 
-After T-201 merges, start [T-203 — add an OpenAPI drift gate and decide client generation](tickets/T-203-openapi-drift-gate.md). T-202's reproducible baseline and the accepted v1 contract are now in place. Keep generated client adoption behind the compatibility and owner-decision gates in that ticket.
+T-201 merged in PR #393. [T-203 — add an OpenAPI drift gate and decide client generation](tickets/T-203-openapi-drift-gate.md) adds a named CI check for T-202's reproducible baseline. Keep client generation deferred until the contract and compatibility gates are met.
