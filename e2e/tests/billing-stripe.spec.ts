@@ -12,7 +12,7 @@ test('an account starts Banda trial before creating its first Group', async ({ p
   await expect(page.getByRole('button', { name: 'Iniciar prueba de Banda' })).toBeVisible()
   await page.goto('/app/groups')
   await expect(page.getByRole('button', { name: 'Nuevo grupo' })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Unirme con enlace' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Unirme con enlace' }).first()).toBeVisible()
 
   await page.goto('/app/account/membership')
   await page.getByRole('button', { name: 'Iniciar prueba de Banda' }).click()
@@ -22,7 +22,7 @@ test('an account starts Banda trial before creating its first Group', async ({ p
   await expect(createDialog).toBeVisible()
   await createDialog.getByLabel('Nombre').fill(`Stripe Billing ${Date.now()}`)
   const createResponse = page.waitForResponse(response =>
-    response.url().endsWith('/api/groups') && response.request().method() === 'POST')
+    response.url().endsWith('/api/v1/groups') && response.request().method() === 'POST')
   await createDialog.getByRole('button', { name: 'Crear grupo' }).click()
   const created = await createResponse
   expect(created.status()).toBe(201)
@@ -55,11 +55,11 @@ test('an account without a plan can join an existing Group but cannot create one
     await register(memberPage, memberEmail)
     await memberPage.goto('/app/groups')
     await expect(memberPage.getByRole('button', { name: 'Nuevo grupo' })).toHaveCount(0)
-    await expect(memberPage.getByRole('button', { name: 'Unirme con enlace' })).toBeVisible()
+    await expect(memberPage.getByRole('button', { name: 'Unirme con enlace' }).first()).toBeVisible()
     const blockedCreate = await memberPage.evaluate(async () => {
-      const csrf = await fetch('/api/auth/csrf', { credentials: 'include' })
+      const csrf = await fetch('/api/v1/auth/csrf', { credentials: 'include' })
       const { token } = await csrf.json() as { token: string }
-      const response = await fetch('/api/groups', {
+      const response = await fetch('/api/v1/groups', {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
@@ -98,7 +98,7 @@ test('account membership reads the API catalog and keeps checkout disabled witho
   await createGroup(page, `Membership E2E ${Date.now()}`)
 
   const catalogResponse = page.waitForResponse(response =>
-    response.url().endsWith('/api/plans') && response.request().method() === 'GET')
+    response.url().endsWith('/api/v1/plans') && response.request().method() === 'GET')
   await page.goto('/app/account/membership')
   const catalog = await (await catalogResponse).json()
   expect(catalog.plans.map((plan: { id: string; priceMonthlyMxn: number }) => [plan.id, plan.priceMonthlyMxn]))
@@ -167,7 +167,7 @@ test('account membership reads the API catalog and keeps checkout disabled witho
   await expect(explore).toBeFocused()
   expect(axeFindings).toEqual([])
 
-  await page.route('**/api/plans', route => route.abort())
+  await page.route('**/api/v1/plans', route => route.abort())
   await page.goto('/app/account/membership')
   await expect(page.locator('p[role="alert"]')).toContainText('No se pudo cargar la información')
 })
