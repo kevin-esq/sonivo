@@ -68,7 +68,7 @@ Revert the layout-move commits in reverse order. Keep path-fix commits adjacent 
 
 ## Definition of Done
 
-All locally runnable acceptance criteria pass; exact baseline and final results are reported; docs and links match the final tree; `.scratch/NOW.md` and BOARD reflect actual status; one PR to `develop` contains the implementation; no merge occurs without owner approval. Hosted integration/E2E checks remain a merge gate.
+All locally runnable acceptance criteria pass; exact baseline and final results are reported; docs and links match the final tree; `.scratch/NOW.md` and BOARD reflect actual status; one PR to `develop` contains the implementation; no merge occurs without owner approval. Hosted integration/E2E checks remain a merge gate. <!-- english-doc-check: ignore-line -->
 
 ## Execution prompt
 

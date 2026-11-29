@@ -39,7 +39,7 @@
 | [T-802](tickets/T-802-dotnet-pinning.md) | 8 | Evaluate SDK/package version centralization | Backlog | T-101 | P2 · S · Medium |
 | [T-803](tickets/T-803-e2e-names.md) | 8 | Rename E2E specs in one feature batch | Backlog | T-101 | P3 · S · Medium |
 | [T-804](tickets/T-804-architecture-rules.md) | 8 | Extend architecture tests for proven gaps | Backlog | T-101 | P2 · S · Medium |
-| [T-805](tickets/T-805-monorepo-layout-consolidation.md) | 8 | Consolidate monorepo deployable and package layout | In progress | T-101 | P0 · L · High |
+| [T-805](tickets/T-805-monorepo-layout-consolidation.md) | 8 | Consolidate monorepo deployable and package layout | In review | T-101 | P0 · L · High |
 | [T-901](tickets/T-901-native-release-audit.md) | 9 | Verify native auth/storage/version rollout | Backlog | T-204 | P1 · M · High |
 | [T-902](tickets/T-902-desktop-spike.md) | 9 | Run no-code desktop feasibility spike | Backlog | T-701 | P3 · M · Medium |
 | [T-903](tickets/T-903-area-ci-releases.md) | 9 | Define mobile and area CI/release policy | Backlog | T-901 | P2 · M · High |
