@@ -12,9 +12,10 @@
 **Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-t102-pr`. **Branch:** `chore/phase-1-hygiene-closeout`, based on `origin/develop` at `8170c88dda8d6c31aba5941c0ff60d35b2cbd9cf`.
 **Authorization:** Owner requested all remaining small Phase 1 hygiene items in one PR. No merge is authorized by this request.
 **Scope:** Add a dependency-free English-prose diff check; define documentation status labels and contribution entry points; remove 102 `.scratch/shots/*.png` files from the Git index while preserving local copies; reconcile merged ticket status for PRs #388–#390. No product code, runtime config, dependencies, provider, or database changes.
-**Implementation:** COMPLETE locally. **Human approval:** PENDING review. **Git checkpoint:** PENDING final tracking commit; implementation commits are `7ef9da2`, `67de91b`, and `2ace82b`. **Commit:** YES. **Push:** NO. **Uncommitted changes:** YES (tracking reconciliation). **Remote:** NOT PUSHED. **CI:** NOT RUN on this branch.
+**Implementation:** COMPLETE; PR open. **Human approval:** PENDING review. **Git checkpoint:** COMMITTED (`7ef9da2`, `67de91b`, `2ace82b`, `f2cc7ff`, plus this checkpoint). **Commit:** YES. **Push:** YES. **Uncommitted changes:** NO. **Remote:** PUSHED. **CI:** IN PROGRESS on PR #391 (English documentation check passed; backend, frontend, SCA, and C# analysis pending).
 **Validation:** T-106 tests pass 5/5; its changed-Markdown scan reports no candidates. `git diff --check` passes. Changed Markdown relative links resolve. T-108 untracks exactly 102 PNGs; all local copies remain and the existing ignore rule applies. No PNG paths or filenames were found in repository text references.
-**Next action:** Commit status reconciliation, push one branch, and open one PR to `develop`. Do not merge.
+**PR:** [#391](https://github.com/kevin-esq/sonivo/pull/391), open against `develop`; no merge authorized or performed.
+**Next action:** Review remaining PR #391 checks and owner review; do not merge.
 
 ## T-202 — Capture reproducible OpenAPI baseline
 
