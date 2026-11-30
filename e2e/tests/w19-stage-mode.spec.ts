@@ -12,8 +12,12 @@ import {
 
 /**
  * Phase 4.5 — Stage mode. Requires the API to run with Features__StageMode=true
- * (`.scratch/HANDOFF.md` records the exact runner command). With the flag off the
- * second test asserts the product is unchanged (no trigger at all).
+ * Start PostgreSQL and apply migrations first. From the repository root in PowerShell:
+ *   $env:Auth__EnableTestHook = 'true'
+ *   $env:Features__StageMode = 'true'
+ *   dotnet run --project apps/api/src/Sonivo.Api --launch-profile http
+ * Then, from `e2e/`, run `npx playwright test tests/w19-stage-mode.spec.ts`.
+ * With the flag off the second test asserts the product is unchanged (no trigger at all).
  */
 test.describe('W19 stage mode', () => {
   test('owner opens stage mode, resizes type, controls scroll and exits with Escape', async ({
