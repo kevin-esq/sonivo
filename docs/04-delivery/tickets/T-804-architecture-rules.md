@@ -6,6 +6,8 @@
 
 GroupIsolationArchitectureTests exists; NetArchTest adds dependency and is MIT per official repo, need unproven. See [recommendation verification](../RECOMMENDATIONS-VERIFICATION.md) and [phase 8](../phases/PHASE-8-STRUCTURE.md).
 
+**Recovery note (2026-11-29):** T-804 remains Backlog. In this clone, the registered `P:\repos\sonivo-t804` worktree path is absent and marked prunable; the local `feature/t-804-architecture-rules` ref has no commits ahead of `origin/develop`, and no matching remote-tracking ref is present. No worktree prune or commit recovery was attempted. Check the original clone's reflog/object database before pruning; this status does not prove that no unpushed work ever existed elsewhere.
+
 ## Exact scope
 
 List current rules/gaps; use existing framework; compare package only if necessary and owner approves.

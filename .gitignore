@@ -4,28 +4,11 @@
 !.env.example
 **/appsettings.*.local.json
 
-# Agent scratch (keep README + installs log; ignore ephemeral notes)
-.scratch/notes/*
-!.scratch/notes/.gitkeep
-.scratch/**/*.local.md
-.scratch/tmp/*
-!.scratch/tmp/.gitkeep
-.scratch/HANDOFF.md
-.scratch/rls-build/
-.scratch/rls-validation/
-.scratch/backend.log
-.scratch/backend.pid
-.scratch/*-pid.txt
-.scratch/dbtest.py
+# Agent scratch: keep only the current operational checkpoint in Git.
+/.scratch/*
+!/.scratch/NOW.md
 apps/api/src/**/.scratch/rls-validation/
 apps/api/tests/**/.scratch/rls-validation/
-.scratch/*.mjs
-.scratch/shots/
-.scratch/clyc-recon/
-.scratch/clyc-recon/*.js
-.scratch/clyc-recon/*.css
-.scratch/clyc-recon/*.json
-.scratch/clyc-recon/*.webmanifest
 
 # Local editor / vault state (never committed)
 .obsidian/
@@ -77,7 +60,3 @@ Thumbs.db
 .visual-audit/
 
 e2e/visual-audit/audit-output/
-
-
-# Throwaway Playwright profile from .scratch spikes (may hold cookies)
-.scratch/spikes/.pwprofile/

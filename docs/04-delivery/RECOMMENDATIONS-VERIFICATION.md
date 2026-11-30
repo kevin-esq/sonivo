@@ -94,8 +94,8 @@
 | `docs/03-architecture/SONG-EDITOR-OPEN-SOURCE-RESEARCH.md` | Spanish, ~25.0 KB | Historical research; preserve cited evidence and language of quotes. |
 | `docs/tooling/SECURITY-SWEEP-PROMPT.md` | Spanish, ~8.7 KB | Reusable project procedure; translate without changing security scope. |
 | `.agents/skills/creative-frameworks/SKILL.md` | Spanish, ~1.9 KB | Active project-local skill; translation changes agent behavior and needs review. |
-| `.scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md` | Spanish/mixed, ~19.8 KB | Historical audit checkpoint. |
-| `.scratch/security-sweep-26df6f5/REMEDIATION-PLAN-DEVELOP-26df6f5.md` | Spanish/mixed, ~5.6 KB | Historical remediation plan. |
+| `.scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md` | Spanish/mixed, ~19.8 KB | Historical working report; removed from the tracked tree. See [the concise disposition](../03-architecture/SECURITY-SWEEP-2026-10.md). |
+| `.scratch/security-sweep-26df6f5/REMEDIATION-PLAN-DEVELOP-26df6f5.md` | Spanish/mixed, ~5.6 KB | Historical working plan; removed from the tracked tree. See [the concise disposition](../03-architecture/SECURITY-SWEEP-2026-10.md). |
 | `.scratch/NOW.md` | Mostly English, contains historical Spanish passages, ~71.8 KB | Current continuity file with accumulated historical entries; translate in bounded segments without deleting history. |
 
 English documents containing Spanish UI labels or quoted user copy are not language violations; locale files and user-generated fixtures must remain unchanged. The user-provided local `docs/00-context/PROJECT-STRUCTURE.md` is outside this branch and was not included in its tracked-base inventory; prior task context identifies it as Spanish. Treat it as local-only pending confirmation of its intended canonical status. This audit does not translate existing files because the current scope permits only the new delivery documents and the two named continuity updates.

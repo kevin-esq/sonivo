@@ -24,6 +24,7 @@ This is the Obsidian entry point for durable project knowledge. It is a navigati
 - [Deployment and host map](../03-architecture/DEPLOYMENT.md)
 - [API](../03-architecture/API.md)
 - [Security](../03-architecture/SECURITY.md)
+- [Security sweep disposition — 2026-10](../03-architecture/SECURITY-SWEEP-2026-10.md)
 - [Persistence](../03-architecture/PERSISTENCE.md)
 - [Testing strategy](../03-architecture/TESTING.md)
 - [Phase specifications](../04-delivery/specs/)

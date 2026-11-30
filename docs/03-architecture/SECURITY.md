@@ -4,6 +4,8 @@ Security design and implementation contract.
 Phase 2.1–2.2 **CLOSED**. Tenancy ADR-0019/0079, CSRF ADR-0020,
 soft-delete/history ADR-0023, and RLS defense in depth ADR-0086 are accepted.
 
+Historical finding disposition: [2026-10 security sweep](SECURITY-SWEEP-2026-10.md). It records a limited static review and current-source spot checks; it is not a current security certification.
+
 AuthN ACCEPTED: Identity + HTTP-only cookie (0009, 0011).  
 AuthZ ACCEPTED: Owner \| Member (0012).
 
