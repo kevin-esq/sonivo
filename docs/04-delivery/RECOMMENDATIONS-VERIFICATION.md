@@ -13,6 +13,8 @@
 
 **FACT:** [`CONTEXT.md`](../00-context/CONTEXT.md) contains an older “Phases 4.0–4.2 authorized” status, while its later delivery summary and [`DEPLOYMENT.md`](../03-architecture/DEPLOYMENT.md) say Phase 4.2 rollout completed through PR #378. `.scratch/NOW.md` also records that closeout. This is a documentation inconsistency, not evidence of an active RLS failure. Reconcile the durable phase status before using it to gate new work.
 
+**FACT (2026-11-29):** GitHub reports seven open Dependabot alerts on the default branch: one High, five Medium, and one Low. The High alert is for Vite (GHSA-587h-7wmj-h5pm, [alert #4](https://github.com/kevin-esq/sonivo/security/dependabot/4)). This documentation-only PR does not assess exploitability or change dependencies. Triage the alerts separately before release.
+
 ## R1 — Domains and subdomains
 
 | Recommendation | Classification | Evidence and consequence |
