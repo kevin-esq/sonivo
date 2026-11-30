@@ -1,11 +1,11 @@
 # NOW — current work and Git checkpoint
 
-## Security sweep retention and disposition
+## Security sweep follow-up
 
-**Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-api-structure`. **Branch:** `docs/security-sweep-hygiene`. **Base:** `origin/develop` at `3800283`.
-**Scope:** Replace detailed tracked security-sweep notes with a concise status document under `docs/03-architecture/`; stop tracking root `.scratch/` contents except this checkpoint; update stale delivery statuses and references. No Git history rewrite, code change, legal conclusion, or member-email policy change.
-**Implementation:** COMPLETE. **Human approval:** APPROVED. **Git checkpoint:** COMMITTED (`5683379`, `c830f84`, plus this checkpoint). **Remote:** PUSHED to `origin/docs/security-sweep-hygiene`. **CI:** RUNNING on PR #399; five checks pending at last query.
-**PR:** [#399](https://github.com/kevin-esq/sonivo/pull/399), base `develop`, head `docs/security-sweep-hygiene`; open, not merged. **Next action:** Review PR checks and owner review; no merge authorized. Follow-up order: full-history secret scan when an approved tool is available; owner decision on member-email visibility; then scope T-808.
+**Updated:** 2026-11-30. **Worktree:** `P:\repos\sonivo-api-structure`. **Branch:** `docs/security-sweep-followups`. **Base:** `origin/develop` at `993e029` (PR #399 merged).
+**Scope:** Fix historical evidence links, record the unverified session-cookie rotation status, clarify T-108's superseded scratch policy, add T-809 for Vite alert triage, and replace stale PR status with a future-tense checkpoint. Documentation only; no history rewrite, code change, dependency change, or product/privacy decision.
+**Implementation:** COMPLETE. **Human approval:** PENDING review. **Git checkpoint:** this branch contains the documentation checkpoint. **Remote:** publication is part of this authorized handoff. **CI:** check the PR for current status; this file does not record mutable run state.
+**Next action:** After this follow-up merges, run the approved-tool full-history secret scan, resolve member-email visibility with the owner, then scope T-808.
 
 ## Previous checkpoint — T-807, merged PR #398
 

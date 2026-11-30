@@ -4,7 +4,7 @@
 
 ## Scope and limits
 
-The source review is `.scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md`, based on commit `26df6f5` (2026-10-05). Its remediation notes are in `.scratch/security-sweep-26df6f5/REMEDIATION-PLAN-DEVELOP-26df6f5.md`. The review reported no Critical, High, or Medium findings; two Low findings; and nine Informational findings.
+The source review is [SECURITY-SWEEP-DEVELOP-26df6f5.md](https://github.com/kevin-esq/sonivo/blob/3800283/.scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md), based on commit `26df6f5` (2026-10-05). Its remediation notes are in [REMEDIATION-PLAN-DEVELOP-26df6f5.md](https://github.com/kevin-esq/sonivo/blob/3800283/.scratch/security-sweep-26df6f5/REMEDIATION-PLAN-DEVELOP-26df6f5.md). The review reported no Critical, High, or Medium findings; two Low findings; and nine Informational findings.
 
 The original review did not run dynamic testing or inspect all Git history for secrets. Gitleaks is not installed in the current environment, and no tooling was installed. A bounded text review of the two reports found no obvious credential-like assignments; this does not prove that the repository or its history is free of secrets.
 
@@ -23,6 +23,12 @@ The original review did not run dynamic testing or inspect all Git history for s
 | SWEEP-09 — `LeaveRoom` membership recheck | **Not reverified.** | Review current hub membership and revocation behavior before deciding whether follow-up is needed. |
 | SWEEP-10 — WebAuthn attestation statement verification | **Documented design posture; not independently re-reviewed here.** | `SECURITY.md` states that attestation statements are not verified when conveyance is `none`; retain this as an explicit limitation, not a claim of attestation verification. |
 | SWEEP-11 — tenant routes on the apex host | **Not reverified.** | Reassess against the current host and routing topology before classifying or changing it. |
+
+## Historical session-cookie incident
+
+**FACT:** The [historical white-label spike notes](https://github.com/kevin-esq/sonivo/blob/3800283/.scratch/spikes/README.md) and [white-label specification](../04-delivery/specs/PHASE-WHITELABEL-SPEC.md) record an in-memory read of a real `sonivo.onrender.com` session cookie during SPIKE-2. No navigation, request, login, or write was performed with it. The cookie value is intentionally not reproduced here.
+
+**Rotation status: UNVERIFIED in tracked records.** Treat rotation as pending until the owner confirms whether it occurred and records the date. If that session can still be valid, revoke it through the normal session-management procedure.
 
 ## Retention decision
 

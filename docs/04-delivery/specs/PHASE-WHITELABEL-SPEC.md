@@ -448,7 +448,7 @@ present under `e2e/`; SPIKE-1/4 use plain Node. No new dependency is added to th
 **Security incident:** while reading the MCP browser cookie jar (SPIKE-2) I observed a real session cookie
 for `sonivo.onrender.com`. **No navigation, request, login or write was performed against it** — the call was
 `page.context().cookies()`, an in-memory read. Actions recommended: isolate the automation profile and rotate
-the production session. Recorded in full in the spikes README.
+the production session. Rotation status is **unverified in tracked records**; see the [security sweep disposition](../../03-architecture/SECURITY-SWEEP-2026-10.md). The historical [spikes README](https://github.com/kevin-esq/sonivo/blob/3800283/.scratch/spikes/README.md) records the original incident.
 
 **Files this plan would touch (read-only today):** `apps/api/src/Sonivo.Domain/Tenancy/{Group,Membership,Invitation}.cs`,
 `apps/api/src/Sonivo.Infrastructure/Identity/ApplicationUser.cs`, `Persistence/SonivoDbContext.cs`,
