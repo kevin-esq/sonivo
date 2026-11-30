@@ -15,7 +15,11 @@ import {
 
 /**
  * Phase 4.2 (.lrc). Requires the API to run with Features__Lrc=true
- * (`.scratch/HANDOFF.md` records the exact runner command).
+ * Start PostgreSQL and apply migrations first. From the repository root in PowerShell:
+ *   $env:Auth__EnableTestHook = 'true'
+ *   $env:Features__Lrc = 'true'
+ *   dotnet run --project apps/api/src/Sonivo.Api --launch-profile http
+ * Then, from `e2e/`, run `npx playwright test tests/w18-lrc.spec.ts`.
  */
 test.describe('W18 .lrc import, preview, offset, apply and export', () => {
   test('owner imports, previews, offsets, applies and exports', async ({ page, request }) => {
