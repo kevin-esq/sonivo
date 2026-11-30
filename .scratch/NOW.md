@@ -4,8 +4,8 @@
 
 **Updated:** 2026-11-29. **Worktree:** `P:\repos\sonivo-api-structure`. **Branch:** `docs/security-sweep-hygiene`. **Base:** `origin/develop` at `3800283`.
 **Scope:** Replace detailed tracked security-sweep notes with a concise status document under `docs/03-architecture/`; stop tracking root `.scratch/` contents except this checkpoint; update stale delivery statuses and references. No Git history rewrite, code change, legal conclusion, or member-email policy change.
-**Implementation:** COMPLETE locally; documentation, link, language, and whitespace checks passed. **Human approval:** APPROVED. **Git checkpoint:** PENDING; owner explicitly authorized commit, push, and PR creation. **Remote:** NOT PUSHED. **CI:** NOT RUN.
-**Next action:** Commit and publish this documentation PR; do not merge. Follow-up order: full-history secret scan when an approved tool is available; owner decision on member-email visibility; then scope T-808.
+**Implementation:** COMPLETE. **Human approval:** APPROVED. **Git checkpoint:** COMMITTED (`5683379`, `c830f84`, plus this checkpoint). **Remote:** PUSHED to `origin/docs/security-sweep-hygiene`. **CI:** RUNNING on PR #399; five checks pending at last query.
+**PR:** [#399](https://github.com/kevin-esq/sonivo/pull/399), base `develop`, head `docs/security-sweep-hygiene`; open, not merged. **Next action:** Review PR checks and owner review; no merge authorized. Follow-up order: full-history secret scan when an approved tool is available; owner decision on member-email visibility; then scope T-808.
 
 ## Previous checkpoint — T-807, merged PR #398
 
