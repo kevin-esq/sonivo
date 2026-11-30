@@ -1,5 +1,7 @@
 # T-108 — Ignore and untrack versioned scratch screenshots
 
+> **Historical scope note:** The root `.scratch/` policy was superseded by PR #399. The repository now ignores root `.scratch/` contents except `.scratch/NOW.md`; T-108 records the narrower policy that applied when #391 was implemented.
+
 **Metadata:** phase 1; status **Merged (#391)**; priority P2; size S; risk medium; depends on T-101; blocks none; suggested owner Kevin.
 
 ## Context and why
