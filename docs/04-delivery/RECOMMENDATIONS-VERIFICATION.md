@@ -13,6 +13,8 @@
 
 **FACT:** [`CONTEXT.md`](../00-context/CONTEXT.md) contains an older “Phases 4.0–4.2 authorized” status, while its later delivery summary and [`DEPLOYMENT.md`](../03-architecture/DEPLOYMENT.md) say Phase 4.2 rollout completed through PR #378. `.scratch/NOW.md` also records that closeout. This is a documentation inconsistency, not evidence of an active RLS failure. Reconcile the durable phase status before using it to gate new work.
 
+**FACT (2026-11-29):** GitHub reports seven open Dependabot alerts on the default branch: one High, five Medium, and one Low. The High alert is for Vite (GHSA-587h-7wmj-h5pm, [alert #4](https://github.com/kevin-esq/sonivo/security/dependabot/4)). This documentation-only PR does not assess exploitability or change dependencies. Triage the alerts separately before release.
+
 ## R1 — Domains and subdomains
 
 | Recommendation | Classification | Evidence and consequence |
@@ -94,8 +96,8 @@
 | `docs/03-architecture/SONG-EDITOR-OPEN-SOURCE-RESEARCH.md` | Spanish, ~25.0 KB | Historical research; preserve cited evidence and language of quotes. |
 | `docs/tooling/SECURITY-SWEEP-PROMPT.md` | Spanish, ~8.7 KB | Reusable project procedure; translate without changing security scope. |
 | `.agents/skills/creative-frameworks/SKILL.md` | Spanish, ~1.9 KB | Active project-local skill; translation changes agent behavior and needs review. |
-| `.scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md` | Spanish/mixed, ~19.8 KB | Historical audit checkpoint. |
-| `.scratch/security-sweep-26df6f5/REMEDIATION-PLAN-DEVELOP-26df6f5.md` | Spanish/mixed, ~5.6 KB | Historical remediation plan. |
+| `.scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md` | Spanish/mixed, ~19.8 KB | Historical working report; removed from the tracked tree. See [the concise disposition](../03-architecture/SECURITY-SWEEP-2026-10.md). |
+| `.scratch/security-sweep-26df6f5/REMEDIATION-PLAN-DEVELOP-26df6f5.md` | Spanish/mixed, ~5.6 KB | Historical working plan; removed from the tracked tree. See [the concise disposition](../03-architecture/SECURITY-SWEEP-2026-10.md). |
 | `.scratch/NOW.md` | Mostly English, contains historical Spanish passages, ~71.8 KB | Current continuity file with accumulated historical entries; translate in bounded segments without deleting history. |
 
 English documents containing Spanish UI labels or quoted user copy are not language violations; locale files and user-generated fixtures must remain unchanged. The user-provided local `docs/00-context/PROJECT-STRUCTURE.md` is outside this branch and was not included in its tracked-base inventory; prior task context identifies it as Spanish. Treat it as local-only pending confirmation of its intended canonical status. This audit does not translate existing files because the current scope permits only the new delivery documents and the two named continuity updates.

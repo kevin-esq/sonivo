@@ -9,7 +9,7 @@ The phases below remain the reference for the unblocked scope; **4.6/4.7 stay BL
 **Baseline:** the code, not the docs. Verified reading order: `Group` → `Membership` → `Invitation`,
 `ApplicationUser`, cookies/antiforgery (`Program.cs:45-102`), `PasskeyOrigins`, `GoogleAuthSetup`,
 `ConfigurationPublicOrigin`, `SonivoDbContext`, frontend shell.
-**Spikes:** Non-versioned `.scratch/spikes/README.md` is not present in this checkout; this note previously held spike results and a security incident reference.
+**Spikes:** Historical local spike notes were kept under `.scratch/spikes/` and are no longer tracked. Their results are not current verification; rerun any experiment before relying on it.
 
 > Claim labels: **HECHO** verified in code/docs · **SUPUESTO** assumed · **PREGUNTA** open (with default).
 
@@ -443,7 +443,7 @@ stays host-agnostic (D3), postponing costs nothing except the user-facing items 
 **Tools installed:** none beyond what the repo already had. SPIKE-3 reuses the Playwright browsers already
 present under `e2e/`; SPIKE-1/4 use plain Node. No new dependency is added to the product.
 
-**Spikes:** `.scratch/spikes/README.md` (+ `spike3-passkeys.mjs`, `spike4-code-exchange.mjs`).
+**Spikes:** Historical local spike notes are not tracked in the current tree. Re-run relevant experiments before relying on their results.
 
 **Security incident:** while reading the MCP browser cookie jar (SPIKE-2) I observed a real session cookie
 for `sonivo.onrender.com`. **No navigation, request, login or write was performed against it** — the call was

@@ -16,7 +16,7 @@ No unrelated behavior, broad rename, new project, secret/provider mutation, or p
 
 ## Files/paths likely touched
 
-`.scratch/security-sweep-26df6f5/SECURITY-SWEEP-DEVELOP-26df6f5.md`; `.scratch/security-sweep-26df6f5/REMEDIATION-PLAN-DEVELOP-26df6f5.md`; `.scratch/NOW.md` only for the current work checkpoint.
+The two historical sweep reports were translated under this ticket, then removed from the tracked tree by the security-report retention cleanup. Their current disposition is summarized in [`SECURITY-SWEEP-2026-10.md`](../../03-architecture/SECURITY-SWEEP-2026-10.md). `.scratch/NOW.md` remains the tracked operational checkpoint.
 
 ## Implementation plan
 
