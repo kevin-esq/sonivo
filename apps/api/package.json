@@ -1,0 +1,7 @@
+{
+  "name": "@sonivo/api",
+  "private": true,
+  "scripts": {
+    "test": "dotnet test ../../Sonivo.slnx"
+  }
+}
