@@ -14,16 +14,22 @@ import {
 } from './helpers'
 
 /**
- * Phase 4.2 (.lrc). Requires the API to run with Features__Lrc=true
- * Start PostgreSQL and apply migrations first. From the repository root in PowerShell:
- *   $env:Auth__EnableTestHook = 'true'
- *   $env:Features__Lrc = 'true'
+ * Phase 4.2 (.lrc). Development appsettings enable Lrc by default.
+ * Start PostgreSQL and apply migrations first. From the repository root:
+ * PowerShell, default-on run:
+ *   $env:Auth__EnableTestHook='true'
  *   dotnet run --project apps/api/src/Sonivo.Api --launch-profile http
+ * Bash, default-on run:
+ *   Auth__EnableTestHook=true dotnet run --project apps/api/src/Sonivo.Api --launch-profile http
+ * To verify the disabled gate (this scenario skips), use these settings before startup:
+ *   PowerShell: $env:Auth__EnableTestHook='true'; $env:Features__Lrc='false'
+ *   Bash: export Auth__EnableTestHook=true Features__Lrc=false
+ * Then run the same `dotnet run` command above.
  * Then, from `e2e/`, run `npx playwright test tests/w18-lrc.spec.ts`.
  */
 test.describe('W18 .lrc import, preview, offset, apply and export', () => {
   test('owner imports, previews, offsets, applies and exports', async ({ page, request }) => {
-    // Default configuration has Features:Lrc off; skip instead of failing the suite.
+    // Development enables Lrc by default; skip this scenario only when explicitly disabled.
     const flags = await (await request.get('/api/features')).json()
     test.skip(!flags.lrc, 'Features:Lrc is off')
 
