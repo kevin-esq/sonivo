@@ -11,7 +11,7 @@ import {
 } from './helpers'
 
 /**
- * Phase 4.5 — Development appsettings enable StageMode by default.
+ * Phase 4.5 — Base appsettings enable StageMode by default.
  * Start PostgreSQL and apply migrations first. From the repository root:
  * PowerShell, default-on run:
  *   $env:Auth__EnableTestHook='true'
