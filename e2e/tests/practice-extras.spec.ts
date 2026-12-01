@@ -39,6 +39,7 @@ test.describe('Practice extras: tuner + YouTube reference (T-FX-01–02)', () =>
 
     // Stub getUserMedia with a real (silent) MediaStream so the AudioWorklet
     // / AnalyserNode capture path runs without hardware.
+    await page.context().grantPermissions(['microphone'])
     await page.addInitScript(() => {
       const Ctor =
         window.AudioContext ??
@@ -50,18 +51,11 @@ test.describe('Practice extras: tuner + YouTube reference (T-FX-01–02)', () =>
       } catch {
         silent = new MediaStream()
       }
-      const getUserMedia = async () => silent!
-      const devices = navigator.mediaDevices as unknown as {
-        getUserMedia?: () => Promise<MediaStream>
-      }
-      if (devices && typeof devices.getUserMedia === 'function') {
-        devices.getUserMedia = getUserMedia
-      } else {
-        Object.defineProperty(navigator, 'mediaDevices', {
-          value: { getUserMedia },
-          configurable: true,
-        })
-      }
+      const devices = navigator.mediaDevices
+      Object.defineProperty(devices, 'getUserMedia', {
+        value: async () => silent!,
+        configurable: true,
+      })
     })
     await page.reload()
 
