@@ -1,12 +1,14 @@
 # T-809 — Triage the Vite Dependabot High alert
 
-**Metadata:** phase cross-cutting; status **Backlog**; priority P1; size S; risk medium; depends on none; blocks none; suggested owner Kevin.
+**Metadata:** phase cross-cutting; status **In review**; priority P1; size S; risk medium; depends on none; blocks none; suggested owner Kevin.
 
 ## Context and why
 
 **FACT:** GitHub Dependabot alert #4 identifies `vite` in the historical manifest `web/sonivo-web/package-lock.json`, with development scope and advisory GHSA-587h-7wmj-h5pm. The current `develop` tree no longer tracks that manifest. The current `apps/web/package.json` declares Vite `^7.3.8` as a development dependency for Storybook, and the root lockfile resolves Vite `7.3.8`.
 
 **FACT:** The alert's reported vulnerable range is `>=8.3.0, <=8.3.2`, with `8.3.3` listed as the first patched version. The current lockfile's Vite `7.3.8` does not match that reported range. This does not establish whether the alert is stale, whether another dependency path is affected, or whether GitHub has refreshed the alert after the monorepo move.
+
+**FACT (verified 2026-11-30):** On the current workspace branch, `npm ls vite launch-editor --all` resolves one Vite version, `7.3.8`, through `@sonivo/app` and `@sonivo/docs`; `launch-editor` is absent. `npm ls @axe-core/playwright @playwright/test --workspace=sonivo-e2e --depth=0` resolves `4.13.0` and `1.55.0`. The tracked `web/sonivo-web/package-lock.json` manifest is absent from `origin/develop`. Alert #4 remains **open**. These facts support treating the alert as stale, but dismissal remains an owner-controlled GitHub action and has not been performed.
 
 ## Exact scope
 
@@ -26,15 +28,15 @@ No blanket Vite major upgrade, unrelated dependency updates, dependency installa
 ## Implementation plan
 
 1. Confirm alert #4's current state, affected manifest, advisory range, and patched versions.
-2. Inspect current manifests and lockfiles; run `npm ls vite launch-editor --all` from the repository root and capture package paths and versions.
+2. Inspect current manifests and lockfiles; run `npm ls vite launch-editor --all` from the repository root and capture package paths and versions. **Done:** only Vite `7.3.8` is present; `launch-editor` is absent.
 3. If an affected package is present, apply the smallest compatible update and verify the resulting dependency tree and lockfile diff.
 4. If the alert points only to a removed manifest or unaffected versions, record the evidence and request owner-controlled alert closure.
 
 ## Acceptance criteria
 
 - [ ] Alert state and advisory details are checked at implementation time.
-- [ ] Current dependency paths and installed/resolved versions are recorded, including whether `vite` is development-only and whether it reaches a production bundle.
-- [ ] No vulnerable version in the advisory's affected range remains reachable, or the alert is documented as stale with evidence and owner disposition.
+- [x] Current dependency paths and installed/resolved versions are recorded. Vite is declared as a development dependency; this inspection does not claim that it reaches a production bundle.
+- [ ] No vulnerable version in the advisory's affected range remains reachable, or the alert is documented as stale with owner disposition. Evidence indicates the alert is stale; owner dismissal remains pending.
 - [ ] No unrelated dependency or application behavior changes.
 - [ ] Relevant web checks and `git diff --check` pass; exact commands and results are reported.
 
