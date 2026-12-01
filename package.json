@@ -2,13 +2,14 @@
   "name": "sonivo-monorepo",
   "private": true,
   "packageManager": "npm@11.14.0",
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": ["apps/*", "packages/*", "e2e"],
   "overrides": {
     "postcss": "8.5.28"
   },
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "test": "turbo run test",
     "lint": "turbo run lint",
     "app": "npm run dev --workspace=@sonivo/app",
     "marketing": "npm run dev --workspace=@sonivo/marketing",
