@@ -6,18 +6,17 @@ WORKDIR /web
 # Workspace manifests first so dependency install is cacheable.
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/
+COPY apps/api/package.json apps/api/
 COPY apps/marketing/package.json apps/marketing/
 COPY apps/docs-site/package.json apps/docs-site/
 COPY apps/mobile/package.json apps/mobile/
+COPY e2e/package.json e2e/
 COPY packages/api-client/package.json packages/api-client/
 COPY packages/i18n/package.json packages/i18n/
 COPY packages/routes/package.json packages/routes/
 COPY packages/ui/package.json packages/ui/
 RUN npm ci
 COPY apps/web/ ./apps/web/
-COPY apps/marketing/ ./apps/marketing/
-COPY apps/docs-site/ ./apps/docs-site/
-COPY apps/mobile/ ./apps/mobile/
 COPY packages/ ./packages/
 # Static export of the product app; the .NET host serves it from wwwroot.
 ENV NEXT_EXPORT=1
