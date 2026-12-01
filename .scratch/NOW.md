@@ -4,9 +4,9 @@
 
 **Updated:** 2026-11-30. **Worktree:** `P:\repos\sonivo-api-structure`. **Branch:** `chore/monorepo-hygiene`. **Base:** `origin/develop` at `88541fc` (PR #402 merged).
 **Scope:** Add E2E and API test workspaces, configure Turbo test tasks, update CI workspace installation, reduce Docker build context, remove the obsolete `web/.gitignore`, add blame-ignore revisions, correct W18/W19 configuration comments, and record T-809's current dependency evidence. T-808 is excluded and remains a separate ticket/PR.
-**Implementation:** COMPLETE. **Human approval:** PENDING review. **Git checkpoint:** PENDING. **Remote:** NOT PUSHED. **CI:** NOT RUN; this file does not record mutable PR state.
+**Implementation:** COMPLETE. **Human approval:** APPROVED for this batch and its publication. **Git checkpoint:** COMMITTED (`30e0832`, `2c6871b`, `c144e83`, `b47dda0`, `db82669`, `e671671`, `52e8221`; checkpoint update follows). **Remote:** PUSHED; [PR #403](https://github.com/kevin-esq/sonivo/pull/403) targets `develop`. **CI:** Check PR #403 for live status; this file does not record mutable run state.
 **Validation:** `docker build -f infra/Dockerfile -t sonivo:workspace-hygiene-check .` passed, including `npm ci`, .NET publish, and Next static export. `npm run test --workspace=@sonivo/app` passed 2/2. Playwright discovery listed 129 tests in 54 files; it did not execute journeys. `npm ls vite launch-editor --all` found Vite `7.3.8` only and no `launch-editor`; Dependabot alert #4 remains open pending owner disposition. Turbo dry-run recognizes API, app, and E2E `test` scripts. `git diff --check` passed. Full .NET and Playwright suites were not run.
-**Next action:** Review the diff, then provide human approval and Git checkpoint authorization before commit or publication.
+**Next action:** Review PR #403 checks. Do not merge without separate owner approval. T-808 remains a separate follow-up.
 
 ## Previous checkpoint — T-807, merged PR #398
 
