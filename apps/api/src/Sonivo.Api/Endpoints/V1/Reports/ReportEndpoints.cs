@@ -4,6 +4,7 @@ using System.Text;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Routing;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Reports;
 using Sonivo.Domain.Tenancy;
@@ -14,10 +15,9 @@ namespace Sonivo.Api.Endpoints.V1.Reports;
 
 internal static class ReportEndpoints
 {
-    public static void MapReportEndpoints(this WebApplication endpoints)
+    public static void MapReportEndpoints(this RouteGroupBuilder v1)
     {
         // ADR-0083 / Phase 4.0: aggregate reports use current Group data and are Owner-only.
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/groups/{groupId:guid}/reports/repertoire", async (
             Guid groupId,
             ClaimsPrincipal principal,

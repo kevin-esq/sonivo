@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Routing;
 using Sonivo.Application.Tenancy;
 using Sonivo.Infrastructure.Identity;
 
@@ -8,10 +9,9 @@ namespace Sonivo.Api.Endpoints.V1.Realtime;
 
 internal static class PresenceEndpoints
 {
-    public static void MapPresenceEndpoints(this WebApplication endpoints)
+    public static void MapPresenceEndpoints(this RouteGroupBuilder v1)
     {
         // ADR-0055 W-E: best-effort presence heartbeat (throttled server-side, never authorizes).
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapPost("/presence/heartbeat", async (
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,

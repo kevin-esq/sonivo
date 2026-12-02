@@ -19,6 +19,31 @@ public sealed class OpenApiBaselineTests : IClassFixture<SonivoApiFactory>
     public OpenApiBaselineTests(SonivoApiFactory factory) => _factory = factory;
 
     [Fact]
+    public void Normalize_sorts_only_the_root_tag_catalog()
+    {
+        const string document = """
+            {
+              "tags": [{ "name": "Repertoire" }, { "name": "Billing" }],
+              "paths": {
+                "/example": { "get": { "tags": ["Repertoire", "Billing"] } }
+              }
+            }
+            """;
+
+        using var normalized = JsonDocument.Parse(Normalize(document));
+        var root = normalized.RootElement;
+        var rootTags = root.GetProperty("tags").EnumerateArray()
+            .Select(tag => tag.GetProperty("name").GetString()!)
+            .ToArray();
+        var operationTags = root.GetProperty("paths").GetProperty("/example")
+            .GetProperty("get").GetProperty("tags")
+            .EnumerateArray().Select(tag => tag.GetString()!).ToArray();
+
+        Assert.Equal(["Billing", "Repertoire"], rootTags);
+        Assert.Equal(["Repertoire", "Billing"], operationTags);
+    }
+
+    [Fact]
     public async Task Development_openapi_document_matches_reviewed_baseline()
     {
         using var client = await CreateAuthenticatedClientAsync();
@@ -119,7 +144,16 @@ public sealed class OpenApiBaselineTests : IClassFixture<SonivoApiFactory>
     private static string Normalize(string json)
     {
         var node = JsonNode.Parse(json) ?? throw new InvalidDataException("OpenAPI response was empty.");
-        return Canonicalize(node).ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n";
+        var canonical = Canonicalize(node);
+        if (canonical is JsonObject root && root["tags"] is JsonArray rootTags)
+        {
+            root["tags"] = new JsonArray(rootTags
+                .OrderBy(tag => tag?["name"]?.GetValue<string>(), StringComparer.Ordinal)
+                .Select(tag => tag?.DeepClone())
+                .ToArray());
+        }
+
+        return canonical.ToJsonString(new JsonSerializerOptions { WriteIndented = true }) + "\n";
     }
 
     private static JsonNode Canonicalize(JsonNode node)

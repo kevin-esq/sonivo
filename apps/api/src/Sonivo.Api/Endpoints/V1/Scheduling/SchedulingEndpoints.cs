@@ -3,6 +3,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Routing;
 using Sonivo.Application.Tenancy;
 using Sonivo.Infrastructure.Identity;
 
@@ -10,10 +11,9 @@ using Sonivo.Infrastructure.Identity;
 namespace Sonivo.Api.Endpoints.V1.Scheduling;
 internal static class SchedulingEndpoints
 {
-    internal static void MapSchedulingEndpoints(this WebApplication endpoints)
+    internal static void MapSchedulingEndpoints(this RouteGroupBuilder v1)
     {
         // ADR-0053: upcoming events across the caller's groups (Inicio dashboard).
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/activity/upcoming", async (
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,

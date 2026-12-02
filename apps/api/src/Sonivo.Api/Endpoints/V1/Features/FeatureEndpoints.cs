@@ -1,14 +1,14 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 
 namespace Sonivo.Api.Endpoints.V1.Features;
 
 internal static class FeatureEndpoints
 {
-    public static void MapFeatureEndpoints(this WebApplication endpoints)
+    public static void MapFeatureEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/features", (IConfiguration configuration) => Results.Ok(new
         {
             lrc = configuration.GetValue("Features:Lrc", false),

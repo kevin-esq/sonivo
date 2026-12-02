@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Mvc;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Tasks;
@@ -12,10 +13,9 @@ using Sonivo.Infrastructure.Identity;
 namespace Sonivo.Api.Endpoints.V1.Tasks;
 internal static class TaskEndpoints
 {
-    internal static void MapTaskEndpoints(this WebApplication endpoints)
+    internal static void MapTaskEndpoints(this RouteGroupBuilder v1)
     {
         // ADR-0055 W-G: group tasks (Manager/Owner write, Member read, non-member 404).
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/groups/{groupId:guid}/tasks", async (
             Guid groupId,
             ClaimsPrincipal principal,

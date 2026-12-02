@@ -59,6 +59,8 @@ public class EventApiTests : IClassFixture<SonivoApiFactory>
         Assert.Equal("scheduled", created.Status);
         Assert.Equal(1, created.Version);
         Assert.Empty(created.Items);
+        var location = Assert.IsType<Uri>(create.Headers.Location);
+        Assert.Equal($"/api/v1/groups/{groupId}/events/{created.Id}", location.OriginalString);
 
         var memberClient = await CreateAuthenticatedClientAsync("event-m@example.com");
         var list = await memberClient.GetFromJsonAsync<List<EventListResponse>>(
@@ -67,7 +69,7 @@ public class EventApiTests : IClassFixture<SonivoApiFactory>
         Assert.NotNull(list);
         Assert.Contains(list, e => e.Id == created.Id && e.Title == "Friday rehearsal");
 
-        var get = await memberClient.GetAsync($"/api/groups/{groupId}/events/{created.Id}");
+        var get = await memberClient.GetAsync(location);
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
         var detail = await get.Content.ReadFromJsonAsync<EventDetailResponse>(JsonOptions);
         Assert.NotNull(detail);

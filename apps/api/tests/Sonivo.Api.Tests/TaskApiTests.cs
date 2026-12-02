@@ -44,6 +44,10 @@ public class TaskApiTests : IClassFixture<SonivoApiFactory>
         var task = await create.Content.ReadFromJsonAsync<TaskResponse>();
         Assert.NotNull(task);
         Assert.Equal("open", task.Status);
+        var location = Assert.IsType<Uri>(create.Headers.Location);
+        Assert.Equal($"/api/v1/groups/{groupId}/tasks/{task.Id}", location.OriginalString);
+        // The response path remains a compatibility value; no individual task GET exists.
+        Assert.Equal(HttpStatusCode.MethodNotAllowed, (await ownerClient.GetAsync(location)).StatusCode);
 
         var createdActivity = await ownerClient.GetFromJsonAsync<AuditPage>(
             $"/api/groups/{groupId}/audit?action=task_created&actorUserId={ownerId}&take=10");

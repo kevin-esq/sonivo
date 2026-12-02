@@ -50,12 +50,14 @@ public class SongApiTests : IClassFixture<SonivoApiFactory>
         Assert.Equal("Folk rock", created.Genre);
         Assert.Equal(1, created.Version);
         Assert.Equal(0, created.ArrangementCount);
+        var location = Assert.IsType<Uri>(create.Headers.Location);
+        Assert.Equal($"/api/v1/groups/{group.Id}/songs/{created.Id}", location.OriginalString);
 
         var list = await client.GetFromJsonAsync<List<SongListResponse>>($"/api/groups/{group.Id}/songs");
         Assert.NotNull(list);
         Assert.Contains(list, s => s.Id == created.Id);
 
-        var get = await client.GetAsync($"/api/groups/{group.Id}/songs/{created.Id}");
+        var get = await client.GetAsync(location);
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
         var detail = await get.Content.ReadFromJsonAsync<SongDetailResponse>();
         Assert.NotNull(detail);

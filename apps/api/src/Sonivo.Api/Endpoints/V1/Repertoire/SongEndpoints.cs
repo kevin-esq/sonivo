@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Repertoire;
@@ -14,9 +15,8 @@ using Sonivo.Infrastructure.Identity;
 namespace Sonivo.Api.Endpoints.V1.Repertoire;
 
 internal static class SongEndpoints
-{    internal static void MapSongTagEndpoints(this WebApplication endpoints)
+{    internal static void MapSongTagEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/groups/{groupId:guid}/song-tags", async (
             Guid groupId, ClaimsPrincipal principal, UserManager<ApplicationUser> users,
             GetGroupSongTagsHandler handler, CancellationToken cancellationToken) =>
@@ -44,9 +44,8 @@ internal static class SongEndpoints
         .RequireAuthorization();
     }
 
-    internal static void MapSongEndpoints(this WebApplication endpoints)
+    internal static void MapSongEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/groups/{groupId:guid}/songs", async (
             Guid groupId,
             ClaimsPrincipal principal,
@@ -128,6 +127,7 @@ internal static class SongEndpoints
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
             CreateSongHandler handler,
+            LinkGenerator linkGenerator,
             CancellationToken cancellationToken) =>
         {
             var userId = await ApiEndpointHelpers.RequireUserIdAsync(principal, users);
@@ -150,7 +150,8 @@ internal static class SongEndpoints
                     request.ReleaseYear),
                 cancellationToken);
 
-            return Results.Created($"/api/v1/groups/{groupId}/songs/{created.Id}", ApiEndpointHelpers.ToSongDetailResponse(created));
+            var location = linkGenerator.GetPathByName("GetSong", new { groupId, songId = created.Id });
+            return Results.Created(location, ApiEndpointHelpers.ToSongDetailResponse(created));
         })
         .WithName("CreateSong")
         .RequireAuthorization();
@@ -337,6 +338,7 @@ internal static class SongEndpoints
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
             CreateArrangementHandler handler,
+            LinkGenerator linkGenerator,
             CancellationToken cancellationToken) =>
         {
             var userId = await ApiEndpointHelpers.RequireUserIdAsync(principal, users);
@@ -360,9 +362,10 @@ internal static class SongEndpoints
                     request.HarmonyJson),
                 cancellationToken);
 
-            return Results.Created(
-                $"/api/v1/groups/{groupId}/arrangements/{created.Id}",
-                ApiEndpointHelpers.ToArrangementDetailResponse(created));
+            var location = linkGenerator.GetPathByName(
+                "GetArrangement",
+                new { groupId, arrangementId = created.Id });
+            return Results.Created(location, ApiEndpointHelpers.ToArrangementDetailResponse(created));
         })
         .WithName("CreateArrangement")
         .RequireAuthorization();
@@ -427,9 +430,8 @@ internal static class SongEndpoints
         // ---------- .lrc import / export (ADR-0050). Flag: Features:Lrc (default off). ----------
     }
 
-    internal static void MapArrangementLyricsEndpoints(this WebApplication endpoints)
+    internal static void MapArrangementLyricsEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapPost("/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/import-lrc", async (
             Guid groupId,
             Guid arrangementId,
@@ -562,9 +564,8 @@ internal static class SongEndpoints
         // Anonymous feature flags: lets the SPA hide unfinished surfaces instead of guessing.
     }
 
-    internal static void MapArrangementDeleteEndpoint(this WebApplication endpoints)
+    internal static void MapArrangementDeleteEndpoint(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapDelete("/groups/{groupId:guid}/arrangements/{arrangementId:guid}", async (
             Guid groupId,
             Guid arrangementId,

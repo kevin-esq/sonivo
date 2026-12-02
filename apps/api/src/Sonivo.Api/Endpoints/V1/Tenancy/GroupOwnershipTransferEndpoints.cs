@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Routing;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Tenancy;
 
@@ -8,9 +9,8 @@ internal static class GroupOwnershipTransferEndpoints
 {
     private sealed record RequestDto(Guid TargetUserId);
 
-    public static void MapGroupOwnershipTransferEndpoints(this WebApplication app)
+    public static void MapGroupOwnershipTransferEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = app.MapGroup("/api/v1");
         var routes = v1.MapGroup("/groups/{groupId:guid}/ownership-transfer")
             .RequireAuthorization().WithTags("Group ownership");
 

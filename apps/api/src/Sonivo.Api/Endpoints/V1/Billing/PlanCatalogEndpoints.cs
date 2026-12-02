@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Routing;
 using Sonivo.Application.Billing;
 using Sonivo.Infrastructure.Identity;
 
@@ -9,9 +10,8 @@ namespace Sonivo.Api.Endpoints.V1.Billing;
 
 internal static class PlanCatalogEndpoints
 {
-    public static void MapPlanCatalogAndUsageEndpoints(this WebApplication endpoints)
+    public static void MapPlanCatalogAndUsageEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/plans", (GetPlanCatalogHandler handler) =>
                 Results.Ok(ApiEndpointHelpers.ToPlanCatalogResponse(handler.Handle())))
             .WithName("GetPlanCatalog")

@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Identity;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Tenancy;
@@ -24,9 +25,8 @@ public static class SessionHandoffEndpoints
     /// <summary>The reserved subdomain of the product host (ADR-0069 host map).</summary>
     private const string AppSubdomain = "app";
 
-    public static IEndpointRouteBuilder MapSessionHandoffEndpoints(this IEndpointRouteBuilder app)
+    public static RouteGroupBuilder MapSessionHandoffEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = app.MapGroup("/api/v1");
         v1.MapPost("/session/handoff/start", StartAsync)
             .WithName("SessionHandoffStart")
             .RequireAuthorization()
@@ -37,7 +37,7 @@ public static class SessionHandoffEndpoints
             .AllowAnonymous()
             .RequireRateLimiting("session-handoff");
 
-        return app;
+        return v1;
     }
 
     private static async Task<IResult> StartAsync(

@@ -46,6 +46,9 @@ public class SetlistApiTests : IClassFixture<SonivoApiFactory>
         Assert.Equal("Sunday", created.Name);
         Assert.Equal(1, created.Version);
         Assert.Empty(created.Items);
+        var location = Assert.IsType<Uri>(create.Headers.Location);
+        Assert.Equal($"/api/v1/groups/{group.Id}/setlists/{created.Id}", location.OriginalString);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync(location)).StatusCode);
 
         var replace = await client.PutAsJsonAsync(
             $"/api/groups/{group.Id}/setlists/{created.Id}/items",

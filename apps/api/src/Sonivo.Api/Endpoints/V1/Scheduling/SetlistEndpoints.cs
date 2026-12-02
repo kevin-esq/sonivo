@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Routing;
 using Sonivo.Application.Scheduling;
 using Sonivo.Infrastructure.Identity;
 
@@ -9,9 +10,8 @@ using Sonivo.Infrastructure.Identity;
 namespace Sonivo.Api.Endpoints.V1.Scheduling;
 internal static class SetlistEndpoints
 {
-    internal static void MapSetlistEndpoints(this WebApplication endpoints)
+    internal static void MapSetlistEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/groups/{groupId:guid}/setlists", async (
             Guid groupId,
             ClaimsPrincipal principal,
@@ -37,6 +37,7 @@ internal static class SetlistEndpoints
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
             CreateSetlistHandler handler,
+            LinkGenerator linkGenerator,
             CancellationToken cancellationToken) =>
         {
             var userId = await ApiEndpointHelpers.RequireUserIdAsync(principal, users);
@@ -49,7 +50,8 @@ internal static class SetlistEndpoints
                 new CreateSetlistCommand(userId.Value, groupId, request.Name ?? string.Empty),
                 cancellationToken);
 
-            return Results.Created($"/api/v1/groups/{groupId}/setlists/{created.Id}", ApiEndpointHelpers.ToSetlistDetailResponse(created));
+            var location = linkGenerator.GetPathByName("GetSetlist", new { groupId, setlistId = created.Id });
+            return Results.Created(location, ApiEndpointHelpers.ToSetlistDetailResponse(created));
         })
         .WithName("CreateSetlist")
         .RequireAuthorization();

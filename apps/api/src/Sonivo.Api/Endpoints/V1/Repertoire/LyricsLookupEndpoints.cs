@@ -4,6 +4,8 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Configuration;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Repertoire;
 using Sonivo.Infrastructure.Identity;
@@ -13,14 +15,13 @@ namespace Sonivo.Api.Endpoints.V1.Repertoire;
 /// <summary>Explicit, review-only lookup against a fixed public lyrics provider.</summary>
 public static class LyricsLookupEndpoints
 {
-    public static void MapLyricsLookup(this WebApplication app)
+    public static void MapLyricsLookup(this RouteGroupBuilder v1, IConfiguration configuration)
     {
-        var v1 = app.MapGroup("/api/v1");
         v1.MapGet("/groups/{groupId:guid}/arrangements/{arrangementId:guid}/lyrics/export.{format}", async (
             Guid groupId, Guid arrangementId, string format, ClaimsPrincipal principal, UserManager<ApplicationUser> users,
             GetArrangementHandler arrangements, CancellationToken cancellationToken) =>
         {
-            if (!app.Configuration.GetValue("Features:Lrc", false) || format is not ("ttml" or "cho")) return Results.NotFound();
+            if (!configuration.GetValue("Features:Lrc", false) || format is not ("ttml" or "cho")) return Results.NotFound();
             var user = await users.GetUserAsync(principal);
             if (user is null) return Results.Unauthorized();
             var arrangement = await arrangements.HandleAsync(user.Id, groupId, arrangementId, cancellationToken);
@@ -36,7 +37,7 @@ public static class LyricsLookupEndpoints
             IHttpClientFactory clients, ILoggerFactory loggerFactory, CancellationToken cancellationToken) =>
         {
             var logger = loggerFactory.CreateLogger("LyricsLookup");
-            if (!app.Configuration.GetValue("Features:Lrc", false)) return Results.NotFound();
+            if (!configuration.GetValue("Features:Lrc", false)) return Results.NotFound();
             var user = await users.GetUserAsync(principal);
             if (user is null) return Results.Unauthorized();
             await arrangements.HandleAsync(user.Id, groupId, arrangementId, cancellationToken);

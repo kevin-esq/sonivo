@@ -46,6 +46,11 @@ public class DigitizeApiTests : IClassFixture<SonivoApiFactory>
         var started = await start.Content.ReadFromJsonAsync<JobStartedResponse>();
         Assert.NotNull(started);
         Assert.Equal("queued", started.Status);
+        var location = Assert.IsType<Uri>(start.Headers.Location);
+        Assert.Equal(
+            $"/api/v1/groups/{group.Id}/arrangements/{arr.Id}/digitize/{started.JobId}",
+            location.OriginalString);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync(location)).StatusCode);
 
         var job = await PollUntilTerminalAsync(
             client, $"/api/groups/{group.Id}/arrangements/{arr.Id}/digitize/{started.JobId}");

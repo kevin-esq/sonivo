@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Scheduling;
 using Sonivo.Application.Tenancy;
@@ -13,9 +14,8 @@ using Sonivo.Infrastructure.Identity;
 namespace Sonivo.Api.Endpoints.V1.Scheduling;
 internal static class EventEndpoints
 {
-    internal static void MapEventEndpoints(this WebApplication endpoints)
+    internal static void MapEventEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/groups/{groupId:guid}/events", async (
             Guid groupId,
             ClaimsPrincipal principal,
@@ -41,6 +41,7 @@ internal static class EventEndpoints
             ClaimsPrincipal principal,
             UserManager<ApplicationUser> users,
             CreateEventHandler handler,
+            LinkGenerator linkGenerator,
             CancellationToken cancellationToken) =>
         {
             var userId = await ApiEndpointHelpers.RequireUserIdAsync(principal, users);
@@ -58,7 +59,8 @@ internal static class EventEndpoints
                     request.StartsAt),
                 cancellationToken);
 
-            return Results.Created($"/api/v1/groups/{groupId}/events/{created.Id}", ApiEndpointHelpers.ToEventDetailResponse(created));
+            var location = linkGenerator.GetPathByName("GetEvent", new { groupId, eventId = created.Id });
+            return Results.Created(location, ApiEndpointHelpers.ToEventDetailResponse(created));
         })
         .WithName("CreateEvent")
         .RequireAuthorization();
