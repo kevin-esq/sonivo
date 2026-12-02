@@ -644,10 +644,11 @@ app.Use(async (context, next) =>
 // Cross-subdomain session handoff endpoints. Mapped after the global CSRF
 // middleware (above) so the redeem POST is validated like every other unsafe
 // method — no .DisableAntiforgery() exemption.
-app.MapSessionHandoffEndpoints();
-app.MapBillingEndpoints();
+var v1 = app.MapGroup("/api/v1");
+v1.MapSessionHandoffEndpoints();
+v1.MapBillingEndpoints(app.Configuration);
 app.MapBillingAdministrationEndpoints();
-app.MapGroupOwnershipTransferEndpoints();
+v1.MapGroupOwnershipTransferEndpoints();
 
 // SECURITY-AUDIT-2026-10 (C8): cross-origin WebSocket handshakes are rejected.
 // SameSite=Lax cookies already block browser cross-site handshakes; this is
@@ -2022,7 +2023,7 @@ app.MapGet("/api/v1/groups", async (
 .WithName("ListMyGroups")
 .RequireAuthorization();
 
-app.MapSchedulingEndpoints();
+v1.MapSchedulingEndpoints();
 app.MapPost("/api/v1/groups", async (
     CreateGroupRequest request,
     ClaimsPrincipal principal,
@@ -2142,7 +2143,7 @@ app.MapGet("/api/v1/groups/{groupId:guid}", async (
 .WithName("GetGroup")
 .RequireAuthorization();
 
-app.MapSongTagEndpoints();
+v1.MapSongTagEndpoints();
 
 app.MapGet("/api/v1/groups/by-slug/{slug}", async (
     string slug,
@@ -2220,9 +2221,9 @@ app.MapGet("/api/v1/groups/{groupId:guid}/branding", async (
 
 // ---------- Plans / entitlements catalog (ADR-0071) ----------
 
-app.MapPlanCatalogAndUsageEndpoints();
+v1.MapPlanCatalogAndUsageEndpoints();
 
-ReportEndpoints.MapReportEndpoints(app);
+ReportEndpoints.MapReportEndpoints(v1);
 
 // Manual plan management (ADR-0073 placeholder; no payment gateway).
 app.MapPut("/api/v1/groups/{groupId:guid}/plan", async (
@@ -2892,9 +2893,9 @@ app.MapGet("/api/v1/groups/{groupId:guid}/members", async (
 .WithName("ListGroupMembers")
 .RequireAuthorization();
 
-app.MapPresenceEndpoints();
+v1.MapPresenceEndpoints();
 
-app.MapTaskEndpoints();
+v1.MapTaskEndpoints();
 // Phase 4.1: roster incl. people without an account behind Features:ManagedAccounts.
 app.MapGet("/api/v1/groups/{groupId:guid}/roster", async (
     Guid groupId,
@@ -4378,20 +4379,20 @@ app.MapPost("/api/v1/invitations/{token}/accept", async (
 .RequireAuthorization()
 .RequireRateLimiting("invite-accept");
 
-app.MapSongEndpoints();
+v1.MapSongEndpoints();
 
-app.MapLyricsLookup();
-app.MapChordProEndpoints();
-app.MapArrangementLyricsEndpoints();
+v1.MapLyricsLookup(app.Configuration);
+v1.MapChordProEndpoints();
+v1.MapArrangementLyricsEndpoints();
 
-FeatureEndpoints.MapFeatureEndpoints(app);
+FeatureEndpoints.MapFeatureEndpoints(v1);
 
-app.MapArrangementDeleteEndpoint();
+v1.MapArrangementDeleteEndpoint();
 
-app.MapResourceEndpoints();
+v1.MapResourceEndpoints();
 
-app.MapSetlistEndpoints();
-app.MapEventEndpoints();
+v1.MapSetlistEndpoints();
+v1.MapEventEndpoints();
 if (!app.Environment.IsDevelopment())
 {
     // SECURITY-AUDIT-2026-10 (B1): unknown /api paths must 404 as JSON, never
@@ -4409,7 +4410,7 @@ if (!app.Environment.IsDevelopment())
         .AllowAnonymous();
 }
 
-app.MapResourceGrantEndpoints();
+v1.MapResourceGrantEndpoints();
 
 if (mobileAuthenticationEnabled)
 {

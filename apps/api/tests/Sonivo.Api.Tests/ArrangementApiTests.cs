@@ -46,13 +46,15 @@ public class ArrangementApiTests : IClassFixture<SonivoApiFactory>
         Assert.Equal(song.Id, created.SongId);
         Assert.Equal(1, created.Version);
         Assert.Empty(created.Resources);
+        var location = Assert.IsType<Uri>(create.Headers.Location);
+        Assert.Equal($"/api/v1/groups/{group.Id}/arrangements/{created.Id}", location.OriginalString);
 
         var list = await client.GetFromJsonAsync<List<ArrangementListResponse>>(
             $"/api/groups/{group.Id}/songs/{song.Id}/arrangements");
         Assert.NotNull(list);
         Assert.Contains(list, a => a.Id == created.Id);
 
-        var get = await client.GetAsync($"/api/groups/{group.Id}/arrangements/{created.Id}");
+        var get = await client.GetAsync(location);
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
 
         var patch = await client.PatchAsJsonAsync(

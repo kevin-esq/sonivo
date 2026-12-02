@@ -59,6 +59,9 @@ public class FileResourceApiTests : IClassFixture<SonivoApiFactory>
         Assert.Equal("chart.txt", created.OriginalFileName);
         Assert.Equal("text/plain", created.ContentType);
         Assert.Equal(payload.Length, created.ByteSize);
+        var location = Assert.IsType<Uri>(create.Headers.Location);
+        Assert.Equal($"/api/v1/groups/{groupId}/arrangements/{arr.Id}/resources/{created.Id}", location.OriginalString);
+        Assert.Equal(HttpStatusCode.OK, (await ownerClient.GetAsync(location)).StatusCode);
 
         var memberClient = await CreateAuthenticatedClientAsync("file-member@example.com", "MemberF1!");
         var download = await memberClient.GetAsync($"{basePath}/{created.Id}/content");

@@ -51,14 +51,17 @@ public class LinkResourceApiTests : IClassFixture<SonivoApiFactory>
         Assert.NotNull(created);
         Assert.Equal("link", created.Kind);
         Assert.Equal("https://example.com/track", created.Url);
+        var location = Assert.IsType<Uri>(create.Headers.Location);
+        Assert.Equal(
+            $"/api/v1/groups/{arrangementId.GroupId}/arrangements/{arrangementId.Id}/resources/{created.Id}",
+            location.OriginalString);
 
         var list = await client.GetFromJsonAsync<List<ResourceResponse>>(
             $"/api/groups/{arrangementId.GroupId}/arrangements/{arrangementId.Id}/resources");
         Assert.NotNull(list);
         Assert.Single(list);
 
-        var get = await client.GetAsync(
-            $"/api/groups/{arrangementId.GroupId}/arrangements/{arrangementId.Id}/resources/{created.Id}");
+        var get = await client.GetAsync(location);
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
 
         var patch = await client.PatchAsJsonAsync(

@@ -1,5 +1,15 @@
 # NOW — current work and Git checkpoint
 
+## T-808 — shared v1 route group and relative `Location` links
+
+**Updated:** 2026-12-02. **Worktree:** `P:\repos\sonivo-t808`. **Branch:** `feature/t-808-shared-v1-group`. **Base:** `origin/develop` at `379ab082` (PR #403 merged).
+**Authorization:** Owner authorized T-808 implementation only. No commit, push, PR, or merge authorized.
+**Scope:** Share one native `/api/v1` route group across extracted modules, preserve each module's `Program.cs` registration position, and generate seven named-route `Location` paths while retaining exact relative values. Keep Tasks' literal because no individual GET route exists.
+**Implementation:** COMPLETE; awaiting review. **Human approval:** PENDING REVIEW. **Git checkpoint:** PENDING. **Remote:** NOT PUSHED. **CI:** NOT RUN.
+**Baseline:** `dotnet test apps/api/tests/Sonivo.Api.Tests/Sonivo.Api.Tests.csproj --logger 'console;verbosity=normal'` passed 356/356. `--no-restore` was not a valid run because project assets were absent; a normal restore then ran the suite.
+**Validation:** Baseline API suite passed 356/356. Characterization tests passed 11/11 against unchanged routes. After implementation, full API suite passed 360/360; solution build passed (10 projects, 0 errors, 3 NU1510 warnings); `git diff --check` passed. OpenAPI snapshot unchanged. The approved baseline comparer sorts only root-level `tags`; operation-level tag order remains significant. `graphify update .` was attempted and failed: `networkx.algorithms.community` has no attribute `louvain_communities`.
+**Next action:** Human review. Git checkpoint remains pending; no commit, push, PR, or merge has occurred.
+
 ## T-805 follow-up and T-809 — monorepo hygiene batch
 
 **Updated:** 2026-12-01. **Worktree:** `P:\repos\sonivo-api-structure`. **Branch:** `chore/monorepo-hygiene`. **Base:** `origin/develop` at `88541fc` (PR #402 merged).

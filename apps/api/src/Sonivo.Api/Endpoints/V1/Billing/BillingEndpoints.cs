@@ -1,4 +1,6 @@
 using System.Security.Claims;
+using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Configuration;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Billing;
 using Sonivo.Domain.Billing;
@@ -15,10 +17,9 @@ internal static class BillingEndpoints
     internal sealed record CancelRequest(string? OperationId, bool Cancel);
     internal sealed record ReferralRequest(string? Code);
 
-    public static void MapBillingEndpoints(this WebApplication app)
+    public static void MapBillingEndpoints(this RouteGroupBuilder v1, IConfiguration configuration)
     {
-        if (!string.Equals(app.Configuration["Payments:Provider"], "stripe", StringComparison.OrdinalIgnoreCase)) return;
-        var v1 = app.MapGroup("/api/v1");
+        if (!string.Equals(configuration["Payments:Provider"], "stripe", StringComparison.OrdinalIgnoreCase)) return;
         var routes = v1.MapGroup("/groups/{groupId:guid}/billing").RequireAuthorization().RequireRateLimiting("billing").WithTags("Billing");
         routes.MapGet("", (Guid groupId, ClaimsPrincipal principal, IBillingService service, CancellationToken ct)
             => service.GetAsync(UserId(principal), groupId, ct));

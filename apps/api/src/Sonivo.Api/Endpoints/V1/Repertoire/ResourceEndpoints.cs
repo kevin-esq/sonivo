@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Routing;
 using Sonivo.Application.Abstractions;
 using Sonivo.Application.Repertoire;
 using Sonivo.Application.Tenancy;
@@ -15,9 +16,8 @@ using Sonivo.Infrastructure.Identity;
 namespace Sonivo.Api.Endpoints.V1.Repertoire;
 
 internal static class ResourceEndpoints
-{    internal static void MapResourceEndpoints(this WebApplication endpoints)
+{    internal static void MapResourceEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         v1.MapGet("/groups/{groupId:guid}/arrangements/{arrangementId:guid}/resources", async (
             Guid groupId,
             Guid arrangementId,
@@ -65,6 +65,7 @@ internal static class ResourceEndpoints
             UserManager<ApplicationUser> users,
             CreateLinkResourceHandler linkHandler,
             CreateFileResourceHandler fileHandler,
+            LinkGenerator linkGenerator,
             CancellationToken cancellationToken) =>
         {
             var userId = await ApiEndpointHelpers.RequireUserIdAsync(principal, users);
@@ -110,9 +111,10 @@ internal static class ResourceEndpoints
                         stream),
                     cancellationToken);
 
-                return Results.Created(
-                    $"/api/v1/groups/{groupId}/arrangements/{arrangementId}/resources/{createdFile.Id}",
-                    ApiEndpointHelpers.ToResourceDetailResponse(createdFile));
+                var location = linkGenerator.GetPathByName(
+                    "GetResource",
+                    new { groupId, arrangementId, resourceId = createdFile.Id });
+                return Results.Created(location, ApiEndpointHelpers.ToResourceDetailResponse(createdFile));
             }
 
             var request = await httpRequest.ReadFromJsonAsync<CreateLinkResourceRequest>(cancellationToken: cancellationToken);
@@ -137,9 +139,10 @@ internal static class ResourceEndpoints
                     request.Url ?? string.Empty),
                 cancellationToken);
 
-            return Results.Created(
-                $"/api/v1/groups/{groupId}/arrangements/{arrangementId}/resources/{created.Id}",
-                ApiEndpointHelpers.ToResourceDetailResponse(created));
+            var linkLocation = linkGenerator.GetPathByName(
+                "GetResource",
+                new { groupId, arrangementId, resourceId = created.Id });
+            return Results.Created(linkLocation, ApiEndpointHelpers.ToResourceDetailResponse(created));
         })
         .WithName("CreateResource")
         .RequireAuthorization()
@@ -280,6 +283,7 @@ internal static class ResourceEndpoints
             UserManager<ApplicationUser> users,
             StartDigitizeJobHandler handler,
             DigitizeJobQueue queue,
+            LinkGenerator linkGenerator,
             CancellationToken cancellationToken) =>
         {
             var userId = await ApiEndpointHelpers.RequireUserIdAsync(principal, users);
@@ -303,9 +307,10 @@ internal static class ResourceEndpoints
                     title: "Service Unavailable");
             }
 
-            return Results.Accepted(
-                $"/api/v1/groups/{groupId}/arrangements/{arrangementId}/digitize/{jobId}",
-                new { jobId, status = started.Status });
+            var location = linkGenerator.GetPathByName(
+                "GetDigitizeJob",
+                new { groupId, arrangementId, jobId });
+            return Results.Accepted(location, new { jobId, status = started.Status });
         })
         .WithName("StartDigitize")
         .RequireAuthorization()
@@ -344,9 +349,8 @@ internal static class ResourceEndpoints
         .RequireAuthorization();
     }
 
-    internal static void MapResourceGrantEndpoints(this WebApplication endpoints)
+    internal static void MapResourceGrantEndpoints(this RouteGroupBuilder v1)
     {
-        var v1 = endpoints.MapGroup("/api/v1");
         // ---- ADR-0085: hierarchical repertoire access overrides ----
 
         v1.MapGet("/groups/{groupId:guid}/members/{targetUserId:guid}/resource-grants", async (
