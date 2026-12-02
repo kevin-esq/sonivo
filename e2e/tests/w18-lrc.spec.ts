@@ -14,7 +14,7 @@ import {
 } from './helpers'
 
 /**
- * Phase 4.2 (.lrc). Development appsettings enable Lrc by default.
+ * Phase 4.2 (.lrc). Base appsettings enable Lrc by default.
  * Start PostgreSQL and apply migrations first. From the repository root:
  * PowerShell, default-on run:
  *   $env:Auth__EnableTestHook='true'

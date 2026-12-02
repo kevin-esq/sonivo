@@ -37,31 +37,20 @@ test.describe('Practice extras: tuner + YouTube reference (T-FX-01–02)', () =>
     await expect(toggle).toHaveText('Abrir afinador')
     await expect(page.getByTestId('tuner-hint')).toContainText('HTTPS o localhost')
 
-    // Stub getUserMedia with a real (silent) MediaStream so the AudioWorklet
-    // / AnalyserNode capture path runs without hardware.
+    // Stub getUserMedia with a real (silent) MediaStream and select the
+    // AnalyserNode fallback. This browser test does not cover AudioWorklet.
     await page.addInitScript(() => {
-      const Ctor =
-        window.AudioContext ??
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
-      let silent: MediaStream | null = null
-      try {
-        const ctx = new Ctor!()
-        silent = ctx.createMediaStreamDestination().stream
-      } catch {
-        silent = new MediaStream()
-      }
-      const getUserMedia = async () => silent!
-      const devices = navigator.mediaDevices as unknown as {
-        getUserMedia?: () => Promise<MediaStream>
-      }
-      if (devices && typeof devices.getUserMedia === 'function') {
-        devices.getUserMedia = getUserMedia
-      } else {
-        Object.defineProperty(navigator, 'mediaDevices', {
-          value: { getUserMedia },
-          configurable: true,
-        })
-      }
+      const audioContextBase = Object.getPrototypeOf(AudioContext.prototype)
+      Object.defineProperty(audioContextBase, 'audioWorklet', {
+        value: undefined,
+        configurable: true,
+      })
+
+      const silent = new AudioContext().createMediaStreamDestination().stream
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: async () => silent,
+        configurable: true,
+      })
     })
     await page.reload()
 
