@@ -22,7 +22,7 @@
 | 6 | T-302, T-305, T-402, T-404, T-502, T-603 | Host, database and provider access; cost choices |
 | 7 | Release `develop` to `main`, triage Dependabot PRs | Yes |
 
-Proposed to close without work unless a need appears: T-701 and T-902 (desktop spikes), T-903 (depends on T-901).
+Proposed to close without work unless a need appears: T-701 and T-902 (desktop spikes), T-903 (depends on T-901), T-503 (no onboarding gap proven; Compose was not exercised from a fresh checkout).
 
 ## Decisions taken without the owner
 
@@ -32,6 +32,8 @@ Proposed to close without work unless a need appears: T-701 and T-902 (desktop s
 | `Microsoft.Bcl.Cryptography` (pulled in by OpenIddict) | Pin 10.0.16 as a direct reference, as the repo already does for `Pkcs` and `Xml`. No new package enters the graph | Waiting for an OpenIddict release leaves the build broken | Delete the pin |
 | npm advisories | Update only affected packages within their ranges | `npm audit fix --force` changes major versions | Revert `package-lock.json` |
 | Liveness route | Document the existing two probes | A third route changes the public contract for no new behavior | Not applicable |
+| SDK pinning (T-802) | `global.json` with `rollForward: latestFeature` | Central package management rewrites every project for no observed drift | Delete `global.json` |
+| Legacy bridge (T-602) | Keep until the static export is retired | Removing a path now would break old links on the export host | Not applicable |
 | 5 moderate npm advisories (`glob`, `minimatch` chain) | Left open | Fix requires breaking upgrades | Not applicable |
 
 ## Decisions pending for the owner
@@ -49,10 +51,19 @@ Proposed to close without work unless a need appears: T-701 and T-902 (desktop s
 - Registration now focuses the name field first.
 - One Spain-only verb form replaced in the Spanish locale.
 
-Not reviewed yet: song editor, practice player, setlists, events, tasks, members, roles, settings, billing, light theme.
+Screen audit (2026-12-31): 24 routes at 390 and 1280 px in light and dark, with one song, setlist and event; no horizontal overflow. Fixed after it: empty Membership page with a non-Stripe provider, overlapping home metric cards, a wrapped version name on phones, and low-contrast confirmation text.
+
+Open: dialogs, error states, long lists, Stripe billing, the lyric editor with content, the public marketing and identity pages; the phone nav strip cuts off its third chip; "Powered by Sonivo" stays in English in every locale (brand line, owner to decide).
 
 ## Verification (2026-12-30)
 
 - .NET: 994 of 994 tests pass on a fresh PostgreSQL 16.6. Two `RlsStartupVerificationTests` fail when the same database is reused for another run.
 - Playwright: 119 passed, 5 skipped, 5 failed in the full run; the 5 passed when rerun alone. Treat them as intermittent; cause not investigated. The run used the installed Chromium 1255, not the build matching Playwright 1.66.1, and preceded the last two CSS and hero fixes.
 - Static-export routing smoke test: not run.
+
+## Verification (2026-12-31)
+
+- .NET: 994 of 994 tests pass on a fresh PostgreSQL 16.6, before the local commits.
+- Web build and app unit tests pass.
+- Playwright: 124 passed, 5 skipped, 0 failed, with the fixes above. It used the installed Chromium 1255, not the build matching Playwright 1.66.1.
+- Static-export routing smoke test: passed.

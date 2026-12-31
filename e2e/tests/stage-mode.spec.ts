@@ -22,7 +22,7 @@ import {
  *   PowerShell: $env:Auth__EnableTestHook='true'; $env:Features__StageMode='false'
  *   Bash: export Auth__EnableTestHook=true Features__StageMode=false
  * Then run the same `dotnet run` command above.
- * Then, from `e2e/`, run `npx playwright test tests/w19-stage-mode.spec.ts`.
+ * Then, from `e2e/`, run `npx playwright test tests/stage-mode.spec.ts`.
  */
 test.describe('W19 stage mode', () => {
   test('owner opens stage mode, resizes type, controls scroll and exits with Escape', async ({

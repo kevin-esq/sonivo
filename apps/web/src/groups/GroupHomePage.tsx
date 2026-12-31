@@ -406,7 +406,7 @@ export function GroupHomePage() {
       ) : null}
 
       {/* Metrics (home only): live counts from the group usage endpoint. */}
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-testid="home-metrics">
+      <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4" data-testid="home-metrics">
         <GroupStat
           icon={Music2}
           label={t('songs.pageTitle')}

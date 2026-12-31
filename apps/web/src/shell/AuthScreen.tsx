@@ -226,7 +226,7 @@ function TwoFactorStep({
         >
           {t("auth.twoStepTitle")}
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-muted">
           {useRecovery
             ? t("auth.twoStepRecoveryHint")
             : t("auth.twoStepAppHint")}
@@ -269,7 +269,7 @@ function TwoFactorStep({
         </button>
         <button
           type="button"
-          className="text-sm font-medium text-slate-500 hover:underline"
+          className="text-sm font-medium text-muted hover:underline"
           onClick={onBack}
         >
           {t("auth.back")}
@@ -647,8 +647,8 @@ function AuthScreen({
                   >
                     {t("auth.confirmTitle")}
                   </h1>
-                  <p className="text-sm text-slate-600">{t("auth.confirmSent")}</p>
-                  <p className="text-sm text-slate-500">{t("auth.confirmHint")}</p>
+                  <p className="text-sm text-ink">{t("auth.confirmSent")}</p>
+                  <p className="text-sm text-muted">{t("auth.confirmHint")}</p>
                 </div>
                 <Link
                   className={cn(primaryButtonClass, "no-underline")}

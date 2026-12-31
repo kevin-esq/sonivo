@@ -25,7 +25,7 @@ import {
  *   PowerShell: $env:Auth__EnableTestHook='true'; $env:Features__Lrc='false'
  *   Bash: export Auth__EnableTestHook=true Features__Lrc=false
  * Then run the same `dotnet run` command above.
- * Then, from `e2e/`, run `npx playwright test tests/w18-lrc.spec.ts`.
+ * Then, from `e2e/`, run `npx playwright test tests/lrc.spec.ts`.
  */
 test.describe('W18 .lrc import, preview, offset, apply and export', () => {
   test('owner imports, previews, offsets, applies and exports', async ({ page, request }) => {

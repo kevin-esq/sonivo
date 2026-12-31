@@ -183,7 +183,8 @@ export function PlansPage({ navigationMode = 'legacy', embedded = false }: { nav
         </section>
       ) : null}
 
-      {!embedded ? <section aria-labelledby="plans-groups-heading" className="space-y-3">
+      {/* Embedded in Membership, Stripe accounts above replace this list; other providers have nothing else to show. */}
+      {!embedded || (provider && provider.provider !== 'stripe') ? <section aria-labelledby="plans-groups-heading" className="space-y-3">
         <div className="space-y-1">
           <h2 id="plans-groups-heading" className="flex items-center gap-2 text-xl font-semibold text-ink">
             <Users className="h-5 w-5 text-primary-ink" aria-hidden="true" />
