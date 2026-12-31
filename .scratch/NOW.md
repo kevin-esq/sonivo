@@ -1,5 +1,14 @@
 # NOW — current work and Git checkpoint
 
+## Consolidation and finishing batch
+
+**Updated:** 2026-12-30. **Worktree:** `P:\repos\sonivo` (the only one). **Branch:** `fix/dependency-advisories-2026-12` from `origin/develop` at `d28901ef`.
+**Authorization:** Owner approved consolidating worktrees with local commits, then finishing what is possible. Push, PR and merge are not authorized.
+**Scope:** Dependency advisories, T-801, T-804, T-702, T-304, T-301, T-403, and first frontend fixes. See `docs/04-delivery/FINISH-PLAN.md`.
+**Implementation:** IN PROGRESS. **Human approval:** APPROVED for the local commit (2026-12-31). **Git checkpoint:** COMMITTED. **Remote:** NOT PUSHED. **CI:** NOT RUN.
+**Local commits awaiting review:** `feature/t-810-core-auth-endpoints` (`34eb19e3`), `docs/t808-close-and-t810` (`ba06798d`).
+**Archive:** pre-consolidation patches and loose files are in `.scratch/worktree-archives/2026-12-30-consolidacion/` (not tracked).
+
 ## T-808 — shared v1 route group and relative `Location` links
 
 **Updated:** 2026-12-02. **Worktree:** `P:\repos\sonivo-t808`. **Branch:** `feature/t-808-shared-v1-group`. **Base:** `origin/develop` at `379ab082` (PR #403 merged).

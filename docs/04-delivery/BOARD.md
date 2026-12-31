@@ -18,14 +18,14 @@
 | [T-202](tickets/T-202-openapi-baseline.md) | 2 | Capture reproducible OpenAPI baseline | Merged (#388) | — | P1 · S · Low |
 | [T-203](tickets/T-203-openapi-drift-gate.md) | 2 | Add OpenAPI drift gate and client-generation decision | Merged (#394) | T-201, T-202 | P1 · M · Medium |
 | [T-204](tickets/T-204-mobile-version-contract.md) | 2 | Document native minimum-version and auth contract | Backlog | T-202 | P2 · S · Medium |
-| [T-301](tickets/T-301-health-semantics.md) | 3 | Define liveness/readiness semantics | Backlog | T-501 | P1 · S · Medium |
+| [T-301](tickets/T-301-health-semantics.md) | 3 | Define liveness/readiness semantics | Done locally, pending review | T-501 | P1 · S · Medium |
 | [T-302](tickets/T-302-http-resilience.md) | 3 | Apply bounded resilience to approved integrations | Backlog | T-501 | P1 · M · High |
 | [T-303](tickets/T-303-database-retry-rls.md) | 3 | Prove safe database retry boundaries under RLS | Merged (#387) | T-401 | P1 · M · High |
-| [T-304](tickets/T-304-worker-lifecycle.md) | 3 | Map worker durability and recycle behavior | Backlog | T-501 | P1 · M · High |
+| [T-304](tickets/T-304-worker-lifecycle.md) | 3 | Map worker durability and recycle behavior | Done locally, pending review | T-501 | P1 · M · High |
 | [T-305](tickets/T-305-delivery-observability.md) | 3 | Decide durable notifications and operational telemetry | Backlog | — | P2 · M · High |
 | [T-401](tickets/T-401-rls-pooler-tests.md) | 4 | Add transaction-pooler RLS regression coverage | Merged (#383) | — | P0 · M · High |
 | [T-402](tickets/T-402-migration-release-gate.md) | 4 | Add privileged migration release gate | Backlog | T-501 | P1 · M · High |
-| [T-403](tickets/T-403-environment-secret-map.md) | 4 | Document environment and secret ownership | Backlog | T-501 | P2 · S · Medium |
+| [T-403](tickets/T-403-environment-secret-map.md) | 4 | Document environment and secret ownership | Done locally, pending review | T-501 | P2 · S · Medium |
 | [T-404](tickets/T-404-neon-recovery-policy.md) | 4 | Set Neon branch, backup, and restore policy | Backlog | T-501 | P1 · M · High |
 | [T-501](tickets/T-501-api-host-decision.md) | 5 | Resolve API host and release topology | Merged (#388) — owner confirmed Hetzner | T-101 | P0 · S · High |
 | [T-502](tickets/T-502-host-capability-test.md) | 5 | Verify selected host before cutover | Backlog | T-501 | P1 · M · High |
@@ -34,11 +34,11 @@
 | [T-602](tickets/T-602-legacy-route-slice.md) | 6 | Migrate one legacy route slice | Backlog | T-601 | P2 · M · High |
 | [T-603](tickets/T-603-host-security-gates.md) | 6 | Verify cross-host routing and session security | Backlog | T-501 | P1 · M · High |
 | [T-701](tickets/T-701-player-reuse-spike.md) | 7 | Measure whether playback needs shared package | Backlog | — | P3 · S · Low |
-| [T-702](tickets/T-702-realtime-contract.md) | 7 | Specify SignalR events and compatibility | Backlog | T-501 | P2 · M · High |
-| [T-801](tickets/T-801-purge-ownership.md) | 8 | Move Group purge ownership out of Payments | Backlog | T-101 | P2 · S · Medium |
+| [T-702](tickets/T-702-realtime-contract.md) | 7 | Specify SignalR events and compatibility | Done locally, pending review | T-501 | P2 · M · High |
+| [T-801](tickets/T-801-purge-ownership.md) | 8 | Move Group purge ownership out of Payments | Done locally, pending review | T-101 | P2 · S · Medium |
 | [T-802](tickets/T-802-dotnet-pinning.md) | 8 | Evaluate SDK/package version centralization | Backlog | T-101 | P2 · S · Medium |
 | [T-803](tickets/T-803-e2e-names.md) | 8 | Rename E2E specs in one feature batch | Backlog | T-101 | P3 · S · Medium |
-| [T-804](tickets/T-804-architecture-rules.md) | 8 | Extend architecture tests for proven gaps | Backlog | T-101 | P2 · S · Medium |
+| [T-804](tickets/T-804-architecture-rules.md) | 8 | Extend architecture tests for proven gaps | Done locally, pending review | T-101 | P2 · S · Medium |
 | [T-805](tickets/T-805-monorepo-layout-consolidation.md) | 8 | Consolidate monorepo deployable and package layout | Merged (#396) | T-101 | P0 · L · High |
 | [T-806](tickets/T-806-api-v1-endpoint-layout.md) | 8 | Place API v1 endpoint modules under versioned feature folders | Merged (#397) | T-201, T-203, T-805 | P1 · M · Medium |
 | [T-807](tickets/T-807-api-v1-route-groups.md) | 8 | Group v1 endpoint routes and colocate versioned DTOs | Merged (#398) | T-806 | P1 · M · Medium |
