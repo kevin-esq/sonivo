@@ -1,4 +1,6 @@
 using System.Net;
+using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -69,6 +71,52 @@ public sealed class RouteResolutionTests : IClassFixture<SonivoApiFactory>
     }
 
     [Fact]
+    public async Task Core_auth_routes_resolve_to_their_named_endpoints()
+    {
+        using var factory = CreateRouteFactory("Development");
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        using var csrfResponse = await client.GetAsync("/api/v1/auth/csrf");
+        var csrfBody = await csrfResponse.Content.ReadAsStringAsync();
+        Assert.True(csrfResponse.IsSuccessStatusCode, $"CSRF bootstrap returned {(int)csrfResponse.StatusCode}: {csrfBody}");
+        using var csrfDocument = JsonDocument.Parse(csrfBody);
+        client.DefaultRequestHeaders.Add(
+            "X-CSRF-TOKEN",
+            csrfDocument.RootElement.GetProperty("token").GetString()!);
+
+        await AssertSelectedAsync(
+            client,
+            "/api/v1/auth/login",
+            "Login",
+            "/api/v1/auth/login",
+            HttpMethod.Post,
+            "{}");
+        await AssertSelectedAsync(
+            client,
+            "/api/v1/auth/login/handle/route-fixture",
+            "HandleLogin",
+            "/api/v1/auth/login/handle/{slug}",
+            HttpMethod.Post,
+            "{}");
+        await AssertSelectedAsync(
+            client,
+            "/api/v1/auth/me",
+            "GetCurrentUser",
+            "/api/v1/auth/me");
+        await AssertSelectedAsync(
+            client,
+            "/api/v1/auth/sessions/route-fixture/revoke",
+            "RevokeIdentitySession",
+            "/api/v1/auth/sessions/{sessionKey}/revoke",
+            HttpMethod.Post,
+            "{}");
+        await AssertSelectedAsync(
+            client,
+            "/api/v1/auth/export",
+            "ExportOwnData",
+            "/api/v1/auth/export");
+    }
+
+    [Fact]
     public void Route_data_source_has_no_duplicate_effective_templates_per_method()
     {
         using var factory = CreateRouteFactory();
@@ -91,10 +139,10 @@ public sealed class RouteResolutionTests : IClassFixture<SonivoApiFactory>
         Assert.True(duplicates.Length == 0, "Duplicate effective route templates found:\n" + string.Join("\n", duplicates));
     }
 
-    private WebApplicationFactory<Program> CreateRouteFactory()
+    private WebApplicationFactory<Program> CreateRouteFactory(string environmentName = "Staging")
         => _factory.WithWebHostBuilder(builder =>
         {
-            builder.UseEnvironment("Staging");
+            builder.UseEnvironment(environmentName);
             builder.ConfigureTestServices(services => services.AddSingleton<IStartupFilter, EndpointCaptureStartupFilter>());
         });
 
@@ -102,9 +150,17 @@ public sealed class RouteResolutionTests : IClassFixture<SonivoApiFactory>
         HttpClient client,
         string path,
         string? expectedName,
-        string expectedPattern)
+        string expectedPattern,
+        HttpMethod? method = null,
+        string? jsonBody = null)
     {
-        using var response = await client.GetAsync(path);
+        using var request = new HttpRequestMessage(method ?? HttpMethod.Get, path);
+        if (jsonBody is not null)
+        {
+            request.Content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+        }
+
+        using var response = await client.SendAsync(request);
         var actualName = response.Headers.GetValues("X-Test-Endpoint-Name").Single();
         var actualPattern = response.Headers.GetValues("X-Test-Route-Pattern").Single();
 
