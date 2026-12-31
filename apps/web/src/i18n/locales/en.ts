@@ -1185,7 +1185,7 @@ export const en: Record<I18nKey, string> = {
   "auth.dividerWith": "or continue with",
   "auth.identifierLabel": "Email or username",
   "auth.identifierHint": "Members without an email: user@group.",
-  "auth.securityNote": "End-to-end encryption and optional two-step verification.",
+  "auth.securityNote": "Encrypted connection and optional two-step verification.",
   "auth.orWord": "or",
   "auth.googleButton": "Continue with Google",
   "auth.unverifiedHint":

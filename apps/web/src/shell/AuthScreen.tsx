@@ -690,6 +690,7 @@ function AuthScreen({
                     value={displayName}
                     onChange={(event) => setDisplayName(event.target.value)}
                     autoComplete="nickname"
+                    autoFocus
                     maxLength={80}
                     disabled={pending}
                   />
@@ -718,7 +719,7 @@ function AuthScreen({
                   }
                   error={errors.email}
                   hint={mode === "login" ? t("auth.identifierHint") : undefined}
-                  autoFocus
+                  autoFocus={mode === "login"}
                   disabled={pending}
                   leading={
                     mode === "login" ? (

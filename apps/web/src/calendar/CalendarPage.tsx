@@ -333,7 +333,7 @@ export function CalendarPage({ navigate }: { navigate: (to: string) => void }) {
         </div>
       ) : null}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 2xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-4">
           {view === "month" ? (
             <>

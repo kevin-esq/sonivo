@@ -293,7 +293,7 @@ export function GroupCalendarPage() {
 
       <GroupErrorState message={error} />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 2xl:grid-cols-[minmax(0,1fr)_24rem]">
         <div className="space-y-4">
           {events === null ? (
             <GroupListSkeleton rows={4} label={t("calendar.loading")} />
