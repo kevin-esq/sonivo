@@ -114,7 +114,8 @@ public class SongApiTests : IClassFixture<SonivoApiFactory>
             originKind = "original",
             tags = new[] { "evening" }
         });
-        Assert.Equal(HttpStatusCode.Created, firstResponse.StatusCode);
+        Assert.True(firstResponse.StatusCode == HttpStatusCode.Created,
+            $"Song creation failed: {await firstResponse.Content.ReadAsStringAsync()}");
         Assert.Equal(HttpStatusCode.Created, secondResponse.StatusCode);
         var first = await firstResponse.Content.ReadFromJsonAsync<SongDetailResponse>();
         var second = await secondResponse.Content.ReadFromJsonAsync<SongDetailResponse>();
