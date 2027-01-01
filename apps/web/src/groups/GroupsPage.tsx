@@ -1203,7 +1203,7 @@ export function GroupsPage({
       aria-busy={loading}
     >
       {/* Header with the main actions (replaces the fixed form below) */}
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
             <h1
@@ -1226,7 +1226,7 @@ export function GroupsPage({
             <AppLink mode={navigationMode} to={routes.accountMembership} className="font-semibold text-primary-ink no-underline hover:underline">{t('billing.explorePlans')}</AppLink>
           </div> : null}
         </div>
-        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:shrink-0 sm:flex-row sm:flex-wrap sm:items-center">
           <Button type="button" variant="outline" className="w-full justify-center sm:w-auto" onClick={() => void openLifecycle()}>
             <Archive className="h-4 w-4" aria-hidden="true" />
             {t('groups.lifecycle')}

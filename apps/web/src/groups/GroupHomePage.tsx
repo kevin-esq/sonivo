@@ -52,7 +52,7 @@ import {
 import { useGroupUsage } from './useGroupUsage'
 import { useBrandPreview } from '../shell/brandPreview'
 import { useGroupShell } from '../shell/GroupShellContext'
-import { groupCoverStyle } from '../shell/groupAccent'
+import { groupCoverStyle, isNoneCover } from '../shell/groupAccent'
 
 type HomeDialog = 'song' | 'setlist' | 'event' | 'task' | 'resource'
 
@@ -276,7 +276,10 @@ export function GroupHomePage() {
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }
-      : groupCoverStyle(activeCover, activeBrandPreview?.editor.accentHex || activeSavedBrand?.accentHex || '#8366f1')
+      // The "no cover" wash is light in the light theme, but the hero text is white: keep the CSS gradient.
+      : isNoneCover(activeCover)
+        ? undefined
+        : groupCoverStyle(activeCover, activeBrandPreview?.editor.accentHex || activeSavedBrand?.accentHex || '#8366f1')
     : undefined
   const heroTitle = activeBrandPreview?.displayName.trim() || activeBrandPreview?.groupName || activeSavedBrand?.displayName || group.name
   const heroTagline = activeBrandPreview
@@ -403,7 +406,7 @@ export function GroupHomePage() {
       ) : null}
 
       {/* Metrics (home only): live counts from the group usage endpoint. */}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="home-metrics">
+      <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4" data-testid="home-metrics">
         <GroupStat
           icon={Music2}
           label={t('songs.pageTitle')}

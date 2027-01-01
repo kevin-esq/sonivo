@@ -1174,7 +1174,7 @@ export const pt: Record<I18nKey, string> = {
   "auth.dividerWith": "ou continue com",
   "auth.identifierLabel": "E-mail ou usuário",
   "auth.identifierHint": "Membros sem e-mail: usuario@grupo.",
-  "auth.securityNote": "Criptografia de ponta a ponta e verificação em duas etapas opcional.",
+  "auth.securityNote": "Conexão criptografada e verificação em duas etapas opcional.",
   "auth.orWord": "ou",
   "auth.googleButton": "Continuar com o Google",
   "auth.unverifiedHint": "Sua conta ainda não foi verificada — verifique sua caixa de entrada ou reenvie o e-mail",

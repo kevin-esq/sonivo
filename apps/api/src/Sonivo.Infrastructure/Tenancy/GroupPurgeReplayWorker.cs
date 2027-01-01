@@ -2,8 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Sonivo.Application.Abstractions;
+using Sonivo.Infrastructure.Payments;
 
-namespace Sonivo.Infrastructure.Payments;
+namespace Sonivo.Infrastructure.Tenancy;
 
 public sealed class GroupPurgeReplayWorker(
     IServiceScopeFactory scopes,

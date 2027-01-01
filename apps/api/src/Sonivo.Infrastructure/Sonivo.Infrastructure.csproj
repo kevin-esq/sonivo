@@ -3,6 +3,8 @@
   <ItemGroup>
     <!-- SCA gate: pin patched transitive crypto packages (GHSA-* on 10.0.x). -->
     <PackageReference Include="Stripe.net" Version="53.1.0" />
+    <!-- Pin the transitive version from OpenIddict: 10.0.2 has GHSA-jhxf-6qff-p2jg. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.13" />
 
@@ -13,14 +15,14 @@
   <ItemGroup>
     <!-- SECURITY-AUDIT-2026-09 M4: 9.0.18+ pulls System.Security.Cryptography.Xml >= 9.0.18,
          clearing all 8 High advisories (CVE-2026-26171/33116/47304 et al., GHSA-37gx/w3x6/cvvh/g8r8/23rf/8q5v/mmjf/6588). -->
-    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="10.0.12" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.12" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.12" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.16" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
     <PackageReference Include="OpenIddict.EntityFrameworkCore" Version="7.7.2" />
     <!-- ADR-0035 ACCEPTED: S3-compatible R2 backend (pinned v3 per the documented R2 dotnet example). -->

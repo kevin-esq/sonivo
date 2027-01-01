@@ -521,3 +521,28 @@ undesirable. The sender stays `Sonivo <notificaciones@sonivo.lat>` (never
 Secrets live in the VPS `.env` (never committed), Vercel environment, and
 provider consoles (Neon, R2, email, Google). Use Infisical or the provider's
 secret store for anything shared. Never paste secrets into tickets, docs or chat.
+
+## Health probes (T-301)
+
+| Route | Meaning | Use it for |
+|---|---|---|
+| `GET /api/health` | Process is up; no dependency is checked | Liveness and restart decisions (Render `healthCheckPath`, CI startup wait) |
+| `GET /api/health/ready` | The database accepts a connection; returns 503 otherwise | Load-balancer routing and post-deploy checks |
+
+Do not point a restart probe at `/ready`: a database outage would then restart healthy processes. No separate `/health/live` route is needed.
+
+## Configuration and secret ownership (T-403)
+
+Names only. Values never belong in Git. `__` replaces `:` in environment variables. The repository owner owns every production secret.
+
+| Keys | Secret | Where set |
+|---|---|---|
+| `ConnectionStrings:Default` | Yes | Host environment; runtime (restricted) database role |
+| `SONIVO_MIGRATION_CONNECTION` | Yes | Migration step only; privileged role. Never on the running API |
+| `Authentication:Google:ClientId`, `ClientSecret` | Secret only for the latter | Host environment |
+| `Email:Transport`, `Email:From`, `Email:Smtp:*`, `Email:Endpoint`, `Email:ApiKey` | Password and API key | Host environment |
+| `R2:*` | Access key and secret | Host environment, one bucket token per environment |
+| `Payments:Provider`, `Payments:Stripe:*`, `Payments:WebhookSecret` | API key and webhook secrets | Host environment |
+| `AdminApi:Enabled`, `AdminApi:Keys`, `AdminApi:DatabaseIsolationReady` | Keys | Host environment |
+| `PublicOrigin`, `Passkeys:*`, `Security:AllowedHubOrigins`, `ForwardedHeaders:*` | No | `render.yaml` or host environment |
+| `API_ORIGIN`, `NEXT_PUBLIC_ROOT_DOMAIN`, `NEXT_PUBLIC_APP_HOST` | No | Web host environment; `NEXT_PUBLIC_*` is visible to browsers |

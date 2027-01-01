@@ -51,7 +51,8 @@
     transition: color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
   }
 
-  :where(button.sonivo-choice-trigger[aria-pressed="true"]) {
+  /* Same specificity as the base rule, so source order applies the selected colour. */
+  .sonivo-choice-trigger:where(button[aria-pressed="true"]) {
     background-color: var(--color-primary-strong);
     color: var(--color-primary-foreground);
     box-shadow: 0 1px 3px rgb(15 23 42 / 14%);
@@ -61,7 +62,7 @@
     color: var(--color-ink);
   }
 
-  :where(button.sonivo-tab-trigger[aria-selected="true"]) {
+  .sonivo-tab-trigger:where(button[aria-selected="true"]) {
     background-color: var(--tab-active-bg, var(--color-primary-strong));
     color: var(--tab-active-fg, var(--color-primary-foreground));
     box-shadow: 0 1px 3px rgb(15 23 42 / 14%);

@@ -19,7 +19,7 @@ function contrastRatio(a: Rgb, b: Rgb): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
 }
 
-/** Same computed-style approach as w6-light-theme.spec.ts. */
+/** Same computed-style approach as light-theme.spec.ts. */
 async function sampleContrast(locator: Locator): Promise<{ ratio: number; gradient: boolean }> {
   const sample = await locator.evaluate((el) => {
     function parse(value: string): [number, number, number, number] | null {

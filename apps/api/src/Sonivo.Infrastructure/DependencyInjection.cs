@@ -1,3 +1,4 @@
+using Sonivo.Infrastructure.Tenancy;
 using Amazon.S3;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;

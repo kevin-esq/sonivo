@@ -1190,7 +1190,7 @@ export const es = {
   "auth.dividerWith": "o continúa con",
   "auth.identifierLabel": "Correo o usuario",
   "auth.identifierHint": "Miembros sin correo: usuario@grupo.",
-  "auth.securityNote": "Cifrado de extremo a extremo y verificación en dos pasos disponible.",
+  "auth.securityNote": "Conexión cifrada y verificación en dos pasos disponible.",
   "auth.orWord": "o",
   "auth.googleButton": "Continuar con Google",
   "auth.unverifiedHint":
@@ -1569,7 +1569,7 @@ export const es = {
   "dashboard.getStartedIntro": "Tu grupo está listo. Empieza por aquí:",
   "dashboard.getStartedSongs": "Añade canciones y arreglos a la biblioteca",
   "dashboard.getStartedPeople": "Invita a las personas y asigna sus roles",
-  "dashboard.getStartedSetlists": "Arma una lista con lo que vais a tocar",
+  "dashboard.getStartedSetlists": "Arma una lista con lo que van a tocar",
   "dashboard.getStartedEvents": "Crea una tocada y aplica la lista",
   "dashboard.memberGuideIntro": "Aquí tienes lo esencial para participar en tu grupo:",
   "dashboard.memberGuideMusic": "Consulta las canciones y sus arreglos",

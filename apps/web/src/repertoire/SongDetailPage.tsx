@@ -416,7 +416,7 @@ export function SongDetailPage({ user, groupId, songId }: { user: CurrentUser; g
                         isSelected ? 'border-primary bg-primary/10' : 'border-border-subtle bg-surface hover:bg-surface-hover',
                       )}
                     >
-                      <span className="min-w-0 flex-1 break-words font-semibold text-ink [overflow-wrap:anywhere]">{arrangement.label}</span>
+                      <span className="min-w-0 flex-1 basis-40 break-words font-semibold text-ink [overflow-wrap:anywhere]">{arrangement.label}</span>
                       {isSelected ? <span className="shrink-0 rounded-full bg-surface-hover px-2.5 py-1 text-xs font-medium text-primary-ink">{t('song.versionSelected')}</span> : null}
                       {isDefault ? <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary-ink">{t('song.defaultVersion')}</span> : null}
                       <span className="w-full text-sm text-muted">

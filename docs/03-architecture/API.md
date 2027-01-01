@@ -198,3 +198,12 @@ All `...` = `/api/v1/groups/{groupId}`. Soft-deleted Songs/Arrangements excluded
 - The Development OpenAPI baseline and current security/error-schema limits are
   documented in [OpenAPI baseline](#openapi-baseline). No bulk RPC bags.
 - Chart body format follows Q8; until then opaque string/blob on Arrangement.
+
+## Native client contract (T-204)
+
+Observed in `MobileAuthenticationSetup.cs` and `MobileVersionGateMiddleware.cs`. Client setup: [`apps/mobile/CLIENTS.md`](../../apps/mobile/CLIENTS.md).
+
+- **Auth:** OAuth authorization code with PKCE, plus refresh tokens (ADR-0094). Access tokens last 5 minutes, refresh tokens 30 days. The web app uses Identity cookies and antiforgery, never these tokens.
+- **Headers:** bearer requests and token exchange send `X-Sonivo-Platform` (`android` or `ios`). A missing or unknown platform returns 400 `mobile_platform_required`.
+- **Minimum version:** optional per platform (`Authentication:Mobile:MinimumVersions:{Android|iOS}`, three parts, with an HTTPS store URL). When set, clients also send `X-Sonivo-App-Version`; an invalid value returns 400 `mobile_version_invalid`, and an older one returns 426 `mobile_update_required` with `platform`, `minimumVersion`, and `storeUrl`.
+- **Exempt from the version check:** `/connect/authorize`, `/connect/token`, `/connect/revoke`, and OpenID discovery, so an old install can still sign out and receive the update response.

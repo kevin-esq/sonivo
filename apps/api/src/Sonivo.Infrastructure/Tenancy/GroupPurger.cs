@@ -6,9 +6,10 @@ using Sonivo.Application.Abstractions;
 using Sonivo.Domain.Billing;
 using Sonivo.Domain.Tenancy;
 using Sonivo.Infrastructure.Blobs;
+using Sonivo.Infrastructure.Payments;
 using Sonivo.Infrastructure.Persistence;
 
-namespace Sonivo.Infrastructure.Payments;
+namespace Sonivo.Infrastructure.Tenancy;
 
 public sealed class PurgeSafetyOptions
 {
