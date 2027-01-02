@@ -945,7 +945,6 @@ export const es = {
   "schedule.statusScheduled": "Programado",
   "event.statusCancelled": "Cancelado",
   "event.statusCompleted": "Completado",
-  "event.statusConfirmed": "Confirmado",
   "roles.title": "Roles y permisos",
   "roles.subtitle": "Define qué puede hacer cada persona dentro del grupo.",
   "roles.loading": "Cargando roles…",
