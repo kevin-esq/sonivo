@@ -13,7 +13,7 @@ import {
 } from '../api/reports'
 import { ApiError } from '../api/http'
 import { useT, type I18nKey } from '../i18n'
-import { GroupButton, GroupErrorState, GroupPageHeader } from './ui'
+import { GroupButton, GroupEmptyState, GroupErrorState, GroupPageHeader } from './ui'
 import { useGroupShell } from '../shell/GroupShellContext'
 
 const cardClass = 'rounded-2xl border border-border-subtle bg-surface p-5'
@@ -98,7 +98,9 @@ export function GroupReportsPage() {
   if (error) {
     return <section className="space-y-4">
       <GroupPageHeader headingId="reports-heading" icon={BarChart3} title={t('reports.title')} subtitle={t('reports.subtitle')} />
-      <GroupErrorState message={t(error === 'forbidden' ? 'reports.ownerOnly' : 'reports.error')} />
+      {error === 'forbidden'
+        ? <GroupEmptyState icon={BarChart3} title={t('reports.ownerOnly')} />
+        : <GroupErrorState message={t('reports.error')} />}
       {error === 'general' ? <GroupButton variant="soft" onClick={() => setReload((value) => value + 1)}>{t('reports.retry')}</GroupButton> : null}
     </section>
   }

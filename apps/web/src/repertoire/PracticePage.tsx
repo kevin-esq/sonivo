@@ -590,7 +590,7 @@ export function PracticePage({ user, groupId, arrangementId, search: currentSear
             {eventId ? (
               <p className={cn('text-xs font-semibold uppercase tracking-[0.14em] text-muted', tab === 'calentar' && 'invisible')} aria-hidden={tab === 'calentar'}>{t('practice.rehearsePlan')}</p>
             ) : null}
-            <h1 id="practice-heading" className="sonivo-page-title break-words text-4xl leading-[1.05] tracking-tight text-[var(--color-score-ink)] sm:text-5xl xl:text-6xl">
+            <h1 id="practice-heading" className="sonivo-page-title break-words text-3xl leading-[1.1] tracking-tight text-[var(--color-score-ink)] sm:text-4xl">
               {displayTitle}
             </h1>
             {!eventId && practiceArrangements.length > 1 ? (

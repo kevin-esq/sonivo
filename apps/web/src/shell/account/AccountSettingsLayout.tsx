@@ -7,7 +7,7 @@ import {
   UserRound,
   type LucideIcon,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { AppLink } from '../../routing/AppLink'
 import { routes } from '../../routing/routes'
 import { useT, type I18nKey } from '../../i18n'
@@ -37,6 +37,15 @@ export function AccountSettingsLayout({
   const { t } = useT()
   const activeSection = sections.find((section) => section.id === active) ?? sections[0]
   const ActiveIcon = activeSection.icon
+  const tabsRef = useRef<HTMLElement>(null)
+  // On phones the tab strip scrolls; bring the current section into view.
+  useEffect(() => {
+    const row = tabsRef.current
+    const tab = row?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!row || !tab) return
+    const offset = tab.getBoundingClientRect().left - row.getBoundingClientRect().left
+    if (offset + tab.offsetWidth > row.clientWidth) row.scrollLeft += offset - 16
+  }, [active])
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6">
@@ -51,7 +60,7 @@ export function AccountSettingsLayout({
       </header>
 
       <div className="grid min-w-0 gap-5 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
-        <nav tabIndex={0} aria-label={t('account.settingsNavLabel')} className="-mx-1 overflow-x-auto px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden">
+        <nav ref={tabsRef} tabIndex={0} aria-label={t('account.settingsNavLabel')} className="-mx-1 overflow-x-auto px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden">
           <div className="flex min-w-max gap-1 rounded-xl border border-border-subtle bg-surface p-1 shadow-sm">
             {sections.map(({ id, to, label, icon: Icon }) => {
               const selected = id === active

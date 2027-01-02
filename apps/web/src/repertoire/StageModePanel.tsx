@@ -61,6 +61,11 @@ function toStageLines(text: string): ChordProLine[] | null {
   return parseChordPro(text).lines
 }
 
+/** Section marks and blank lines have nothing to sing, so they never take the focus. */
+function isSungLine(line: ChordProLine | undefined): boolean {
+  return line != null && line.kind !== 'directive' && line.kind !== 'empty'
+}
+
 type StageWordCursor = { lineIndex: number; wordIndex: number }
 
 export function InstrumentalCue({ progress }: { progress: number }) {
@@ -774,7 +779,7 @@ export function StageModePanel({
 
   function openStage() {
     stageOpenRef.current = true
-    setCursor(0)
+    setCursor(Math.max(0, lines?.findIndex(isSungLine) ?? 0))
     lastScrolled.current = null
     setAutoFollow(hasMarks)
     setScrolling(false)
@@ -895,7 +900,12 @@ export function StageModePanel({
   }
 
   function focusLine(index: number) {
-    const clamped = clamp(index, 0, Math.max(0, lineCount - 1))
+    let clamped = clamp(index, 0, Math.max(0, lineCount - 1))
+    if (lines) {
+      const step = index < cursor ? -1 : 1
+      while (lines[clamped] && !isSungLine(lines[clamped])) clamped += step
+      if (!lines[clamped]) return
+    }
     setCursor(clamped)
     setAutoFollow(false)
     setScrolling(false)
@@ -927,7 +937,7 @@ export function StageModePanel({
     let nearestDistance = Number.POSITIVE_INFINITY
     for (let index = 0; index < lineCount; index++) {
       const line = lineRefs.current[index]
-      if (!line) continue
+      if (!line || (lines && !isSungLine(lines[index]))) continue
       const bounds = line.getBoundingClientRect()
       if (bounds.bottom <= container.getBoundingClientRect().top || bounds.top >= container.getBoundingClientRect().bottom) continue
       const distance = Math.abs((bounds.top + bounds.bottom) / 2 - center)
@@ -938,7 +948,7 @@ export function StageModePanel({
     }
     measureLineDistances(nearestIndex)
     setCursor((current) => current === nearestIndex ? current : nearestIndex)
-  }, [autoFollow, cursor, lineCount, measureLineDistances])
+  }, [autoFollow, cursor, lineCount, lines, measureLineDistances])
   updateCursorFromManualScrollRef.current = updateCursorFromManualScroll
 
   function adjustFont(delta: number) {

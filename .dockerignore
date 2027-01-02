@@ -26,3 +26,4 @@ docs
 !.env.example
 *.md
 !README.md
+**/target

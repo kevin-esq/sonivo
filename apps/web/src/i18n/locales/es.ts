@@ -2101,7 +2101,7 @@ export const es = {
   "practice.toneViewTitle": "Tono y vista",
   "practice.toneDown": "Tono −1",
   "practice.toneUp": "Tono +1",
-  "practice.toneReset": "Restablecer preview",
+  "practice.toneReset": "Restablecer vista previa",
   "practice.offsetPrefix": "Desplazamiento: ",
   "practice.effectivePrefix": " · Efectiva: ",
   "practice.viewGroupLabel": "Vista de ensayo",
@@ -2122,7 +2122,7 @@ export const es = {
   "practice.saveToneBody": "Se actualizarán los acordes ChordPro del arreglo",
   "practice.saveToneBodyKey": " y la tonalidad a ",
   "practice.saveToneBodySuffix":
-    ". Esta acción no se puede deshacer con Restablecer preview.",
+    ". Esta acción no se puede deshacer con Restablecer vista previa.",
   "practice.saving": "Guardando…",
   "practice.cancel": "Cancelar",
   "practice.metronomeTitle": "Metrónomo",

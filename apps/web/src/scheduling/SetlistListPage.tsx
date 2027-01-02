@@ -121,7 +121,7 @@ export function SetlistListPage({ user }: { user: CurrentUser }) {
 
   const showHeaderAdd = isOwner && setlists !== null && setlists.length > 0
   const searching = query.trim().length > 0
-  const recentlyUpdated = !searching && filtered?.length
+  const recentlyUpdated = isOwner && !searching && filtered?.length
     ? [...filtered].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))[0]
     : null
   const remainingSetlists = filtered?.filter((item) => item.id !== recentlyUpdated?.id)
@@ -245,7 +245,7 @@ export function SetlistListPage({ user }: { user: CurrentUser }) {
             </section>
           ) : null}
 
-          {remainingSetlists?.length ? <div className="flex items-baseline justify-between gap-3"><h2 className="text-sm font-semibold text-ink sm:text-base">{t('schedule.setlistsAllTitle')}</h2><span className="text-xs text-muted sm:text-sm">{plural(remainingSetlists.length, t('common.setlistOne'), t('common.setlistMany'))}</span></div> : null}
+          {remainingSetlists?.length && (recentlyUpdated || searching) ? <div className="flex items-baseline justify-between gap-3"><h2 className="text-sm font-semibold text-ink sm:text-base">{t('schedule.setlistsAllTitle')}</h2><span className="text-xs text-muted sm:text-sm">{plural(remainingSetlists.length, t('common.setlistOne'), t('common.setlistMany'))}</span></div> : null}
           <ul className="grid gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
             {remainingSetlists?.map((setlist, index) => {
               const Icon = setlistIcon(index)

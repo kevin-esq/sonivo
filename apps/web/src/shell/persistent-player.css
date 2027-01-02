@@ -184,3 +184,8 @@
     box-shadow: 0 22px 56px -22px color-mix(in srgb, var(--color-shell-foreground) 46%, transparent), 0 8px 22px -14px color-mix(in srgb, var(--color-shell-foreground) 38%, transparent);
   }
 }
+/* Stage is always dark: the theme surface behind hovered lines would hide white lyrics. */
+.synced-lyric-row[data-stage-line]:hover,
+.synced-lyric-row[data-stage-line]:has(:focus-visible) {
+  background-color: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+}
