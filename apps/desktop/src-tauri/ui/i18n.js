@@ -1,7 +1,7 @@
 // Only user-visible copy lives here. Spanish is the default locale.
 const STRINGS = {
   es: {
-    language: 'Idioma', heading: 'Pistas', folder: 'Carpeta de pistas (WAV o FLAC)', open: 'Abrir',
+    language: 'Idioma', heading: 'Pistas', folder: 'Carpeta de pistas (WAV o FLAC)', open: 'Abrir', browse: 'Elegir carpeta',
     drop: 'También puedes arrastrar la carpeta a la ventana.', play: 'Reproducir', pause: 'Pausar',
     restart: 'Reiniciar', position: 'Posición', volume: 'Volumen', mute: 'Silencio', solo: 'Solo',
     output: 'Salida', loading: 'Cargando…', tracks: 'pistas', starved: 'bloques sin datos',
@@ -10,7 +10,7 @@ const STRINGS = {
     actionFailed: 'No se pudo completar la acción.',
   },
   en: {
-    language: 'Language', heading: 'Tracks', folder: 'Track folder (WAV or FLAC)', open: 'Open',
+    language: 'Language', heading: 'Tracks', folder: 'Track folder (WAV or FLAC)', open: 'Open', browse: 'Choose folder',
     drop: 'You can also drag the folder onto the window.', play: 'Play', pause: 'Pause',
     restart: 'Restart', position: 'Position', volume: 'Volume', mute: 'Mute', solo: 'Solo',
     output: 'Output', loading: 'Loading…', tracks: 'tracks', starved: 'starved blocks',
@@ -19,7 +19,7 @@ const STRINGS = {
     actionFailed: 'The action could not be completed.',
   },
   pt: {
-    language: 'Idioma', heading: 'Faixas', folder: 'Pasta de faixas (WAV ou FLAC)', open: 'Abrir',
+    language: 'Idioma', heading: 'Faixas', folder: 'Pasta de faixas (WAV ou FLAC)', open: 'Abrir', browse: 'Escolher pasta',
     drop: 'Você também pode arrastar a pasta para a janela.', play: 'Reproduzir', pause: 'Pausar',
     restart: 'Reiniciar', position: 'Posição', volume: 'Volume', mute: 'Mudo', solo: 'Solo',
     output: 'Saída', loading: 'Carregando…', tracks: 'faixas', starved: 'blocos sem dados',

@@ -105,6 +105,7 @@ fn status(current: State<Current>) -> Result<Status, String> {
 
 fn main() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .manage(Current::default())
         .invoke_handler(tauri::generate_handler![
             open_folder,

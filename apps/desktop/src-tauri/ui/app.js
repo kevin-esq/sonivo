@@ -117,10 +117,17 @@ $('open').onsubmit = (event) => {
   event.preventDefault();
   open($('path').value.trim());
 };
+function pick(path) {
+  $('path').value = path;
+  open(path);
+}
+$('browse').onclick = async () => {
+  // Null when the person cancels.
+  const path = await window.__TAURI__.dialog.open({ directory: true }).catch(fail);
+  if (path) pick(path);
+};
 listen('tauri://drag-drop', ({ payload }) => {
-  if (!payload.paths.length) return;
-  $('path').value = payload.paths[0];
-  open(payload.paths[0]);
+  if (payload.paths.length) pick(payload.paths[0]);
 });
 $('play').onclick = () => invoke('play').catch(fail);
 $('pause').onclick = () => invoke('pause').catch(fail);
