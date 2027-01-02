@@ -1,5 +1,11 @@
 # NOW — current work and Git checkpoint
 
+## Current checkpoint — desktop lyrics (2027-01-02)
+
+**Branch:** `feature/desktop-lyrics`. **Authorization:** owner approved commits, pushes, PRs and merges into `develop`.
+**Implementation:** COMPLETE. **Git checkpoint:** COMMITTED. **Remote:** PUSHED.
+**Validation:** node tests 3/3, clippy clean, both windows driven on Windows. A real second monitor was not checked.
+
 ## Current checkpoint — desktop phase 2 (2027-01-02)
 
 **Branch:** `feature/desktop-phase-2` (PR #412 merged into `develop` as `91f090ff`). **Implementation:** COMPLETE. **Human approval:** APPROVED for commit and PR. **Git checkpoint:** COMMITTED. **Remote:** PUSHED; PR into `develop`. **CI:** see the PR.
