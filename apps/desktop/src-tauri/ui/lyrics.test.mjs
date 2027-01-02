@@ -34,3 +34,11 @@ test('splits a word-timed line into the sung and the pending part', () => {
   assert.deepEqual(plain(sungParts(parseLrc('[00:01]plain line')[0], 1)), ['plain line', '']);
   assert.deepEqual(plain(sungParts(undefined, 1)), ['', '']);
 });
+
+test('keeps unstamped words and moves word times with each repeated line', () => {
+  const [first, again] = parseLrc('[00:10][00:40]Oh <00:11.00>yes');
+  assert.equal(first.text, 'Oh yes');
+  assert.deepEqual(plain(sungParts(first, 10)), ['Oh ', 'yes']);
+  assert.deepEqual(plain(sungParts(again, 40)), ['Oh ', 'yes']);
+  assert.deepEqual(plain(sungParts(again, 41)), ['Oh yes', '']);
+});

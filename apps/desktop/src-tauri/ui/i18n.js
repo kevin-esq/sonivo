@@ -9,6 +9,7 @@ const STRINGS = {
     broken: 'pistas con error', ended: 'fin', noFiles: 'La carpeta no tiene archivos WAV o FLAC.',
     noDevice: 'No hay un dispositivo de salida de audio.', openFailed: 'No se pudo abrir la carpeta.',
     actionFailed: 'No se pudo completar la acción.',
+    deviceError: 'Falló el dispositivo de audio. Vuelve a abrir la carpeta.',
   },
   en: {
     language: 'Language', heading: 'Tracks', folder: 'Track folder (WAV or FLAC)', open: 'Open', browse: 'Choose folder',
@@ -19,6 +20,7 @@ const STRINGS = {
     broken: 'broken tracks', ended: 'end', noFiles: 'The folder has no WAV or FLAC files.',
     noDevice: 'There is no audio output device.', openFailed: 'The folder could not be opened.',
     actionFailed: 'The action could not be completed.',
+    deviceError: 'The audio device failed. Open the folder again.',
   },
   pt: {
     language: 'Idioma', heading: 'Faixas', folder: 'Pasta de faixas (WAV ou FLAC)', open: 'Abrir', browse: 'Escolher pasta',
@@ -29,5 +31,6 @@ const STRINGS = {
     broken: 'faixas com erro', ended: 'fim', noFiles: 'A pasta não tem arquivos WAV ou FLAC.',
     noDevice: 'Não há um dispositivo de saída de áudio.', openFailed: 'Não foi possível abrir a pasta.',
     actionFailed: 'Não foi possível concluir a ação.',
+    deviceError: 'O dispositivo de áudio falhou. Abra a pasta novamente.',
   },
 };

@@ -34,28 +34,38 @@ pub enum Block {
 
 /// Mixes interleaved stereo tracks into `out`. Every live track advances by the same number of
 /// frames, so a late track delays all of them instead of drifting. Real-time safe: no allocation.
+/// Also returns how many frames of the song were mixed; the rest of `out` is silence.
 pub fn mix(
     tracks: &mut [Consumer<f32>],
     routes: &[Route],
     out: &mut [f32],
     channels: usize,
-) -> Block {
+) -> (Block, usize) {
     out.fill(0.0);
     let frames = out.len() / channels;
 
     let mut ready = frames;
     let mut live = false;
+    let mut waiting = false;
+    let mut tail = 0;
     for track in tracks.iter() {
         // Read the flag before the count: data pushed before the drop is then visible.
         let done = track.is_abandoned();
         let available = track.slots() / 2;
-        if !done {
+        if done {
+            tail = tail.max(available);
+        } else {
+            waiting = true;
             ready = ready.min(available);
         }
         live |= !done || available > 0;
     }
     if !live {
-        return Block::Finished;
+        return (Block::Finished, 0);
+    }
+    // Once every file is fully read, the song ends where its longest tail does.
+    if !waiting {
+        ready = frames.min(tail);
     }
 
     for (track, route) in tracks.iter_mut().zip(routes) {
@@ -73,10 +83,10 @@ pub fn mix(
     for sample in out.iter_mut() {
         *sample = sample.clamp(-1.0, 1.0);
     }
-    if ready < frames {
-        Block::Starved
+    if waiting && ready < frames {
+        (Block::Starved, ready)
     } else {
-        Block::Full
+        (Block::Full, ready)
     }
 }
 
@@ -137,7 +147,8 @@ impl Resampler {
             self.index += (self.fraction / self.to) as usize;
             self.fraction %= self.to;
         }
-        let used = (self.index - 1).min(self.frames.len());
+        // Keep one real frame: an empty buffer would make `push` add the history again.
+        let used = (self.index - 1).min(self.frames.len().saturating_sub(1));
         self.frames.drain(..used);
         self.index -= used;
     }
@@ -319,6 +330,19 @@ struct Output {
     seconds: f64,
 }
 
+/// The WAV and FLAC files of a folder, in name order.
+fn stems(dir: &Path) -> Result<Vec<PathBuf>> {
+    let mut paths: Vec<PathBuf> = fs::read_dir(dir)?
+        .map(|entry| Ok(entry?.path()))
+        .collect::<Result<_>>()?;
+    paths.retain(|p| {
+        p.extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("wav") || e.eq_ignore_ascii_case("flac"))
+    });
+    paths.sort();
+    Ok(paths)
+}
+
 /// A stereo pair starting at `output` must exist on the device.
 fn pair_fits(output: usize, channels: usize) -> Result<()> {
     if output.checked_add(2).is_some_and(|end| end <= channels) {
@@ -347,8 +371,12 @@ fn load(
     let mut routes = Vec::new();
     let mut seconds = 0.0f64;
     for (path, output) in paths.iter().zip(outputs.iter()) {
+        // The default device may have changed to one with fewer channels.
+        if pair_fits(output.load(Relaxed), channels).is_err() {
+            pair_fits(0, channels)?;
+            output.store(0, Relaxed);
+        }
         let output = output.load(Relaxed);
-        pair_fits(output, channels)?;
         let mut source = Source::open(path, rate, from)?;
         seconds = seconds.max(source.seconds);
         let (mut producer, consumer) = rtrb::RingBuffer::new(rate as usize * 2); // One second.
@@ -418,11 +446,7 @@ impl Player {
         named_routes: &[(String, usize)],
     ) -> Result<Self> {
         let buffer = buffer.map_or(BufferSize::Default, BufferSize::Fixed);
-        let mut paths: Vec<PathBuf> = fs::read_dir(dir)?
-            .map(|entry| Ok(entry?.path()))
-            .collect::<Result<_>>()?;
-        paths.retain(|p| matches!(p.extension().and_then(|e| e.to_str()), Some("wav" | "flac")));
-        paths.sort();
+        let paths = stems(dir)?;
         if paths.is_empty() {
             return Err("no WAV or FLAC files".into());
         }
@@ -495,9 +519,16 @@ impl Player {
             0.0
         };
         let out = load(&self.paths, self.buffer, from, &self.gains, &self.outputs)?;
+        // Nothing left to play: the next `play` starts over.
+        if from >= self.seconds && self.seconds > 0.0 {
+            out.stats.finished.store(true, Relaxed);
+        }
         if self.playing {
             out.stream.play()?;
         }
+        self.device_name = out.device_name;
+        self.channels = out.channels;
+        self.rate = out.rate;
         self.stream = out.stream;
         self.stats = out.stats;
         self.from = from;
@@ -544,19 +575,29 @@ where
         config,
         move |data: &mut [T], info: &cpal::OutputCallbackInfo| {
             let begun = Instant::now();
-            let len = data.len().min(scratch.len());
             for ((route, gain), output) in routes.iter_mut().zip(gains.iter()).zip(outputs.iter()) {
                 route.gain = f32::from_bits(gain.load(Relaxed));
-                route.output = output.load(Relaxed);
+                // Never index past this stream's channels, whatever was asked for.
+                route.output = output.load(Relaxed).min(channels.saturating_sub(2));
             }
-            let block = mix(&mut tracks, &routes, &mut scratch[..len], channels);
-            for (out, sample) in data.iter_mut().zip(&scratch[..len]) {
-                *out = T::from_sample(*sample);
+            // A block larger than the scratch buffer is mixed in whole-frame pieces.
+            let chunk = scratch.len() / channels * channels;
+            let (mut mixed, mut starved, mut finished) = (0, false, false);
+            for part in data.chunks_mut(chunk) {
+                let (block, frames) =
+                    mix(&mut tracks, &routes, &mut scratch[..part.len()], channels);
+                for (out, sample) in part.iter_mut().zip(&scratch) {
+                    *out = T::from_sample(*sample);
+                }
+                mixed += frames;
+                starved |= block == Block::Starved;
+                finished |= block == Block::Finished;
             }
             stats
                 .worst_mix_us
                 .fetch_max(begun.elapsed().as_micros() as u64, Relaxed);
-            if block == Block::Finished {
+            stats.frames.fetch_add(mixed as u64, Relaxed);
+            if finished {
                 stats.finished.store(true, Relaxed);
                 return;
             }
@@ -565,12 +606,12 @@ where
                 stamp.playback.duration_since(stamp.callback).as_micros() as u64,
                 Relaxed,
             );
-            stats.buffer_frames.store((len / channels) as u64, Relaxed);
+            stats
+                .buffer_frames
+                .store((data.len() / channels) as u64, Relaxed);
             stats.callbacks.fetch_add(1, Relaxed);
-            if block == Block::Starved {
+            if starved {
                 stats.starved.fetch_add(1, Relaxed);
-            } else {
-                stats.frames.fetch_add((len / channels) as u64, Relaxed);
             }
         },
         move |error: cpal::Error| {
@@ -617,12 +658,15 @@ mod tests {
         let mut out = [9.0; 8];
 
         // Two frames of four channels asked, the click only has one.
-        assert_eq!(mix(&mut tracks, &routes, &mut out, 4), Block::Starved);
+        assert_eq!(mix(&mut tracks, &routes, &mut out, 4), (Block::Starved, 1));
         assert_eq!(out, [0.1, 0.1, 0.25, 0.25, 0.0, 0.0, 0.0, 0.0]);
 
         click_in.push(0.4).unwrap();
         click_in.push(0.4).unwrap();
-        assert_eq!(mix(&mut tracks, &routes, &mut out[..4], 4), Block::Full);
+        assert_eq!(
+            mix(&mut tracks, &routes, &mut out[..4], 4),
+            (Block::Full, 1)
+        );
         assert_eq!(out[..4], [0.2, 0.2, 0.2, 0.2]);
     }
 
@@ -638,12 +682,62 @@ mod tests {
         }; 2];
         let mut out = [0.0; 4];
 
-        assert_eq!(mix(&mut tracks, &routes, &mut out, 2), Block::Full);
+        assert_eq!(mix(&mut tracks, &routes, &mut out, 2), (Block::Full, 2));
         assert_eq!(out, [0.2, 0.2, 0.1, 0.1]);
         drop(long_in);
-        assert_eq!(mix(&mut tracks, &routes, &mut out, 2), Block::Finished);
+        assert_eq!(mix(&mut tracks, &routes, &mut out, 2), (Block::Finished, 0));
+    }
+
+    #[test]
+    fn the_clock_counts_only_the_song_frames_mixed() {
+        let (mut input, track) = ring(&[0.1]);
+        let mut tracks = [track];
+        let routes = [Route {
+            gain: 1.0,
+            output: 0,
+        }];
+        let mut out = [0.0; 8];
+
+        // Four frames asked while the reader is behind: one is played, so the clock moves one.
+        assert_eq!(mix(&mut tracks, &routes, &mut out, 2), (Block::Starved, 1));
+        input.push(0.2).unwrap();
+        input.push(0.2).unwrap();
+        drop(input);
+        // The tail of the song is one frame long, the rest of the block is silence.
+        assert_eq!(mix(&mut tracks, &routes, &mut out, 2), (Block::Full, 1));
+    }
+
+    #[test]
+    fn downsampling_does_not_depend_on_how_the_input_is_split() {
+        let resample = |packet: usize| {
+            let mut resampler = Resampler::new(192_000, 44_100);
+            let mut out = Vec::new();
+            for (index, value) in (0..4000).enumerate() {
+                resampler.push([value as f32; 2]);
+                if (index + 1) % packet == 0 {
+                    resampler.pull(&mut out);
+                }
+            }
+            resampler.flush();
+            resampler.pull(&mut out);
+            out
+        };
+        assert_eq!(resample(4000), resample(3));
+    }
+
+    #[test]
+    fn stems_are_found_whatever_the_case_of_their_extension() {
+        let dir = std::env::temp_dir().join(format!("sonivo-{}-stems", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        for name in ["b.FLAC", "a.WAV", "notes.txt"] {
+            fs::write(dir.join(name), []).unwrap();
+        }
+        let found = stems(&dir).unwrap();
+        assert_eq!(found, [dir.join("a.WAV"), dir.join("b.FLAC")]);
+        fs::remove_dir_all(dir).unwrap();
     }
 }
+
 #[cfg(test)]
 mod playback_tests {
     use super::*;

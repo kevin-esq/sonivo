@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-gain"
+description = "Enables the set_gain command without any pre-configured scope."
+commands.allow = ["set_gain"]
+
+[[permission]]
+identifier = "deny-set-gain"
+description = "Denies the set_gain command without any pre-configured scope."
+commands.deny = ["set_gain"]

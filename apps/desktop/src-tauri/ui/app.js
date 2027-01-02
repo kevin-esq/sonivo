@@ -105,7 +105,12 @@ function showLyrics(seconds, force) {
   emit('lyrics', words);
 }
 
+let loading = false;
+
 async function open(path) {
+  // One load at a time, so that a slow folder cannot replace a newer one.
+  if (loading) return;
+  loading = true;
   say('loading');
   try {
     const { names, channels, seconds, lyrics } = await invoke('open_folder', { path });
@@ -120,6 +125,8 @@ async function open(path) {
   } catch (error) {
     // The previous folder, if any, stays loaded.
     fail(STRINGS[locale][error] ? error : 'openFailed');
+  } finally {
+    loading = false;
   }
 }
 
@@ -163,13 +170,20 @@ setInterval(async () => {
   if (!session) return;
   const s = await invoke('status').catch(() => null);
   if (!s) return;
+  // A seek may have moved the stream to another default device.
+  if (s.channels !== session.channels) {
+    session.channels = s.channels;
+    for (const mix of session.mix) if (mix.output + 2 > s.channels) mix.output = 0;
+    drawTracks();
+  }
   if (!dragging) $('seek').value = s.position;
   $('time').textContent = `${clock(s.position)} / ${clock(session.seconds)}`;
   showLyrics(s.position);
   // Only a change overwrites the line, so that errors stay readable.
-  const health = [s.starved, s.xruns, s.broken, s.finished].join();
+  const health = [s.starved, s.xruns, s.broken, s.finished, s.deviceError].join();
   if (health === shown) return;
   shown = health;
+  if (s.deviceError) return say('deviceError');
   if (!s.starved && !s.xruns && !s.broken && !s.finished) return say(String(session.names.length), 'tracks');
   say(
     'starved', `${s.starved} · xruns: ${s.xruns}`,
