@@ -1,5 +1,9 @@
 # NOW — current work and Git checkpoint
 
+## Current checkpoint — karaoke development plan (2027-01-02)
+
+**Branch:** `docs/karaoke-development-plan`. **Status:** `docs/04-delivery/DEVELOPMENT-PLAN.md` is PROPOSED, awaiting owner review. Documentation only.
+
 ## Current checkpoint — seek inside the running stream (2027-01-02)
 
 **Branch:** `perf/desktop-seek-in-place`. **Authorization:** owner approved commits, pushes, PRs and merges into `develop`; Tauri 2 accepted.
