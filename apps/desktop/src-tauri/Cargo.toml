@@ -12,3 +12,8 @@ serde = { version = "1", features = ["derive"] }
 sonivo-engine = { path = "../engine" }
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

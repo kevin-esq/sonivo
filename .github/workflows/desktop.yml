@@ -1,0 +1,38 @@
+# The desktop app claims Windows, macOS and Linux: build and test it on all three.
+name: Desktop
+
+on:
+  pull_request:
+    paths: ['apps/desktop/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: System libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libasound2-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+      - name: Engine tests
+        working-directory: apps/desktop/engine
+        run: cargo test --locked
+      - name: Interface tests
+        working-directory: apps/desktop/src-tauri
+        shell: bash
+        run: node --test ui/*.test.mjs
+      - name: App build
+        working-directory: apps/desktop/src-tauri
+        run: cargo build --locked

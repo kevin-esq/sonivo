@@ -1,5 +1,10 @@
 # NOW — current work and Git checkpoint
 
+## Current checkpoint — performance and native feel (2027-01-02)
+
+**Branch:** `perf/native-feel-review`. **Authorization:** owner approved commits, pushes, PRs and merges into `develop`.
+**Validation:** node tests 6/6, web build, app tests 2/2, window driven on Windows. See `docs/03-architecture/DESKTOP-PERFORMANCE-REVIEW.md`.
+
 ## Current checkpoint — T-810 auth endpoint extraction (2027-01-02)
 
 **Branch:** `refactor/t-810-core-auth-endpoints` (commit `34eb19e3` applied on `develop`). **Authorization:** owner approved commits, pushes, PRs and merges into `develop`.

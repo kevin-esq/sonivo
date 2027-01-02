@@ -22,10 +22,11 @@ const fail = (error) => {
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-// Solo wins over mute, as on a hardware mixer.
-function applyMix() {
+// Solo wins over mute, as on a hardware mixer. A fader sends only its own track.
+function applyMix(only) {
   const soloed = session.mix.some((m) => m.solo);
   session.mix.forEach((m, track) => {
+    if (only !== undefined && track !== only) return;
     const audible = soloed ? m.solo : !m.mute;
     invoke('set_gain', { track, gain: audible ? m.gain : 0 }).catch(fail);
   });
@@ -73,7 +74,7 @@ function drawTracks() {
       volume.setAttribute('aria-label', `${t('volume')}: ${name}`);
       volume.oninput = () => {
         mix.gain = Number(volume.value);
-        applyMix();
+        applyMix(index);
       };
       row.append(title, volume, toggle(mix, 'mute', name), toggle(mix, 'solo', name), outputSelect(mix, index, name));
       return row;
@@ -116,6 +117,7 @@ async function open(path) {
     const { names, channels, seconds, lyrics } = await invoke('open_folder', { path });
     const mix = names.map(() => ({ gain: 0.5, mute: false, solo: false, output: 0 }));
     session = { names, channels, seconds, mix, lines: parseLrc(lyrics ?? '') };
+    playing = false;
     $('screen').disabled = !session.lines.length;
     showLyrics(0, true);
     Object.assign($('seek'), { max: seconds, value: 0 });
@@ -156,8 +158,20 @@ $('browse').onclick = async () => {
 listen('tauri://drag-drop', ({ payload }) => {
   if (payload.paths.length) pick(payload.paths[0]);
 });
-$('play').onclick = () => invoke('play').catch(fail);
-$('pause').onclick = () => invoke('pause').catch(fail);
+let playing = false;
+const transport = (command) =>
+  invoke(command).then(() => (playing = command === 'play'), fail);
+$('play').onclick = () => transport('play');
+$('pause').onclick = () => transport('pause');
+addEventListener('keydown', (event) => {
+  if (!session || !keyAction(event)) return;
+  event.preventDefault();
+  transport(playing ? 'pause' : 'play');
+});
+// The webview menu offers Reload, which a desktop app does not.
+addEventListener('contextmenu', (event) => {
+  if (event.target.type !== 'text') event.preventDefault();
+});
 $('restart').onclick = () => seek(0);
 $('seek').oninput = () => (dragging = true);
 $('seek').onchange = async () => {
@@ -166,10 +180,15 @@ $('seek').onchange = async () => {
 };
 
 let shown = '';
+let polling = false;
 setInterval(async () => {
-  if (!session) return;
+  // A seek holds the player: do not pile requests up behind it.
+  if (!session || polling) return;
+  polling = true;
   const s = await invoke('status').catch(() => null);
+  polling = false;
   if (!s) return;
+  if (s.finished) playing = false;
   // A seek may have moved the stream to another default device.
   if (s.channels !== session.channels) {
     session.channels = s.channels;
