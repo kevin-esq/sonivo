@@ -24,6 +24,23 @@
 
 Proposed to close without work unless a need appears: T-701 and T-902 (desktop spikes), T-903 (depends on T-901), T-503 (no onboarding gap proven; Compose was not exercised from a fresh checkout).
 
+## Priority of the remaining work (2027-01-02)
+
+The owner authorized commits, pushes, pull requests and merges into `develop`, and merging without waiting
+for Playwright. `main`, production, spending and accounts still need a separate approval. Everything is
+built and tested locally; the Hetzner deployment comes last.
+
+| Order | Work | Blocked by |
+|---|---|---|
+| 1 | Desktop: lyrics with timing from the track folder, then a second screen | Nothing |
+| 2 | Web: dialogs, error states, long lists, lyric editor with content, public pages, join page | Nothing; visual approval afterwards |
+| 3 | Ticket records: close T-808, record the T-809 disposition | Nothing |
+| 4 | Close T-503, T-701, T-902 and T-903 without work | Owner approval |
+| 5 | Desktop: singer queue and account sync (new domain and native sign-in) | Own ticket and design |
+| 6 | T-901 native release audit | A device |
+| 7 | Release `develop` to `main`; clears the critical and high GitHub alerts, which point at paths `develop` no longer has | Owner approval |
+| 8 | T-302, T-305, T-402, T-404, T-502, T-603 and the deployment | Server, database and provider access; cost |
+
 ## Decisions taken without the owner
 
 | Decision | Choice | Rejected option and why | Revert |

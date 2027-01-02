@@ -943,7 +943,6 @@ export const en: Record<I18nKey, string> = {
   "schedule.statusScheduled": "Scheduled",
   "event.statusCancelled": "Cancelled",
   "event.statusCompleted": "Completed",
-  "event.statusConfirmed": "Confirmed",
   "roles.title": "Roles & permissions",
   "roles.subtitle": "Define what each role can do in the group.",
   "roles.loading": "Loading roles…",

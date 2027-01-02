@@ -1,6 +1,18 @@
 # NOW — current work and Git checkpoint
 
-## Current checkpoint — front polish and desktop audio spike (2027-01-01)
+## Current checkpoint — desktop lyrics (2027-01-02)
+
+**Branch:** `feature/desktop-lyrics`. **Authorization:** owner approved commits, pushes, PRs and merges into `develop`.
+**Implementation:** COMPLETE. **Git checkpoint:** COMMITTED. **Remote:** PUSHED.
+**Validation:** node tests 3/3, clippy clean, both windows driven on Windows. A real second monitor was not checked.
+
+## Current checkpoint — desktop phase 2 (2027-01-02)
+
+**Branch:** `feature/desktop-phase-2` (PR #412 merged into `develop` as `91f090ff`). **Implementation:** COMPLETE. **Human approval:** APPROVED for commit and PR. **Git checkpoint:** COMMITTED. **Remote:** PUSHED; PR into `develop`. **CI:** see the PR.
+**Scope:** seek, restart, resampling, output pair per track, es/en/pt window, folder drag and drop.
+**Validation:** engine tests 4/4, clippy clean, i18n test 1/1, window driven on Windows. Drag and drop, macOS, more than 2 outputs and audible quality not checked.
+
+## Previous checkpoint — front polish and desktop audio spike (2027-01-01)
 
 **Branch:** `feature/front-polish-karaoke` from `origin/develop` at `25224bd9`. **Implementation:** IN PROGRESS (desktop phase 2 started). **Human approval:** APPROVED for the local commit. **Git checkpoint:** COMMITTED. **Remote:** PUSHED; PR into `develop`. **CI:** see the PR.
 **Scope:** web layout and copy fixes; `apps/desktop` engine and Tauri window (ADR-0121).

@@ -1,6 +1,6 @@
 # T-602 — Migrate one legacy route slice
 
-**Metadata:** phase 6; status **Backlog**; priority P2; size M; risk high; depends on T-601; blocks None; suggested owner Kevin.
+**Metadata:** phase 6; status **Deferred until the static export is retired**; priority P2; size M; risk high; depends on T-601; blocks None; suggested owner Kevin.
 
 ## Context and why
 

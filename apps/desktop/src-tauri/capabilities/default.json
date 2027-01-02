@@ -1,5 +1,5 @@
 {
   "identifier": "default",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": ["core:default", "dialog:allow-open", "allow-open-folder", "allow-play", "allow-pause", "allow-set-gain", "allow-set-output", "allow-seek", "allow-show-lyrics", "allow-status"]
 }

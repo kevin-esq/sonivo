@@ -81,7 +81,8 @@ What did not hold in the first version, and what remains unproven.
    instead of each track is the likely design.
 5. **Formats:** phase 1 reads WAV and FLAC. MP3 and AAC need extra decoder features and a patent check
    before distribution.
-6. **Resampling** is missing: files must match the device rate.
+6. **Resampling** is cubic interpolation without a low-pass filter. A windowed-sinc resampler would be a
+   new dependency.
 
 ## Phase 1 result
 
@@ -116,10 +117,14 @@ cargo run --release --manifest-path apps/desktop/src-tauri/Cargo.toml
 ## Phases
 
 1. Engine spike: synchronous playback and measurements. **Done** for stereo on Windows.
-2. Local player. **Started:** a minimal Tauri window opens a folder, plays, pauses and sets volume, mute
-   and solo per track; checked on Windows with 36 tracks. Pending: localized React UI, folder picker,
-   output per track in the window, seek and restart, resampling.
-3. Karaoke: lyrics on a second screen using existing timing data, singer queue.
+2. Local player. **Mostly done:** the Tauri window is localized (es, en, pt), opens a folder by picker, path
+   or drag and drop, plays, pauses, restarts and seeks, sets volume, mute, solo and output pair per track, and
+   resamples to the device rate. Checked on Windows with 12 tracks at 44.1 kHz on a stereo device.
+   Pending: a check of drag and drop
+   by hand and the move to the shared React UI.
+3. Karaoke: **started.** An `.lrc` file in the track folder shows the current and next line, also in a second
+   window that can fill another monitor. Word stamps (enhanced LRC) highlight the sung part.
+   Pending: lyrics from the account, singer queue.
 4. Sync with the Sonivo account and offline use. Needs token-based sign-in for native clients (see the
    native client contract in [`API.md`](./API.md)).
 

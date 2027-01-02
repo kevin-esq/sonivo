@@ -1,0 +1,5 @@
+{
+  "identifier": "lyrics",
+  "windows": ["lyrics"],
+  "permissions": ["core:default", "core:window:allow-set-fullscreen", "core:window:allow-is-fullscreen"]
+}

@@ -1,31 +1,54 @@
 <!doctype html>
-<!-- shortcut: Spanish-only spike screen; replaced by the localized React UI in phase 2. -->
+<!-- shortcut: plain HTML and JS; move to the shared React UI when the app syncs with the account. -->
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <title>Sonivo Desktop</title>
     <style>
       body { font: 14px system-ui, sans-serif; margin: 16px; color-scheme: light dark; }
-      form, .transport, .track { display: flex; gap: 8px; align-items: center; }
-      form input { flex: 1; }
+      header, form, .transport, .track { display: flex; gap: 8px; align-items: center; }
+      header h1 { flex: 1; }
+      form input, .transport input { flex: 1; }
       .track { padding: 4px 0; }
+      #now { font-size: 24px; font-weight: 700; margin: 8px 0 0; }
+      #next { opacity: 0.7; margin-top: 4px; }
+      #rest { opacity: 0.45; }
       .track span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       button[aria-pressed="true"] { font-weight: 700; outline: 2px solid; }
     </style>
   </head>
   <body>
-    <h1>Pistas</h1>
+    <header>
+      <h1 data-t="heading"></h1>
+      <label for="language" data-t="language"></label>
+      <select id="language">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+      </select>
+    </header>
     <form id="open">
-      <label for="path">Carpeta de pistas (WAV o FLAC)</label>
+      <label for="path" data-t="folder"></label>
       <input id="path" required />
-      <button>Abrir</button>
+      <button data-t="open"></button>
+      <button type="button" id="browse" data-t="browse"></button>
     </form>
+    <p data-t="drop"></p>
     <p class="transport">
-      <button id="play" disabled>Reproducir</button>
-      <button id="pause" disabled>Pausar</button>
-      <span id="status" role="status"></span>
+      <button id="play" disabled data-t="play"></button>
+      <button id="pause" disabled data-t="pause"></button>
+      <button id="restart" disabled data-t="restart"></button>
+      <input id="seek" type="range" min="0" max="0" step="0.1" value="0" disabled />
+      <span id="time"></span>
     </p>
+    <p id="status" role="status"></p>
+    <p data-t="lyricsHint"></p>
+    <button type="button" id="screen" disabled data-t="screen"></button>
+    <p id="now"><span id="sung"></span><span id="rest"></span></p>
+    <p id="next"></p>
     <div id="tracks"></div>
+    <script src="i18n.js"></script>
+    <script src="lyrics.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
