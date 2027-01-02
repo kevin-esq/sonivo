@@ -373,7 +373,7 @@ export function EventDetailPage({ user, groupId, eventId }: { user: CurrentUser;
                 ? t('event.statusCancelled')
                 : new Date(musicalEvent.startsAt) < new Date()
                   ? t('event.statusCompleted')
-                  : t('event.statusConfirmed')}
+                  : t('schedule.statusScheduled')}
             </span>
             {isOwner && isLive && !editing ? (
               <>
