@@ -1,5 +1,10 @@
 # NOW — current work and Git checkpoint
 
+## Current checkpoint — T-810 auth endpoint extraction (2027-01-02)
+
+**Branch:** `refactor/t-810-core-auth-endpoints` (commit `34eb19e3` applied on `develop`). **Authorization:** owner approved commits, pushes, PRs and merges into `develop`.
+**Validation:** solution build and CI; see the PR.
+
 ## Current checkpoint — desktop lyrics (2027-01-02)
 
 **Branch:** `feature/desktop-lyrics`. **Authorization:** owner approved commits, pushes, PRs and merges into `develop`.

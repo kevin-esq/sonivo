@@ -38,7 +38,7 @@ public sealed class SignalRNotificationPublisher : INotificationPublisher
         }
         catch (Exception ex)
         {
-            _logger.LogDebug(ex, "Notification push failed for {UserId} ({Kind})", userId, kind);
+            _logger.LogDebug(ex, "Notification push failed for {UserId}", userId);
         }
     }
 }

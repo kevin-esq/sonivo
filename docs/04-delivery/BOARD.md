@@ -43,6 +43,7 @@
 | [T-806](tickets/T-806-api-v1-endpoint-layout.md) | 8 | Place API v1 endpoint modules under versioned feature folders | Merged (#397) | T-201, T-203, T-805 | P1 · M · Medium |
 | [T-807](tickets/T-807-api-v1-route-groups.md) | 8 | Group v1 endpoint routes and colocate versioned DTOs | Merged (#398) | T-806 | P1 · M · Medium |
 | [T-808](tickets/T-808-share-v1-route-group-and-location-links.md) | 8 | Share one v1 route group and generate verified `Location` links | Merged (#405) | T-807 | P1 · M · Medium |
+| [T-810](tickets/T-810-extract-core-auth-endpoints.md) | 8 | Extract core Identity account endpoints from `Program.cs` | In review; rebased on develop, waiting for CI | T-808 | P1 · M · High |
 | [T-809](tickets/T-809-triage-vite-dependabot-alert.md) | Cross-cutting | Triage the Vite Dependabot High alert against current dependency graph | Resolved on develop (Vite 7.3.8); alerts stay open until main receives it | — | P1 · S · Medium |
 | [T-901](tickets/T-901-native-release-audit.md) | 9 | Verify native auth/storage/version rollout | Backlog | T-204 | P1 · M · High |
 | [T-902](tickets/T-902-desktop-spike.md) | 9 | Run no-code desktop feasibility spike | Backlog | T-701 | P3 · M · Medium |
