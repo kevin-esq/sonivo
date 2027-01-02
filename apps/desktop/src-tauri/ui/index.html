@@ -10,6 +10,9 @@
       header h1 { flex: 1; }
       form input, .transport input { flex: 1; }
       .track { padding: 4px 0; }
+      #now { font-size: 24px; font-weight: 700; margin: 8px 0 0; }
+      #next { opacity: 0.7; margin-top: 4px; }
+      #rest { opacity: 0.45; }
       .track span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       button[aria-pressed="true"] { font-weight: 700; outline: 2px solid; }
     </style>
@@ -39,8 +42,13 @@
       <span id="time"></span>
     </p>
     <p id="status" role="status"></p>
+    <p data-t="lyricsHint"></p>
+    <button type="button" id="screen" disabled data-t="screen"></button>
+    <p id="now"><span id="sung"></span><span id="rest"></span></p>
+    <p id="next"></p>
     <div id="tracks"></div>
     <script src="i18n.js"></script>
+    <script src="lyrics.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

@@ -1,11 +1,11 @@
 const { invoke } = window.__TAURI__.core;
-const { listen } = window.__TAURI__.event;
+const { listen, emit } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
 
 let locale = STRINGS[localStorage.getItem('locale')] ? localStorage.getItem('locale') : 'es';
 const t = (key) => STRINGS[locale][key];
 
-let session = null; // { names, channels, seconds, mix }
+let session = null; // { names, channels, seconds, mix, lines }
 let message = []; // Keys and literals, kept so that a language change can redraw the line.
 let dragging = false;
 
@@ -89,12 +89,30 @@ function translate() {
   say(...message);
 }
 
+let words = { sung: '', rest: '', next: '' };
+
+// Sends a line to both screens only when it changes, or when a new screen asks for it.
+function showLyrics(seconds, force) {
+  const lines = session?.lines ?? [];
+  const index = lineAt(lines, seconds);
+  const [sung, rest] = sungParts(lines[index], seconds);
+  const next = lines[index + 1]?.text ?? '';
+  if (!force && sung === words.sung && rest === words.rest && next === words.next) return;
+  words = { sung, rest, next };
+  $('sung').textContent = sung;
+  $('rest').textContent = rest;
+  $('next').textContent = next;
+  emit('lyrics', words);
+}
+
 async function open(path) {
   say('loading');
   try {
-    const { names, channels, seconds } = await invoke('open_folder', { path });
+    const { names, channels, seconds, lyrics } = await invoke('open_folder', { path });
     const mix = names.map(() => ({ gain: 0.5, mute: false, solo: false, output: 0 }));
-    session = { names, channels, seconds, mix };
+    session = { names, channels, seconds, mix, lines: parseLrc(lyrics ?? '') };
+    $('screen').disabled = !session.lines.length;
+    showLyrics(0, true);
     Object.assign($('seek'), { max: seconds, value: 0 });
     for (const id of ['play', 'pause', 'restart', 'seek']) $(id).disabled = false;
     drawTracks();
@@ -113,6 +131,8 @@ $('language').onchange = () => {
   localStorage.setItem('locale', locale);
   translate();
 };
+$('screen').onclick = () => invoke('show_lyrics').catch(fail);
+listen('lyrics-ready', () => emit('lyrics', words));
 $('open').onsubmit = (event) => {
   event.preventDefault();
   open($('path').value.trim());
@@ -145,6 +165,7 @@ setInterval(async () => {
   if (!s) return;
   if (!dragging) $('seek').value = s.position;
   $('time').textContent = `${clock(s.position)} / ${clock(session.seconds)}`;
+  showLyrics(s.position);
   // Only a change overwrites the line, so that errors stay readable.
   const health = [s.starved, s.xruns, s.broken, s.finished].join();
   if (health === shown) return;
@@ -155,6 +176,6 @@ setInterval(async () => {
     ...(s.broken ? ['·', 'broken', String(s.broken)] : []),
     ...(s.finished ? ['·', 'ended'] : []),
   );
-}, 250);
+}, 100);
 
 translate();
