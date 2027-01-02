@@ -1,6 +1,6 @@
 # T-805 — Consolidate monorepo deployable and package layout
 
-**Metadata:** phase 8; status **In review**; priority P0; size L; risk high; depends on T-101; blocks —; suggested owner Kevin.
+**Metadata:** phase 8; status **Merged (#396)**; priority P0; size L; risk high; depends on T-101; blocks —; suggested owner Kevin.
 
 ## Context and why
 

@@ -1,6 +1,6 @@
 # T-808 — Share one v1 route group and generate verified `Location` links
 
-**Metadata:** phase 8; status **In progress**; priority P1; size M; risk medium; depends on T-807 (merged #398); blocks the later Auth/Groups extraction; suggested owner Kevin. Owner authorized implementation on 2026-12-02.
+**Metadata:** phase 8; status **Merged (#405)**; priority P1; size M; risk medium; depends on T-807 (merged #398); suggested owner Kevin. Owner authorized implementation on 2026-12-02.
 
 ## Context and evidence
 
@@ -72,3 +72,8 @@ Revert the route-group signature/call change, then revert named-route generation
 ## Execution prompt
 
 > Work only on T-808 in the authorized Sonivo worktree. Read `AGENTS.md`, `CONTEXT.md`, accepted ADR-0120, Phase 8, T-807 and this ticket. First add characterization tests and pass them against unchanged product code. Then pass one `/api/v1` `RouteGroupBuilder` to extracted v1 endpoint modules at their existing `Program.cs` call sites and order. Convert only the seven listed `Location` values with `LinkGenerator.GetPathByName`, preserving exact relative values and response bodies/statuses. Keep the Tasks literal because no individual GET route exists. Do not add packages, change inline Auth/Group routes, update snapshots or alter middleware/auth/CSRF/rate limits/RLS. Keep docs, tests and code comments in English. Run all validation above and update BOARD/NOW. Do not commit, push, open a PR or merge without explicit Git authorization.
+
+## Delivery record (2027-01-02)
+
+- **FACT:** PR [#405](https://github.com/kevin-esq/sonivo/pull/405) merged into `develop` on 2026-12-02 (`d28901ef`); backend build and tests, frontend build, Playwright E2E, CodeQL, SCA and documentation checks passed.
+- **FACT:** On `develop`, `Program.cs` holds the only `MapGroup("/api/v1")`, and the seven listed `Location` values use `LinkGenerator.GetPathByName`. The Tasks literal is unchanged.

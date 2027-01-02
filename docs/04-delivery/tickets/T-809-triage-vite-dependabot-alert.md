@@ -1,6 +1,6 @@
 # T-809 — Triage the Vite Dependabot High alert
 
-**Metadata:** phase cross-cutting; status **In review**; priority P1; size S; risk medium; depends on none; blocks none; suggested owner Kevin.
+**Metadata:** phase cross-cutting; status **Resolved on develop; alerts stay open for main**; priority P1; size S; risk medium; depends on none; blocks none; suggested owner Kevin.
 
 ## Context and why
 
@@ -34,10 +34,10 @@ No blanket Vite major upgrade, unrelated dependency updates, dependency installa
 
 ## Acceptance criteria
 
-- [ ] Alert state and advisory details are checked at implementation time.
+- [x] Alert state and advisory details are checked at implementation time.
 - [x] Current dependency paths and installed/resolved versions are recorded. Vite is declared as a development dependency; this inspection does not claim that it reaches a production bundle.
-- [ ] No vulnerable version in the advisory's affected range remains reachable, or the alert is documented as stale with owner disposition. Evidence indicates the alert is stale; owner dismissal remains pending.
-- [ ] No unrelated dependency or application behavior changes.
+- [x] No vulnerable version in the advisory's affected range remains reachable, or the alert is documented as stale with owner disposition. Satisfied for `develop`. The alert is not stale for `main`; see the delivery record.
+- [x] No unrelated dependency or application behavior changes.
 - [ ] Relevant web checks and `git diff --check` pass; exact commands and results are reported.
 
 ## Tests to add or update
@@ -66,3 +66,13 @@ Acceptance passes; evidence and alert disposition are documented; the BOARD refl
 ## Execution prompt
 
 > Work only on T-809 in Sonivo. Read AGENTS.md, current context, applicable accepted decisions, this ticket, and the current dependency manifests and lockfiles. Verify the Dependabot alert at implementation time. Keep all engineering docs, tests, and commit text in English. Reconcile the alert against the resolved dependency graph before changing versions; do not perform a blanket major upgrade. Do not change production behavior or GitHub settings. Report exact commands, package paths, versions, checks, and any unresolved owner decision. Update BOARD.md and .scratch/NOW.md when ticket status changes. Do not commit, push, open a PR, or merge unless current authorization explicitly permits it.
+
+## Delivery record (2027-01-02)
+
+Checked against `origin/develop` at `91f090ff`. This supersedes the 2026-11-30 "stale alert" reading.
+
+- **FACT:** The root `package-lock.json` installs one Vite, `7.3.8` (PR [#343](https://github.com/kevin-esq/sonivo/pull/343)). `npm ls vite launch-editor --all --package-lock-only` shows no `launch-editor`.
+- **FACT:** `npm audit` reports no Vite finding. It reports 5 moderate findings in the `glob`/`minimatch` chain.
+- **FACT:** `gh api repos/kevin-esq/sonivo/dependabot/alerts` shows Vite alerts #2-#7 and #11 open, all on `web/sonivo-web/package-lock.json`. Their ranges start at `8.3.0`, so `7.3.8` is outside them. #4 is High; #11 (GHSA-p4f5-76q4-ffq7, range `>=8.3.0, <8.3.7`) is Critical.
+- **FACT:** The default branch is `main`, which still tracks that manifest and locks Vite `8.3.2`. The alerts are therefore accurate for `main`.
+- **Disposition:** No change on `develop`. Do not dismiss the alerts. Releasing `develop` to `main` removes the affected manifest; confirm afterwards that they closed. The release needs owner authorization.

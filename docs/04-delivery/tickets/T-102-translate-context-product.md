@@ -1,6 +1,6 @@
 # T-102 — Translate context/product documentation
 
-**Metadata:** phase 1; status **In review**; priority P2; size M; risk medium; depends on T-101; blocks T-106; suggested owner Kevin.
+**Metadata:** phase 1; status **Merged (#389)**; priority P2; size M; risk medium; depends on T-101; blocks T-106; suggested owner Kevin.
 
 ## Context and why
 
