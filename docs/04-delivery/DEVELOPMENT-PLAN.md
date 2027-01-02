@@ -6,6 +6,15 @@ their scope limits still apply.
 Written from the code and documents, with a critique by Codex that Claude compared and extended. Nothing here
 was tested with real singers, a projector, multichannel hardware or a pulled cable.
 
+## Product split and business model (set by the owner on 2027-01-02)
+
+- The web app is administration and everything that is paid for.
+- The desktop app is a public karaoke system, close to a DJ application combined with karaoke.
+- With a Sonivo account connected, the desktop app also shows what the person administers and keeps in the
+  cloud. Without one it has local files and local functions only.
+- The desktop app is free, with some ads or sponsored content. Administration and cloud belong to the paid
+  plan, because a native app can be replicated and the lasting value is the plan.
+
 ## Summary
 
 Sonivo already prepares a rehearsal well: a leader orders versions, members open the right one and practise.
@@ -47,31 +56,81 @@ host cannot go from one singer to the next without handling files.
 | Offline | Reliable local folders and saved show on desktop | Downloadable event pack | A pack raises storage, permission and stale-chart rules, and is outside ADR-0098 and ADR-0100 |
 | Scoring | Keep out (ADR-0037) | Reopening it needs a new ADR | Scores without a reference melody mislead |
 
+## Free and paid
+
+Recommendation: **free local karaoke host, paid shared workspaces.**
+
+| Access | What it gets |
+|---|---|
+| Signed out | Local library, import, saved shows, singer rotation, mixing, output devices, projection, recovery; works offline; one sponsor card |
+| Signed in, no paid group | The same, plus account status and a link to the web to join or subscribe |
+| Signed in, member of a covered group | Also the authorized songs, versions, events and files, playable in the app; editing and billing stay on the web; no sponsor on cloud screens |
+| Expired or signed out | Local functions stay; cloud access follows ADR-0113; cached cloud copies are not kept by right of that window |
+
+The paid unit stays the organization (ADR-0113, ADR-0117): invited members use the access their group gives
+them. Rejected: a paid unlock of local functions (contradicts the free app), and a free personal cloud for
+soloists (storage, support and rights costs; needs a new decision).
+
+## Ads
+
+Recommendation: **one static card labelled "Sponsored" on the library or setup screen**, bundled with the app.
+Never on the audience screen or in the live controls; no audio, animation, pre-roll or focus change; a link
+opens the system browser only on click. No ad SDK, tracking or install id, so the signed-out app makes no ad
+request. Sell the placement directly for a period.
+
+| Option | Assessment |
+|---|---|
+| Direct sponsor or own promotion | Recommended. Changing the card needs an app release |
+| Google AdSense in the desktop webview | Not allowed: [AdSense placement rules](https://support.google.com/adsense/answer/1346295) exclude desktop software. Google's webview ad paths are for Android and iOS |
+| A network that supports desktop | Reported to exist; terms, approval and what its SDK collects were not verified. Adds tracking and consent duties |
+
+If a network is used later, Mexico's data protection law, and the GDPR and ePrivacy rules in Europe, require
+notice and in many cases prior consent. This is not legal advice; check before launch.
+
+## What does not fit the split today
+
+| Area | Today | Change |
+|---|---|---|
+| Web | Also practises, runs a rehearsal queue and a stage window | Keep them for paid groups as rehearsal and preview; put public karaoke hosting on the desktop |
+| Desktop | No account, saved show, singer rotation, installer or sponsor card | All are work items below |
+| Sign-in | Native clients registered are Android and iOS (ADR-0094) | A desktop client with system-browser sign-in, credentials in the operating system store, never in the webview |
+| Android | ADR-0098 requires full web parity, including administration | Decide: keep parity, or narrow it to a rehearsal companion with a new ADR |
+| Repository | Public on GitHub, with no licence file | Anyone can read the code, which makes replication easier. No licence means no permission to reuse it, but does not prevent it. Making it private is the owner's call |
+
 ## Order of work
 
 | Step | Work | Size | Needs the owner |
 |---|---|---|---|
-| 1 | Desktop: choose the output device, recover after unplugging, warn on clipping, report lyric problems, audience blackout | M | Listening test |
-| 2 | Desktop: MP3 and AAC import | S | No |
-| 3 | Desktop: saved show queue with singer names | L | Approve the design |
-| 4 | Web: speed in practice; readiness per event song; "Rehearse next event"; stage advances with the plan | M | Visual approval |
-| 5 | Two real sessions: a group rehearsal (web and Android) and a karaoke night (desktop), measuring time to first song, song changes and recovery | M | People, projector, audio interface |
-| 6 | Choose next from what the sessions show: change key, duet lanes, guide selection by voice part | M to L | Yes |
-| 7 | Account sync and native sign-in (ADR-0121), installers and signing | L | Yes; signing certificates cost money |
-| 8 | Release `develop` to `main`, deployment and the open board tickets (see [`FINISH-PLAN.md`](./FINISH-PLAN.md)) | M | Yes; server and access |
+| 1 | Desktop: output device choice and recovery, clipping warning, lyric problems, audience blackout | M | Listening test |
+| 2 | Desktop: MP3 and AAC import (size not verified) | S | Check patent terms before public release |
+| 3 | Desktop: saved show queue with singer rotation | L | Approve the design |
+| 4 | One real karaoke night with a projector and, if used, an audio interface | S | People and hardware |
+| 5 | Public release: installers, updates, signing, privacy notice, sponsor card | L | Yes: signing certificates and a developer account cost money |
+| 6 | Paid connection: desktop sign-in, authorized group and event, play one version; test invited, expired, revoked | L | Yes |
+| 7 | Web: speed in practice, readiness per event song, "Rehearse next event", stage advances with the plan | M | Visual approval |
+| 8 | Choose from real use: change key, duet lanes, guest requests, DJ transitions | M to L | Yes |
+| 9 | Release `develop` to `main`, deployment and open board tickets (see [`FINISH-PLAN.md`](./FINISH-PLAN.md)) | M | Yes; server and access |
 
-Steps 1 to 4 do not depend on the sessions. Codex would run the sessions first; they need people and
-hardware that only the owner can arrange, and the faults in step 1 are already known from the code.
+Web paid-billing launch gates stay separate from the free desktop release. Scoring stays out (ADR-0037).
+
+## Risks
+
+- Venue use of lyrics and recordings may need licences; hosts may also bring karaoke videos the app cannot open.
+- On a shared computer, signing out must leave no credentials, group names or cloud files behind.
+- Lost network, expired sign-in or an unplugged device during a song: the show needs a local fallback.
+- One fixed sponsor card may not pay for sales and support. Do not rely on more ad views.
+- A free desktop user whose trial has ended needs a clear way to buy on the web.
 
 ## Where Claude and Codex differ
 
-- Codex defers key change until sessions show the need. Claude places it right after the queue, because it is a
-  common karaoke request. Neither has user evidence.
-- Codex did not raise MP3 and AAC. Claude puts them early: without them most karaoke libraries do not open.
+- Codex would move MP3 only if test libraries need it. Claude puts it early: karaoke libraries commonly use MP3.
+- Codex places change of key after more sessions. Claude would take it first among step 8, as a common karaoke
+  request. Neither has user evidence.
 
 ## Decisions for the owner
 
-1. Is the karaoke host a target user now, or only singing groups first?
-2. Is the app for your own group, or to be sold? Selling brings licensing, signing and support.
-3. Which audio interface, if any, must be supported?
-4. Should a soloist be able to use Sonivo in the cloud without creating a group?
+1. Approve the free and paid boundary and the single sponsor card.
+2. Android: full parity, or rehearsal companion?
+3. Should the repository stay public?
+4. Is a budget available for code signing and an Apple developer account?
+5. Which audio interface, if any, must be supported?
