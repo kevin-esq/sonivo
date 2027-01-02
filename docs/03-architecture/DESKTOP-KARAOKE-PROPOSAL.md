@@ -123,7 +123,8 @@ cargo run --release --manifest-path apps/desktop/src-tauri/Cargo.toml
    Pending: a check of drag and drop
    by hand and the move to the shared React UI.
 3. Karaoke: **started.** An `.lrc` file in the track folder shows the current and next line, also in a second
-   window that can fill another monitor. Pending: word timing, lyrics from the account, singer queue.
+   window that can fill another monitor. Word stamps (enhanced LRC) highlight the sung part.
+   Pending: lyrics from the account, singer queue.
 4. Sync with the Sonivo account and offline use. Needs token-based sign-in for native clients (see the
    native client contract in [`API.md`](./API.md)).
 

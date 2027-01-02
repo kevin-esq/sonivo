@@ -89,17 +89,18 @@ function translate() {
   say(...message);
 }
 
-let words = { now: '', next: '' };
+let words = { sung: '', rest: '', next: '' };
 
 // Sends a line to both screens only when it changes, or when a new screen asks for it.
 function showLyrics(seconds, force) {
   const lines = session?.lines ?? [];
   const index = lineAt(lines, seconds);
-  const now = lines[index]?.text ?? '';
+  const [sung, rest] = sungParts(lines[index], seconds);
   const next = lines[index + 1]?.text ?? '';
-  if (!force && now === words.now && next === words.next) return;
-  words = { now, next };
-  $('now').textContent = now;
+  if (!force && sung === words.sung && rest === words.rest && next === words.next) return;
+  words = { sung, rest, next };
+  $('sung').textContent = sung;
+  $('rest').textContent = rest;
   $('next').textContent = next;
   emit('lyrics', words);
 }

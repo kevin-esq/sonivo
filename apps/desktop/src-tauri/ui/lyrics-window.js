@@ -2,8 +2,7 @@ const { listen, emit } = window.__TAURI__.event;
 const screen = window.__TAURI__.window.getCurrentWindow();
 
 listen('lyrics', ({ payload }) => {
-  document.getElementById('now').textContent = payload.now;
-  document.getElementById('next').textContent = payload.next;
+  for (const id of ['sung', 'rest', 'next']) document.getElementById(id).textContent = payload[id];
 });
 // A window opened in the middle of a song asks for the current line.
 emit('lyrics-ready');
