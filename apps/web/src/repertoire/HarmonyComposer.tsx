@@ -222,11 +222,11 @@ export function HarmonyComposer({
         {libraryOpen ? <section className="grid shrink-0 gap-2 border-b border-border-subtle bg-surface p-4 sm:grid-cols-2 lg:grid-cols-3" aria-label={t('harmony.progressionLibrary')}>
           {PROGRESSION_PRESETS.map(preset => <button key={preset.id} type="button" className="min-h-14 rounded-lg border border-border-subtle bg-surface-hover px-4 py-3 text-left hover:border-primary hover:bg-surface-hover" onClick={() => applyPreset(preset.degrees)}>
             <span className="block text-sm font-semibold">{t(`harmony.progression.${preset.id}` as never)}</span>
-            <span className="mt-1 block font-mono text-xs text-ink/55">{preset.degrees.map(degree => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][degree - 1]).join(' · ')}</span>
+            <span className="mt-1 block font-mono text-xs text-muted">{preset.degrees.map(degree => ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][degree - 1]).join(' · ')}</span>
           </button>)}
         </section> : null}
         <nav aria-label={t('harmony.sections')} className="flex shrink-0 items-center gap-2 overflow-x-auto border-b border-border-subtle bg-surface px-4 py-3 lg:px-6">
-          {progression.sections.map(section => <button key={section.id} type="button" onClick={() => setActiveSectionId(section.id)} className={`min-h-10 shrink-0 rounded-lg px-4 text-sm font-semibold ${section.id === activeSection?.id ? 'bg-primary text-primary-foreground' : 'bg-surface-hover text-muted hover:bg-primary/10'}`}>{section.name}</button>)}
+          {progression.sections.map(section => <button key={section.id} type="button" onClick={() => setActiveSectionId(section.id)} className={`min-h-10 shrink-0 rounded-lg px-4 text-sm font-semibold ${section.id === activeSection?.id ? 'bg-primary-strong text-primary-foreground' : 'bg-surface-hover text-muted hover:bg-primary/10'}`}>{section.name}</button>)}
           <Button type="button" variant="ghost" size="sm" className="shrink-0 text-ink hover:bg-primary/10" onClick={addSection} disabled={progression.sections.length >= 32}><Plus aria-hidden="true" className="mr-1 size-4" />{t('harmony.addSection')}</Button>
           {progression.sections.length > 1 ? <Button type="button" variant="ghost" size="sm" className="size-11 p-0 text-muted hover:bg-primary/10 hover:text-ink" aria-label={t('harmony.removeSection')} onClick={removeSection}><Trash2 aria-hidden="true" className="size-4" /></Button> : null}
           {activeSection ? <input aria-label={t('harmony.renameSection')} className="ml-auto h-10 w-36 rounded-lg border border-border-subtle bg-surface-hover px-3 text-sm" value={activeSection.name} maxLength={64} onChange={event => updateSection(activeSection.id, section => ({ ...section, name: event.target.value }))} onBlur={() => { if (!activeSection.name.trim()) updateSection(activeSection.id, section => ({ ...section, name: t('harmony.defaultSection') })) }} /> : null}
@@ -237,7 +237,7 @@ export function HarmonyComposer({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm text-ink/65">
               <span>{t('harmony.duration')}</span>
-              {DURATIONS.map(duration => <button key={duration} type="button" aria-pressed={durationTicks === duration} className={`min-h-10 min-w-10 rounded-md px-2 font-mono ${durationTicks === duration ? 'bg-primary text-primary-foreground' : 'bg-surface-hover hover:bg-primary/10'}`} onClick={() => setDurationTicks(duration)}>{duration === 16 ? '1/1' : duration === 12 ? '3/4' : duration === 8 ? '1/2' : duration === 6 ? '3/8' : duration === 4 ? '1/4' : duration === 2 ? '1/8' : '1/16'}</button>)}
+              {DURATIONS.map(duration => <button key={duration} type="button" aria-pressed={durationTicks === duration} className={`min-h-10 min-w-10 rounded-md px-2 font-mono ${durationTicks === duration ? 'bg-primary-strong text-primary-foreground' : 'bg-surface-hover hover:bg-primary/10'}`} onClick={() => setDurationTicks(duration)}>{duration === 16 ? '1/1' : duration === 12 ? '3/4' : duration === 8 ? '1/2' : duration === 6 ? '3/8' : duration === 4 ? '1/4' : duration === 2 ? '1/8' : '1/16'}</button>)}
             </div>
             <div className="flex items-center gap-2">
               <Button type="button" variant="secondary" size="sm" onClick={() => updateSection(activeSection!.id, section => ({ ...section, bars: section.bars.length > 1 ? section.bars.slice(0, -1) : section.bars }))} disabled={!activeSection || activeSection.bars.length <= 1}><Minus aria-hidden="true" className="mr-1 size-4" />{t('harmony.removeBar')}</Button>
@@ -253,7 +253,7 @@ export function HarmonyComposer({
               return <article key={`${activeSection.id}-${barIndex}`} className="min-h-52 rounded-xl border border-border-subtle bg-surface p-3 shadow-lg shadow-primary/5">
                 <header className="mb-3 flex items-center justify-between border-b border-border-subtle pb-2">
                   <h2 className="text-sm font-bold">{t('harmony.bar', { number: barIndex + 1 })}</h2>
-                  <span className="text-xs tabular-nums text-ink/45">{used}/{barTicks}</span>
+                  <span className="text-xs tabular-nums text-muted">{used}/{barTicks}</span>
                 </header>
                 <div className="mb-3 flex min-h-14 flex-wrap content-start gap-2">
                   {bar.map((slot, slotIndex) => <div key={`${slot.chord}-${slotIndex}`} className="flex items-center gap-1 rounded-lg border border-primary/30 bg-primary/10 px-2 py-1.5">
@@ -261,13 +261,13 @@ export function HarmonyComposer({
                     <select aria-label={t('harmony.chordDuration', { chord: slot.chord })} className="max-w-14 bg-transparent text-[10px] text-muted" value={slot.durationTicks} onChange={event => setChordDuration(barIndex, slotIndex, Number(event.target.value))}>
                       {DURATIONS.map(value => <option key={value} value={value} className="bg-surface-hover">{value === 16 ? '1/1' : value === 12 ? '3/4' : value === 8 ? '1/2' : value === 6 ? '3/8' : value === 4 ? '1/4' : value === 2 ? '1/8' : '1/16'}</option>)}
                     </select>
-                    <button type="button" className="grid size-7 place-items-center rounded text-ink/45 hover:bg-primary/10 hover:text-ink" aria-label={t('harmony.removeChord', { chord: slot.chord })} onClick={() => removeChord(barIndex, slotIndex)}><Minus aria-hidden="true" className="size-3.5" /></button>
+                    <button type="button" className="grid size-7 place-items-center rounded text-muted hover:bg-primary/10 hover:text-ink" aria-label={t('harmony.removeChord', { chord: slot.chord })} onClick={() => removeChord(barIndex, slotIndex)}><Minus aria-hidden="true" className="size-3.5" /></button>
                   </div>)}
-                  {!bar.length ? <p className="py-2 text-xs text-ink/40">{t('harmony.emptyBar')}</p> : null}
+                  {!bar.length ? <p className="py-2 text-xs text-muted">{t('harmony.emptyBar')}</p> : null}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {chordOptions.map(item => <button key={`${item.degree}-${item.chord}`} type="button" disabled={!remaining} onClick={() => addChord(item.chord, barIndex)} className="flex min-h-10 min-w-12 flex-col items-center justify-center rounded-md bg-surface-hover px-2 text-xs hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-35">
-                    <span className="font-semibold">{item.chord}</span><span className="text-[10px] text-ink/45">{item.degree}</span>
+                    <span className="font-semibold">{item.chord}</span><span className="text-[10px] text-muted">{item.degree}</span>
                   </button>)}
                 </div>
               </article>

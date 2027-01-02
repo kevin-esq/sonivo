@@ -325,7 +325,8 @@ export function deriveGroupThemeTokens(input: GroupThemeInput): Record<string, s
   const shell = neutral(theme === 'dark' ? DARK_SHELL : LIGHT_SHELL);
   const shellHover = mix(theme === 'dark' ? '#1a2436' : '#f1f5f9', primary, tint * 1.6);
   const shellBorder = neutral(theme === 'dark' ? '#22304a' : '#e2e8f0');
-  const inkBg = surfaceHover;
+  // Ink also sits on 15% primary chips and avatars, so clamp against that tint.
+  const inkBg = mix(surfaceHover, primary, 0.15);
 
   const tokens: Record<string, string> = {
     ...brand,

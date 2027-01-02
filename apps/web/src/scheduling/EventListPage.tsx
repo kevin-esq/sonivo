@@ -212,6 +212,7 @@ export function EventListPage({ user }: { user: CurrentUser }) {
       {events === null ? (
         <GroupListSkeleton rows={3} label={t('schedule.loadingEvents')} />
       ) : events.length === 0 ? (
+        listError ? null :
         <GroupEmptyState
           icon={CalendarDays}
           title={t('schedule.emptyEventsTitle')}

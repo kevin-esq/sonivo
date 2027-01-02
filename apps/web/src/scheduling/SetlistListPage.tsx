@@ -197,6 +197,7 @@ export function SetlistListPage({ user }: { user: CurrentUser }) {
       {setlists === null ? (
         <GroupListSkeleton rows={4} label={t('schedule.loadingSetlists')} />
       ) : setlists.length === 0 ? (
+        listError ? null :
         <GroupEmptyState
           icon={ListMusic}
           title={t('schedule.emptySetlistsTitle')}
