@@ -1,70 +1,153 @@
 const { invoke } = window.__TAURI__.core;
+const { listen } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
-const say = (text) => ($('status').textContent = text);
-let tracks = [];
-let shown = 0; // Only new positions overwrite the status, so errors stay readable.
+
+let locale = STRINGS[localStorage.getItem('locale')] ? localStorage.getItem('locale') : 'es';
+const t = (key) => STRINGS[locale][key];
+
+let session = null; // { names, channels, seconds, mix }
+let message = []; // Keys and literals, kept so that a language change can redraw the line.
+let dragging = false;
+
+function say(...parts) {
+  message = parts;
+  $('status').textContent = parts.map((p) => STRINGS[locale][p] ?? p).join(' ');
+}
+
+// The back end answers with a code or an English detail; only localized copy is shown.
+const fail = (error) => {
+  console.error(error);
+  say(STRINGS[locale][error] ? error : 'actionFailed');
+};
+
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 // Solo wins over mute, as on a hardware mixer.
 function applyMix() {
-  const soloed = tracks.some((t) => t.solo);
-  tracks.forEach((t, track) => {
-    const audible = soloed ? t.solo : !t.mute;
-    invoke('set_gain', { track, gain: audible ? t.gain : 0 }).catch(say);
+  const soloed = session.mix.some((m) => m.solo);
+  session.mix.forEach((m, track) => {
+    const audible = soloed ? m.solo : !m.mute;
+    invoke('set_gain', { track, gain: audible ? m.gain : 0 }).catch(fail);
   });
 }
 
-function toggle(track, key, label, name) {
+function toggle(mix, key, name) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = label;
-  button.setAttribute('aria-label', `${label}: ${name}`);
-  button.setAttribute('aria-pressed', 'false');
+  button.textContent = t(key);
+  button.setAttribute('aria-label', `${t(key)}: ${name}`);
+  button.setAttribute('aria-pressed', String(mix[key]));
   button.onclick = () => {
-    track[key] = !track[key];
-    button.setAttribute('aria-pressed', String(track[key]));
+    mix[key] = !mix[key];
+    button.setAttribute('aria-pressed', String(mix[key]));
     applyMix();
   };
   return button;
 }
 
-$('open').onsubmit = async (event) => {
-  event.preventDefault();
-  say('Cargando…');
-  try {
-    const names = await invoke('open_folder', { path: $('path').value.trim() });
-    tracks = names.map(() => ({ gain: 0.5, mute: false, solo: false }));
-    $('tracks').replaceChildren(
-      ...names.map((name, index) => {
-        const row = document.createElement('div');
-        row.className = 'track';
-        const title = document.createElement('span');
-        title.textContent = name;
-        const volume = document.createElement('input');
-        Object.assign(volume, { type: 'range', min: 0, max: 1, step: 0.01, value: 0.5 });
-        volume.setAttribute('aria-label', `Volumen: ${name}`);
-        volume.oninput = () => {
-          tracks[index].gain = Number(volume.value);
-          applyMix();
-        };
-        row.append(title, volume, toggle(tracks[index], 'mute', 'Silencio', name), toggle(tracks[index], 'solo', 'Solo', name));
-        return row;
-      }),
-    );
-    $('play').disabled = $('pause').disabled = false;
-    say(`${names.length} pistas`);
-  } catch (error) {
-    say(String(error));
+function outputSelect(mix, track, name) {
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', `${t('output')}: ${name}`);
+  for (let first = 0; first + 2 <= session.channels; first += 2) {
+    select.add(new Option(`${t('output')} ${first + 1}-${first + 2}`, first));
   }
+  select.value = mix.output;
+  select.disabled = select.options.length < 2;
+  select.onchange = () => {
+    mix.output = Number(select.value);
+    invoke('set_output', { track, output: mix.output }).catch(fail);
+  };
+  return select;
+}
+
+function drawTracks() {
+  $('tracks').replaceChildren(
+    ...(session?.names ?? []).map((name, index) => {
+      const mix = session.mix[index];
+      const row = document.createElement('div');
+      row.className = 'track';
+      const title = document.createElement('span');
+      title.textContent = name;
+      const volume = document.createElement('input');
+      Object.assign(volume, { type: 'range', min: 0, max: 1, step: 0.01, value: mix.gain });
+      volume.setAttribute('aria-label', `${t('volume')}: ${name}`);
+      volume.oninput = () => {
+        mix.gain = Number(volume.value);
+        applyMix();
+      };
+      row.append(title, volume, toggle(mix, 'mute', name), toggle(mix, 'solo', name), outputSelect(mix, index, name));
+      return row;
+    }),
+  );
+}
+
+function translate() {
+  document.documentElement.lang = locale;
+  for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
+  $('seek').setAttribute('aria-label', t('position'));
+  drawTracks();
+  say(...message);
+}
+
+async function open(path) {
+  say('loading');
+  try {
+    const { names, channels, seconds } = await invoke('open_folder', { path });
+    const mix = names.map(() => ({ gain: 0.5, mute: false, solo: false, output: 0 }));
+    session = { names, channels, seconds, mix };
+    Object.assign($('seek'), { max: seconds, value: 0 });
+    for (const id of ['play', 'pause', 'restart', 'seek']) $(id).disabled = false;
+    drawTracks();
+    say(String(names.length), 'tracks');
+  } catch (error) {
+    // The previous folder, if any, stays loaded.
+    fail(STRINGS[locale][error] ? error : 'openFailed');
+  }
+}
+
+const seek = (seconds) => invoke('seek', { seconds }).catch(fail);
+
+$('language').value = locale;
+$('language').onchange = () => {
+  locale = $('language').value;
+  localStorage.setItem('locale', locale);
+  translate();
+};
+$('open').onsubmit = (event) => {
+  event.preventDefault();
+  open($('path').value.trim());
+};
+listen('tauri://drag-drop', ({ payload }) => {
+  if (!payload.paths.length) return;
+  $('path').value = payload.paths[0];
+  open(payload.paths[0]);
+});
+$('play').onclick = () => invoke('play').catch(fail);
+$('pause').onclick = () => invoke('pause').catch(fail);
+$('restart').onclick = () => seek(0);
+$('seek').oninput = () => (dragging = true);
+$('seek').onchange = async () => {
+  await seek(Number($('seek').value));
+  dragging = false;
 };
 
-$('play').onclick = () => invoke('play').catch(say);
-$('pause').onclick = () => invoke('pause').catch(say);
-
+let shown = '';
 setInterval(async () => {
-  if (!tracks.length) return;
+  if (!session) return;
   const s = await invoke('status').catch(() => null);
-  if (s && s.seconds !== shown) {
-    shown = s.seconds;
-    say(`${s.seconds.toFixed(1)} s · bloques sin datos: ${s.starved} · xruns: ${s.xruns}${s.broken ? ` · pistas con error: ${s.broken}` : ''}${s.finished ? ' · fin' : ''}`);
-  }
+  if (!s) return;
+  if (!dragging) $('seek').value = s.position;
+  $('time').textContent = `${clock(s.position)} / ${clock(session.seconds)}`;
+  // Only a change overwrites the line, so that errors stay readable.
+  const health = [s.starved, s.xruns, s.broken, s.finished].join();
+  if (health === shown) return;
+  shown = health;
+  if (!s.starved && !s.xruns && !s.broken && !s.finished) return say(String(session.names.length), 'tracks');
+  say(
+    'starved', `${s.starved} · xruns: ${s.xruns}`,
+    ...(s.broken ? ['·', 'broken', String(s.broken)] : []),
+    ...(s.finished ? ['·', 'ended'] : []),
+  );
 }, 250);
+
+translate();

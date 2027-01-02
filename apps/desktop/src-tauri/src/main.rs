@@ -14,30 +14,61 @@ struct Current(Mutex<Option<Player>>);
 impl Current {
     fn with<T>(
         &self,
-        action: impl FnOnce(&Player) -> sonivo_engine::Result<T>,
+        action: impl FnOnce(&mut Player) -> sonivo_engine::Result<T>,
     ) -> Result<T, String> {
-        let guard = self.0.lock().map_err(|e| e.to_string())?;
-        let player = guard.as_ref().ok_or("no folder is open")?;
+        let mut guard = self.0.lock().map_err(|e| e.to_string())?;
+        let player = guard.as_mut().ok_or("no folder is open")?;
         action(player).map_err(|e| e.to_string())
     }
 }
 
 #[derive(Clone, serde::Serialize)]
 struct Status {
-    seconds: f64,
+    position: f64,
     starved: u64,
     xruns: u64,
     broken: u64,
     finished: bool,
 }
 
+#[derive(serde::Serialize)]
+struct Folder {
+    names: Vec<String>,
+    channels: usize,
+    seconds: f64,
+}
+
+/// Engine failures the window has its own text for; the rest travel as English detail.
+fn code(error: impl std::fmt::Display) -> String {
+    match error.to_string().as_str() {
+        "no WAV or FLAC files" => "noFiles".into(),
+        "no output device" => "noDevice".into(),
+        other => other.into(),
+    }
+}
+
 // Async so that decoding the first second of every file does not freeze the window.
 #[tauri::command]
-async fn open_folder(path: String, current: State<'_, Current>) -> Result<Vec<String>, String> {
-    let player = Player::open(&PathBuf::from(path), 0.5, None, &[]).map_err(|e| e.to_string())?;
-    let names = player.names.clone();
+async fn open_folder(path: String, current: State<'_, Current>) -> Result<Folder, String> {
+    let player = Player::open(&PathBuf::from(path), 0.5, None, &[]).map_err(code)?;
+    let folder = Folder {
+        names: player.names.clone(),
+        channels: player.channels,
+        seconds: player.seconds,
+    };
     *current.0.lock().map_err(|e| e.to_string())? = Some(player);
-    Ok(names)
+    Ok(folder)
+}
+
+// Async for the same reason: seeking reopens every file.
+#[tauri::command]
+async fn seek(seconds: f64, current: State<'_, Current>) -> Result<(), String> {
+    current.with(|player| player.seek(seconds))
+}
+
+#[tauri::command]
+fn set_output(track: usize, output: usize, current: State<Current>) -> Result<(), String> {
+    current.with(|player| player.set_output(track, output))
 }
 
 #[tauri::command]
@@ -63,7 +94,7 @@ fn status(current: State<Current>) -> Result<Status, String> {
     current.with(|player| {
         let stats = &player.stats;
         Ok(Status {
-            seconds: stats.frames.load(Relaxed) as f64 / f64::from(player.rate),
+            position: player.position(),
             starved: stats.starved.load(Relaxed),
             xruns: stats.xruns.load(Relaxed),
             broken: stats.load_errors.load(Relaxed),
@@ -80,6 +111,8 @@ fn main() {
             play,
             pause,
             set_gain,
+            set_output,
+            seek,
             status
         ])
         .run(tauri::generate_context!())

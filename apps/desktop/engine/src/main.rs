@@ -103,7 +103,7 @@ fn play(dir: &Path, options: &[String]) -> Result<()> {
         }
     }
 
-    let player = Player::open(dir, gain, buffer, &routes)?;
+    let mut player = Player::open(dir, gain, buffer, &routes)?;
     let started = Instant::now();
     player.play()?;
     let stats = &player.stats;
