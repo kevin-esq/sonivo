@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- shortcut: Spanish-only spike screen; replaced by the localized React UI in phase 2. -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sonivo Desktop</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 16px; color-scheme: light dark; }
+      form, .transport, .track { display: flex; gap: 8px; align-items: center; }
+      form input { flex: 1; }
+      .track { padding: 4px 0; }
+      .track span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      button[aria-pressed="true"] { font-weight: 700; outline: 2px solid; }
+    </style>
+  </head>
+  <body>
+    <h1>Pistas</h1>
+    <form id="open">
+      <label for="path">Carpeta de pistas (WAV o FLAC)</label>
+      <input id="path" required />
+      <button>Abrir</button>
+    </form>
+    <p class="transport">
+      <button id="play" disabled>Reproducir</button>
+      <button id="pause" disabled>Pausar</button>
+      <span id="status" role="status"></span>
+    </p>
+    <div id="tracks"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

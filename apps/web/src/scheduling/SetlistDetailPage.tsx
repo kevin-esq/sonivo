@@ -541,7 +541,7 @@ export function SetlistDetailPage({ user, groupId, setlistId }: { user: CurrentU
               </Button>
             ) : null}
           </div>
-          <p className="text-xs text-muted sm:text-sm">{t('setlist.compositionHint')}</p>
+          {isOwner ? <p className="text-xs text-muted sm:text-sm">{t('setlist.compositionHint')}</p> : null}
 
           {draft.length === 0 ? (
             <EmptyPanel

@@ -6,6 +6,25 @@ Architecture Decision Records.
 
 Only **ACCEPTED** ADRs bind implementation. Newest first.
 
+## ADR-0121 — Desktop app for karaoke and group audio (Tauri 2, Rust engine)
+
+- **Status:** **ACCEPTED** — owner approved Windows and macOS with Tauri on 2027-01-01 and delegated approval of the analysed proposal, its new project and dependencies.
+- **Amends:** the firewalls of ADR-0029, ADR-0031 and ADR-0037 for the desktop app only: a multitrack mixer and several simultaneous tracks are allowed there. The web app is unchanged. Karaoke scoring stays out.
+- **Analysis:** [`DESKTOP-KARAOKE-PROPOSAL.md`](./DESKTOP-KARAOKE-PROPOSAL.md).
+
+### Decision
+
+1. `apps/desktop` holds a Tauri 2 app (stable line) that will reuse the React UI. Audio lives in the Rust crate `apps/desktop/engine`, never in the webview.
+2. Dependencies: `cpal` (Apache-2.0) for devices, `symphonia` (MPL-2.0) for decoding, `rtrb` (MIT or Apache-2.0) for real-time queues, `tauri` (MIT or Apache-2.0) for the shell. A pitch-shift library is added only with the feature that needs it; prefer an MIT one such as Signalsmith Stretch.
+3. The engine streams from disk and has one clock for all tracks. Tracks have gain and an output pair. No fixed track limit.
+4. ASIO stays behind a Cargo feature that is off. Enabling it needs the owner to accept either GPLv3 for the whole app or Steinberg's proprietary agreement.
+5. Audio files stay on the computer; nothing new is uploaded. Server sync and native sign-in come later and need their own ticket.
+
+### Consequences
+
+- The repository gains a Rust toolchain. The desktop crate is not part of the .NET solution, the npm workspaces or CI yet.
+- macOS cannot be built or tested on the current Windows computer.
+
 ## ADR-0120 — Version public REST API under `/api/v1`
 
 - **Status:** **ACCEPTED** — owner explicitly approved implementation on 2026-11-28.

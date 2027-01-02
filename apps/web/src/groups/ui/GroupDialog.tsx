@@ -224,7 +224,7 @@ export function GroupDialog({
         'min-h-0 space-y-4 overflow-y-auto px-5 py-4',
         fitContent ? 'flex-1 sm:max-h-[calc(85dvh-10rem)] sm:flex-none' : 'flex-1',
       )}>
-        <div className={confirmingDiscard ? 'hidden' : undefined} aria-hidden={confirmingDiscard}>
+        <div className={confirmingDiscard ? 'hidden' : 'space-y-4'} aria-hidden={confirmingDiscard}>
           {typeof children === 'function' ? children(requestClose) : children}
         </div>
         {confirmingDiscard ? (

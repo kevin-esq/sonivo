@@ -221,7 +221,7 @@ export function GroupResourcesPage() {
           description={t('resources.emptyBody')}
         />
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.map((item) => (
             <ResourceCard key={item.id} item={item} groupId={group.id} lang={lang} t={t} />
           ))}

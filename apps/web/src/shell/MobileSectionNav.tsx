@@ -35,7 +35,7 @@ export function MobileSectionNav({ items, label, className, action }: {
       ref={ref}
       aria-label={label}
       data-testid="mobile-section-nav"
-      className="no-scrollbar relative flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 pb-3 pt-1"
+      className="no-scrollbar relative flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 pb-3 pt-1 [mask-image:linear-gradient(to_right,transparent,black_1rem,black_calc(100%-1.5rem),transparent)]"
     >
       {items.map((item) => (
         <AppNavLink
