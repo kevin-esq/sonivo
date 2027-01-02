@@ -73,8 +73,6 @@
   }
 
   button.sonivo-tab-trigger[data-tab-surface="score"][aria-selected="true"] {
-    background-color: var(--brand-primary, var(--color-primary-strong));
-    color: var(--brand-on-primary, var(--color-primary-foreground));
     border: 1px solid color-mix(in srgb, var(--brand-on-primary, #ffffff) 42%, transparent);
     border-radius: 0.75rem;
     min-height: 2.75rem;

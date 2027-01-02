@@ -90,7 +90,7 @@ export function GroupContextRail({ groupId }: { groupId: string }) {
                       : 'border-border-subtle bg-surface text-ink hover:bg-surface-hover',
                   )}
                 >
-                  <span className={cn('text-[10px] uppercase', active ? 'text-primary-foreground/80' : 'text-muted')}>
+                  <span className={cn('text-[10px] uppercase', active ? 'text-primary-foreground' : 'text-muted')}>
                     {weekdayShort(day, lang).slice(0, 3)}
                   </span>
                   <span className="text-sm font-semibold">{day.getDate()}</span>

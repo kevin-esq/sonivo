@@ -53,7 +53,7 @@ export function CuentaPreferencesPage() {
                 <p className="mt-1 text-sm text-muted">{t('account.themeHint')}</p>
                 <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-border-subtle bg-canvas p-1" role="group" aria-label={t('account.theme')}>
                   {themeOptions.map(({ value, labelKey, icon: Icon }) => (
-                    <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${theme === value ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted hover:bg-surface-hover hover:text-ink'}`}>
+                    <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)} className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${theme === value ? 'bg-primary-strong text-primary-foreground shadow-sm' : 'text-muted hover:bg-surface-hover hover:text-ink'}`}>
                       <Icon className="h-4 w-4" aria-hidden="true" />{t(labelKey)}
                     </button>
                   ))}

@@ -43,13 +43,13 @@ export function MobileSectionNav({ items, label, className, action }: {
           to={item.to}
           end={item.end}
           className={({ isActive }) => cn(
-            'flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-sm font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary motion-reduce:transition-none',
+            'flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 max-sm:px-3.5 text-sm font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary motion-reduce:transition-none',
             isActive
               ? 'border-transparent bg-primary-strong text-primary-foreground'
               : 'border-shell-border bg-shell text-shell-foreground/80 hover:bg-shell-hover',
           )}
         >
-          <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <item.icon className="h-4 w-4 shrink-0 max-sm:hidden" aria-hidden="true" />
           {item.label}
         </AppNavLink>
       ))}

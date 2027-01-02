@@ -89,10 +89,10 @@ export function HarmonyPianoKeyboard({ chord }: { chord: string }) {
     <section className="space-y-3 rounded-xl border border-white/10 bg-[#202020] p-4" aria-label={t('harmony.piano')}>
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-sm font-semibold">{t('harmony.piano')}</h2>
+          <h2 className="text-sm font-semibold text-white">{t('harmony.piano')}</h2>
           <p className="mt-1 text-xs text-white/50">{t('harmony.pianoHint', { chord })}</p>
         </div>
-        <span className="text-xs text-white/45">A3–A5</span>
+        <span className="text-xs text-white/60">A3–A5</span>
       </header>
       {audioError ? <p role="alert" className="text-xs text-red-300">{t('harmony.pianoUnavailable')}</p> : null}
       <div className="relative h-36 overflow-hidden rounded-md bg-[#111]" role="group" aria-label={t('harmony.piano')}>

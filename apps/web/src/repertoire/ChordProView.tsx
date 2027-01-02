@@ -57,7 +57,7 @@ function ChordProLineView({
         <span key={index} className="inline-block whitespace-pre">
           {hasChord ? (
             <span
-              className="block min-h-[1.15em] text-sm font-semibold text-[var(--color-score-accent)]"
+              className="block min-h-[1.15em] text-sm font-semibold text-primary-ink"
               data-chord={segment.chord ?? undefined}
             >
               {segment.chord && segment.chord.length > 0 ? segment.chord : '\u00A0'}
@@ -154,6 +154,7 @@ export function RehearsalBodyView({
   }
   return (
     <pre
+      tabIndex={0}
       className="max-h-[min(70vh,40rem)] overflow-y-auto whitespace-pre-wrap rounded-2xl border border-[var(--color-score-border)] bg-[var(--color-score-paper)] p-5 font-sans text-base leading-relaxed text-[var(--color-score-ink)]"
       data-testid={plainTestId}
     >

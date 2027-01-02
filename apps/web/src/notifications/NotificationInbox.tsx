@@ -164,7 +164,7 @@ export function NotificationInbox({
       {scope === 'account' ? (
         <div className="flex flex-wrap gap-2" role="group" aria-label={t('notifications.filterLabel')}>
           {(['all', 'security', 'groups'] as const).map((filter) => (
-            <button key={filter} type="button" aria-pressed={accountFilter === filter} onClick={() => setAccountFilter(filter)} className={`min-h-11 rounded-xl border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${accountFilter === filter ? 'border-primary bg-primary text-primary-foreground' : 'border-border-subtle bg-surface text-muted hover:bg-surface-hover hover:text-ink'}`}>
+            <button key={filter} type="button" aria-pressed={accountFilter === filter} onClick={() => setAccountFilter(filter)} className={`min-h-11 rounded-xl border px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none ${accountFilter === filter ? 'border-primary bg-primary-strong text-primary-foreground' : 'border-border-subtle bg-surface text-muted hover:bg-surface-hover hover:text-ink'}`}>
               {t(filter === 'all' ? 'notifications.filterAll' : filter === 'security' ? 'notifications.filterSecurity' : 'notifications.filterGroups')}
             </button>
           ))}

@@ -35,7 +35,6 @@ import { useRailPresence } from './railPresence'
 import { BrandPreviewContext, type BrandPreviewDraft } from './brandPreview'
 import { useGroupLive } from '../groups/useGroupLive'
 import { GroupTopBar } from './GroupTopBar'
-import { ShellHeaderBrand } from './ShellHeaderBrand'
 import { GroupContextRail } from './GroupContextRail'
 import { Button } from '../ui/button'
 import { useAudioPlayer } from '../repertoire/AudioPlayerContext'
@@ -375,10 +374,8 @@ export function GroupWorkspace({
             navigate={navigate}
           />
         ) : (
-          <header className="flex h-16 shrink-0 bg-shell">
-            <ShellHeaderBrand group pinned={sidebar.pinned} onToggle={sidebar.toggle}>
-              <BrandLockup to={routes.home} shell />
-            </ShellHeaderBrand>
+          <header className="flex h-16 shrink-0 items-center bg-shell px-4">
+            <BrandLockup to={routes.home} shell />
           </header>
         )}
       <div className="flex min-h-0 flex-1">

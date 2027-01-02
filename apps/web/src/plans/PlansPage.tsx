@@ -366,18 +366,19 @@ function UsageRow({
   const ratio = metric.limit && metric.limit > 0 ? Math.min(1, metric.used / metric.limit) : 0
   const near = metric.limit !== null && metric.limit > 0 && metric.used / metric.limit >= 0.8
   return (
-    <div className="space-y-1">
-      <div className="flex items-center justify-between text-xs">
-        <dt className="text-muted">{label}</dt>
-        <dd className="tabular-nums text-ink">
-          {metric.used}
-          {metric.limit === null ? ` · ${t('plans.unlimited')}` : ` / ${metric.limit} · ${t('plans.remainingCount', { count: Math.max(0, metric.limit - metric.used) })}`}
-        </dd>
-      </div>
+    // Only dt/dd may sit inside a dl group, so the bar is a second dd.
+    <div className="flex flex-wrap items-center justify-between gap-y-1">
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="text-xs tabular-nums text-ink">
+        {metric.used}
+        {metric.limit === null ? ` · ${t('plans.unlimited')}` : ` / ${metric.limit} · ${t('plans.remainingCount', { count: Math.max(0, metric.limit - metric.used) })}`}
+      </dd>
       {metric.limit !== null ? (
-        <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={metric.limit} aria-valuenow={Math.min(metric.used, metric.limit)} className="h-1.5 overflow-hidden rounded-full bg-surface-hover">
-          <div className={cn('h-full rounded-full', near ? 'bg-warning' : 'bg-primary')} style={{ width: `${Math.round(ratio * 100)}%` }} />
-        </div>
+        <dd className="w-full">
+          <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={metric.limit} aria-valuenow={Math.min(metric.used, metric.limit)} className="h-1.5 overflow-hidden rounded-full bg-surface-hover">
+            <div className={cn('h-full rounded-full', near ? 'bg-warning' : 'bg-primary')} style={{ width: `${Math.round(ratio * 100)}%` }} />
+          </div>
+        </dd>
       ) : null}
     </div>
   )

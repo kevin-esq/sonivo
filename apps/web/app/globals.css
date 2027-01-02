@@ -180,8 +180,9 @@
   --color-shell-hover: #f1f5f9;
   --color-surface: #ffffff;
   --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-primary-ink: #6d4ee0;
+  /* AA on canvas and tinted surfaces, not only on white. */
+  --color-muted: #56657a;
+  --color-primary-ink: #5b3dd1;
   --color-surface-hover: #f8fafc;
   --color-border-subtle: #e2e8f0;
   --color-score-paper: var(--color-surface);

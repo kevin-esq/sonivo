@@ -1452,7 +1452,7 @@ function PeopleTab({
     >
       {label}
       {count === undefined ? null : (
-        <span className={cn('ml-1.5 text-xs', active ? 'text-primary-foreground/80' : 'text-muted')}>
+        <span className={cn('ml-1.5 text-xs', active ? 'text-primary-foreground' : 'text-muted')}>
           {count}
         </span>
       )}

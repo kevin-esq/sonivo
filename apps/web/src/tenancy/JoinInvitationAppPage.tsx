@@ -9,6 +9,8 @@ import { SessionScreen } from '../shell/GroupsChrome'
 import { useT } from '../i18n'
 import { JoinInvitationContent, safeJoinNextPath } from './JoinPage'
 import { Button } from '../ui/button'
+import { NextBrandLockup } from '../brand/NextBrandLockup'
+import { AppLink } from '../routing/AppLink'
 
 export function JoinInvitationAppPage() {
   const { token } = useParams<{ token: string }>()
@@ -38,10 +40,16 @@ export function JoinInvitationAppPage() {
   if (session.user.mustChangePassword) return <MustChangePassword onDone={onRetry} />
 
   return (
-    <main className="mx-auto w-full max-w-lg px-4 py-8 text-ink sm:px-6">
-      <section className="rounded-2xl bg-surface p-6 shadow-sm">
-        <JoinInvitationContent token={token} navigate={(to) => router.push(to)} navigationMode="next" />
-      </section>
-    </main>
+    <div className="min-h-screen bg-canvas px-4 py-8 text-ink sm:px-6">
+      <div className="mx-auto w-full max-w-lg space-y-6">
+        <NextBrandLockup to={routes.home} />
+        <main id="main" className="rounded-2xl bg-surface p-6 shadow-sm">
+          <JoinInvitationContent token={token} navigate={(to) => router.push(to)} navigationMode="next" />
+        </main>
+        <AppLink mode="next" to={routes.home} className="inline-flex min-h-11 items-center text-sm font-medium text-primary-ink no-underline hover:underline">
+          {t('placeholder.back')}
+        </AppLink>
+      </div>
+    </div>
   )
 }

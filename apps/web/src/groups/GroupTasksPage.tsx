@@ -415,7 +415,9 @@ export function GroupTasksPage() {
 
       <GroupErrorState message={error} />
 
-      {surface.loading && tasks.length === 0 ? (
+      {surface.error ? (
+        <GroupErrorState message={problemDetail(surface.error, t)} onRetry={surface.reload} />
+      ) : surface.loading && tasks.length === 0 ? (
         <GroupListSkeleton rows={3} label={t('tasks.loading')} />
       ) : visible.length === 0 && view === 'list' ? (
         <GroupEmptyState

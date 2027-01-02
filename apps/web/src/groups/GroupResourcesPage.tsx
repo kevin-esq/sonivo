@@ -212,7 +212,9 @@ export function GroupResourcesPage() {
         </div>
       </GroupPageHeader>
 
-      {surface.loading && items.length === 0 ? (
+      {surface.error ? (
+        <GroupErrorState message={problemDetail(surface.error, t)} onRetry={surface.reload} />
+      ) : surface.loading && items.length === 0 ? (
         <GroupListSkeleton rows={4} label={t('resources.loading')} />
       ) : filtered.length === 0 ? (
         <GroupEmptyState
@@ -266,7 +268,7 @@ function CategoryTab({
       )}
     >
       {t(labelKey)}
-      <span className={cn('ml-1.5 text-xs', active ? 'text-primary-foreground/80' : 'text-muted')}>
+      <span className={cn('ml-1.5 text-xs', active ? 'text-primary-foreground' : 'text-muted')}>
         {count}
       </span>
     </button>

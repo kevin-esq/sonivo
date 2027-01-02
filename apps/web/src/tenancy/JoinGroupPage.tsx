@@ -63,7 +63,6 @@ export function JoinGroupPage({ navigate }: { navigate: (to: string) => void }) 
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            placeholder={t("groups.joinDialogHint")}
             onChange={(event) => {
               setValue(event.target.value);
               if (error) setError(null);
