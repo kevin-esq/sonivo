@@ -1,5 +1,10 @@
 # NOW — current work and Git checkpoint
 
+## Current checkpoint — seek inside the running stream (2027-01-02)
+
+**Branch:** `perf/desktop-seek-in-place`. **Authorization:** owner approved commits, pushes, PRs and merges into `develop`; Tauri 2 accepted.
+**Validation:** engine tests 8/8, clippy clean, window driven on Windows with 12 and 48 tracks. Listening quality not checked.
+
 ## Current checkpoint — performance and native feel (2027-01-02)
 
 **Branch:** `perf/native-feel-review`. **Authorization:** owner approved commits, pushes, PRs and merges into `develop`.

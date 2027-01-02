@@ -3,7 +3,7 @@
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicUsize, Ordering::Relaxed};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
@@ -302,6 +302,41 @@ pub struct Stats {
     pub finished: AtomicBool,
 }
 
+/// Tracks prepared for another position, waiting for the audio thread to take them.
+#[derive(Default)]
+struct Jump {
+    tracks: Vec<Consumer<f32>>,
+    frames: u64,
+    finished: bool,
+    pending: bool,
+}
+
+impl Jump {
+    /// A later seek replaces one that was never taken.
+    fn offer(&mut self, tracks: Vec<Consumer<f32>>, frames: u64, finished: bool) {
+        *self = Self {
+            tracks,
+            frames,
+            finished,
+            pending: true,
+        };
+    }
+}
+
+/// Runs on the audio thread: never waits, allocates or frees. The replaced tracks stay in the
+/// slot, so the control thread drops them on the next seek.
+fn take_jump(slot: &Mutex<Jump>, tracks: &mut Vec<Consumer<f32>>, stats: &Stats) {
+    let Ok(mut jump) = slot.try_lock() else {
+        return;
+    };
+    if jump.pending {
+        jump.pending = false;
+        std::mem::swap(tracks, &mut jump.tracks);
+        stats.frames.store(jump.frames, Relaxed);
+        stats.finished.store(jump.finished, Relaxed);
+    }
+}
+
 /// A folder of stems on the default output device. Dropping it stops playback.
 pub struct Player {
     stream: cpal::Stream,
@@ -309,8 +344,7 @@ pub struct Player {
     buffer: BufferSize,
     gains: Arc<Vec<AtomicU32>>,
     outputs: Arc<Vec<AtomicUsize>>,
-    /// Where the current stream began, in seconds.
-    from: f64,
+    jump: Arc<Mutex<Jump>>,
     playing: bool,
     pub stats: Arc<Stats>,
     pub names: Vec<String>,
@@ -323,6 +357,7 @@ pub struct Player {
 
 struct Output {
     stream: cpal::Stream,
+    jump: Arc<Mutex<Jump>>,
     stats: Arc<Stats>,
     device_name: String,
     channels: usize,
@@ -351,44 +386,27 @@ fn pair_fits(output: usize, channels: usize) -> Result<()> {
     Err(format!("output {output} needs more than the device's {channels} channels").into())
 }
 
-/// Opens every file at `from` seconds and builds a stopped stream over them.
-fn load(
+/// Opens every file at `from` seconds, fills one second of each and keeps decoding on a thread
+/// that ends when the files are read or the returned tracks are dropped.
+fn prepare(
     paths: &[PathBuf],
-    buffer: BufferSize,
+    rate: u32,
     from: f64,
-    gains: &Arc<Vec<AtomicU32>>,
-    outputs: &Arc<Vec<AtomicUsize>>,
-) -> Result<Output> {
-    let device = cpal::default_host()
-        .default_output_device()
-        .ok_or("no output device")?;
-    let supported = device.default_output_config()?;
-    let channels = usize::from(supported.channels());
-    let rate = supported.sample_rate();
-
+    stats: &Arc<Stats>,
+) -> Result<(Vec<Consumer<f32>>, f64)> {
     let mut loaders = Vec::new();
     let mut consumers = Vec::new();
-    let mut routes = Vec::new();
     let mut seconds = 0.0f64;
-    for (path, output) in paths.iter().zip(outputs.iter()) {
-        // The default device may have changed to one with fewer channels.
-        if pair_fits(output.load(Relaxed), channels).is_err() {
-            pair_fits(0, channels)?;
-            output.store(0, Relaxed);
-        }
-        let output = output.load(Relaxed);
+    for path in paths {
         let mut source = Source::open(path, rate, from)?;
         seconds = seconds.max(source.seconds);
         let (mut producer, consumer) = rtrb::RingBuffer::new(rate as usize * 2); // One second.
         let open = source.fill(&mut producer)?;
         loaders.push(open.then_some((source, producer)));
         consumers.push(consumer);
-        routes.push(Route { gain: 0.0, output });
     }
 
-    let stats = Arc::new(Stats::default());
     let loader_stats = stats.clone();
-    // Ends on its own when the files are read or the stream drops its consumers.
     std::thread::spawn(move || {
         while loaders.iter().any(Option::is_some) {
             for slot in loaders.iter_mut() {
@@ -407,6 +425,39 @@ fn load(
             std::thread::sleep(Duration::from_millis(5));
         }
     });
+    Ok((consumers, seconds))
+}
+
+/// Opens every file at `from` seconds and builds a stopped stream over them.
+fn load(
+    paths: &[PathBuf],
+    buffer: BufferSize,
+    from: f64,
+    gains: &Arc<Vec<AtomicU32>>,
+    outputs: &Arc<Vec<AtomicUsize>>,
+) -> Result<Output> {
+    let device = cpal::default_host()
+        .default_output_device()
+        .ok_or("no output device")?;
+    let supported = device.default_output_config()?;
+    let channels = usize::from(supported.channels());
+    let rate = supported.sample_rate();
+
+    let mut routes = Vec::new();
+    for output in outputs.iter() {
+        // The default device may have changed to one with fewer channels.
+        if pair_fits(output.load(Relaxed), channels).is_err() {
+            pair_fits(0, channels)?;
+            output.store(0, Relaxed);
+        }
+        let output = output.load(Relaxed);
+        routes.push(Route { gain: 0.0, output });
+    }
+
+    let stats = Arc::new(Stats::default());
+    stats.frames.store((from * f64::from(rate)) as u64, Relaxed);
+    let (consumers, seconds) = prepare(paths, rate, from, &stats)?;
+    let jump = Arc::new(Mutex::new(Jump::default()));
 
     let config = StreamConfig {
         channels: supported.channels(),
@@ -414,20 +465,40 @@ fn load(
         buffer_size: buffer,
     };
     let (gains, outputs, shared) = (gains.clone(), outputs.clone(), stats.clone());
+    let slot = jump.clone();
     let stream = match supported.sample_format() {
-        SampleFormat::F32 => {
-            start::<f32>(&device, config, consumers, routes, gains, outputs, shared)?
-        }
-        SampleFormat::I32 => {
-            start::<i32>(&device, config, consumers, routes, gains, outputs, shared)?
-        }
-        SampleFormat::I16 => {
-            start::<i16>(&device, config, consumers, routes, gains, outputs, shared)?
-        }
+        SampleFormat::F32 => start::<f32>(
+            &device,
+            config,
+            consumers,
+            routes,
+            (gains, outputs),
+            slot,
+            shared,
+        )?,
+        SampleFormat::I32 => start::<i32>(
+            &device,
+            config,
+            consumers,
+            routes,
+            (gains, outputs),
+            slot,
+            shared,
+        )?,
+        SampleFormat::I16 => start::<i16>(
+            &device,
+            config,
+            consumers,
+            routes,
+            (gains, outputs),
+            slot,
+            shared,
+        )?,
         other => return Err(format!("unsupported device format {other:?}").into()),
     };
     Ok(Output {
         stream,
+        jump,
         stats,
         device_name: device.description()?.name().to_string(),
         channels,
@@ -480,11 +551,11 @@ impl Player {
         let out = load(&paths, buffer, 0.0, &gains, &outputs)?;
         Ok(Self {
             stream: out.stream,
+            jump: out.jump,
             paths,
             buffer,
             gains,
             outputs,
-            from: 0.0,
             playing: false,
             stats: out.stats,
             names,
@@ -510,19 +581,34 @@ impl Player {
         Ok(())
     }
 
-    /// Moves to `seconds`, keeping gains, outputs and whether it was playing.
-    // shortcut: reopens every file and the stream; seek inside the running stream if the gap shows.
+    /// Moves to `seconds`, keeping gains, outputs and whether it was playing. The running
+    /// stream takes the new position at its next block.
+    // shortcut: reopens every file; seek the open decoders if a large folder makes it slow.
     pub fn seek(&mut self, seconds: f64) -> Result<()> {
         let from = if seconds.is_finite() {
             seconds.clamp(0.0, self.seconds)
         } else {
             0.0
         };
-        let out = load(&self.paths, self.buffer, from, &self.gains, &self.outputs)?;
         // Nothing left to play: the next `play` starts over.
-        if from >= self.seconds && self.seconds > 0.0 {
-            out.stats.finished.store(true, Relaxed);
+        let finished = from >= self.seconds && self.seconds > 0.0;
+        // A failed stream cannot be reused: start again on the default device.
+        if self.stats.stream_errors.load(Relaxed) > 0 {
+            return self.reopen(from, finished);
         }
+        let (tracks, _) = prepare(&self.paths, self.rate, from, &self.stats)?;
+        let frames = (from * f64::from(self.rate)) as u64;
+        self.jump
+            .lock()
+            .map_err(|e| e.to_string())?
+            .offer(tracks, frames, finished);
+        self.stats.finished.store(finished, Relaxed);
+        Ok(())
+    }
+
+    fn reopen(&mut self, from: f64, finished: bool) -> Result<()> {
+        let out = load(&self.paths, self.buffer, from, &self.gains, &self.outputs)?;
+        out.stats.finished.store(finished, Relaxed);
         if self.playing {
             out.stream.play()?;
         }
@@ -530,14 +616,22 @@ impl Player {
         self.channels = out.channels;
         self.rate = out.rate;
         self.stream = out.stream;
+        self.jump = out.jump;
         self.stats = out.stats;
-        self.from = from;
         Ok(())
     }
 
     /// Seconds into the song.
     pub fn position(&self) -> f64 {
-        self.from + self.stats.frames.load(Relaxed) as f64 / f64::from(self.rate)
+        // While paused, a seek has not reached the audio thread yet.
+        let waiting = self
+            .jump
+            .lock()
+            .ok()
+            .filter(|j| j.pending)
+            .map(|j| j.frames);
+        let frames = waiting.unwrap_or_else(|| self.stats.frames.load(Relaxed));
+        frames as f64 / f64::from(self.rate)
     }
 
     pub fn set_gain(&self, track: usize, gain: f32) {
@@ -560,8 +654,9 @@ fn start<T>(
     config: StreamConfig,
     mut tracks: Vec<rtrb::Consumer<f32>>,
     mut routes: Vec<Route>,
-    gains: Arc<Vec<AtomicU32>>,
-    outputs: Arc<Vec<AtomicUsize>>,
+    // Gain and output pair of each track, as the controls set them.
+    (gains, outputs): (Arc<Vec<AtomicU32>>, Arc<Vec<AtomicUsize>>),
+    jump: Arc<Mutex<Jump>>,
     stats: Arc<Stats>,
 ) -> Result<cpal::Stream>
 where
@@ -575,6 +670,7 @@ where
         config,
         move |data: &mut [T], info: &cpal::OutputCallbackInfo| {
             let begun = Instant::now();
+            take_jump(&jump, &mut tracks, &stats);
             for ((route, gain), output) in routes.iter_mut().zip(gains.iter()).zip(outputs.iter()) {
                 route.gain = f32::from_bits(gain.load(Relaxed));
                 // Never index past this stream's channels, whatever was asked for.
@@ -638,6 +734,34 @@ mod tests {
             producer.push(*value).unwrap();
         }
         (producer, consumer)
+    }
+
+    #[test]
+    fn a_seek_replaces_the_tracks_at_the_next_block_and_keeps_only_the_latest() {
+        let stats = Stats::default();
+        stats.frames.store(999, Relaxed);
+        stats.finished.store(true, Relaxed);
+        let slot = Mutex::new(Jump::default());
+        let (_old, old) = ring(&[0.1]);
+        let mut tracks = vec![old];
+        take_jump(&slot, &mut tracks, &stats);
+        assert_eq!(stats.frames.load(Relaxed), 999);
+
+        let (_first, first) = ring(&[0.2]);
+        let (_second, second) = ring(&[0.3]);
+        slot.lock().unwrap().offer(vec![first], 100, false);
+        slot.lock().unwrap().offer(vec![second], 200, false);
+        take_jump(&slot, &mut tracks, &stats);
+        assert_eq!(stats.frames.load(Relaxed), 200);
+        assert!(!stats.finished.load(Relaxed));
+
+        let routes = [Route {
+            gain: 1.0,
+            output: 0,
+        }];
+        let mut out = [0.0; 2];
+        mix(&mut tracks, &routes, &mut out, 2);
+        assert_eq!(out, [0.3, 0.3]);
     }
 
     #[test]
