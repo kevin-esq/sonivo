@@ -1,6 +1,6 @@
 # T-807 — Group v1 endpoint routes and colocate versioned DTOs
 
-**Metadata:** phase 8; status **In review**; priority P1; size M; risk medium; depends on T-806; blocks none; suggested owner Kevin.
+**Metadata:** phase 8; status **Merged (#398)**; priority P1; size M; risk medium; depends on T-806; blocks none; suggested owner Kevin.
 
 ## Context and why
 

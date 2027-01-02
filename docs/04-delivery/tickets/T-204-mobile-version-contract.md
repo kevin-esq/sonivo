@@ -1,6 +1,6 @@
 # T-204 — Document native minimum-version and auth contract
 
-**Metadata:** phase 2; status **Backlog**; priority P2; size S; risk medium; depends on T-202; blocks T-203; suggested owner Kevin.
+**Metadata:** phase 2; status **Merged (#411)**; priority P2; size S; risk medium; depends on T-202; blocks T-203; suggested owner Kevin.
 
 ## Context and why
 
@@ -58,3 +58,7 @@ Acceptance passes; applicable checks green; docs English; BOARD.md and .scratch/
 
 > Work only on T-204 in Sonivo. Read AGENTS.md, docs/00-context/CONTEXT.md, accepted decisions in docs/03-architecture/DECISIONS.md, and this ticket. Verify paths/status before editing. Implement only this scope. Preserve routes, Group authorization, host-only cookies, antiforgery, RLS, and SignalR unless an accepted decision changes them. Write engineering docs, comments, logs, tests, branch names, and commits in English; never translate locale files, fixtures, or user content. Add/update behavior tests. Run listed checks and report exact results. Update docs/04-delivery/BOARD.md and .scratch/NOW.md when ticket state changes. Do not install packages or change providers without explicit owner approval. Do not commit, push, open PR, or merge unless current authorization explicitly permits it.
 
+## Delivery record (2027-01-02)
+
+- **FACT:** Merged into `develop` through PR [#411](https://github.com/kevin-esq/sonivo/pull/411) (`25224bd9`); its CI checks passed.
+- **FACT:** `docs/03-architecture/API.md` documents the minimum-version contract; the header and `mobile_update_required` code match `MobileVersionGateMiddleware`.
