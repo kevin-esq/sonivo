@@ -92,7 +92,11 @@ async fn seek(seconds: f64, current: State<'_, Current>) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn set_output(track: usize, output: usize, current: State<Current>) -> Result<(), String> {
+async fn set_output(
+    track: usize,
+    output: usize,
+    current: State<'_, Current>,
+) -> Result<(), String> {
     current.with(|player| player.set_output(track, output))
 }
 
@@ -116,13 +120,14 @@ async fn play(current: State<'_, Current>) -> Result<(), String> {
     current.with(Player::play)
 }
 
+// Async, like every command that takes the player lock: a seek must not freeze the window.
 #[tauri::command]
-fn pause(current: State<Current>) -> Result<(), String> {
+async fn pause(current: State<'_, Current>) -> Result<(), String> {
     current.with(Player::pause)
 }
 
 #[tauri::command]
-fn set_gain(track: usize, gain: f32, current: State<Current>) -> Result<(), String> {
+async fn set_gain(track: usize, gain: f32, current: State<'_, Current>) -> Result<(), String> {
     current.with(|player| {
         player.set_gain(track, gain);
         Ok(())

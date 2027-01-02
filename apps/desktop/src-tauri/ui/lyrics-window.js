@@ -8,6 +8,7 @@ listen('lyrics', ({ payload }) => {
 
 // Drag to the second monitor, then double-click or F11 to fill it; Escape leaves.
 const fill = async (on) => screen.setFullscreen(on ?? !(await screen.isFullscreen()));
+addEventListener('contextmenu', (event) => event.preventDefault());
 addEventListener('dblclick', () => fill());
 addEventListener('keydown', (event) => {
   if (event.key === 'F11') fill();

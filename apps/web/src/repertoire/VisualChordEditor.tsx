@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react'
 import { Pencil, SkipBack, SkipForward, Undo2 } from 'lucide-react'
 import { Button } from '../ui/button'
@@ -11,7 +11,6 @@ import { useAudioPlayer } from './AudioPlayerContext'
 import { chordSuggestionsForKey, looksLikeChordPro, transposeChordPro } from './chordPro'
 import { chordDegreeInKey, chordNotes } from './chordSymbols'
 import { ChordDiagramCard } from './ChordDiagramCard'
-import { ChordProSourceEditor } from './ChordProSourceEditor'
 import { ChordProView } from './ChordProView'
 import { HarmonyComposer } from './HarmonyComposer'
 import { composeChordPro, rewriteVerse, varyProgression } from './composeChordPro'
@@ -37,6 +36,11 @@ import {
   type ChordTimingTimeline,
 } from './chordTiming'
 import type { PracticeAudioSource } from './pickPracticeAudio'
+
+// CodeMirror is only needed in chord mode: load it then.
+const ChordProSourceEditor = lazy(() =>
+  import('./ChordProSourceEditor').then((m) => ({ default: m.ChordProSourceEditor })),
+)
 
 export type ArrangementEditorMode = 'lyrics' | 'chords'
 
@@ -694,13 +698,15 @@ export function VisualChordEditor({
           {mode === 'chords' ? <div className="space-y-4">
             <div className="space-y-2 rounded-xl border border-border-subtle bg-surface-hover p-4">
               <p className="text-sm font-semibold text-ink">{t('arrangement.chordProSourceHeading')}</p>
-              <ChordProSourceEditor
-                value={chords}
-                onChange={onChordsChange}
-                defaultKey={defaultKey}
-                testId="arrangement-chords"
-                ariaLabel={t('arrangement.chordProSourceHeading')}
-              />
+              <Suspense fallback={<div className="min-h-64" aria-busy="true" />}>
+                <ChordProSourceEditor
+                  value={chords}
+                  onChange={onChordsChange}
+                  defaultKey={defaultKey}
+                  testId="arrangement-chords"
+                  ariaLabel={t('arrangement.chordProSourceHeading')}
+                />
+              </Suspense>
             </div>
             <details className="rounded-xl border border-border-subtle bg-surface p-4" data-testid="chordpro-compose">
               <summary className="min-h-11 cursor-pointer py-2 font-semibold text-ink">{t('arrangement.composeTitle')}</summary>
