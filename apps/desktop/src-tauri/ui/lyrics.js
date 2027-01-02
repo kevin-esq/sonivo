@@ -5,16 +5,19 @@ function parseLrc(source) {
   const lines = [];
   for (const row of source.split(/\r?\n/)) {
     const [, stamps, text] = /^\uFEFF?\s*((?:\[\d+:\d+(?:\.\d+)?\]\s*)+)(.*)$/.exec(row) ?? [];
-    for (const [, minutes, seconds] of stamps?.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g) ?? []) {
+    const times = [...(stamps?.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g) ?? [])].map(
+      ([, minutes, seconds]) => minutes * 60 + Number(seconds),
+    );
+    for (const start of times) {
+      // Word stamps are written for the first time stamp; repeats move by the same distance.
       const words = [...text.matchAll(/<(\d+):(\d+(?:\.\d+)?)>([^<]*)/g)].map(([, m, s, word]) => ({
-        time: Math.max(0, m * 60 + Number(s) - offset),
+        time: Math.max(0, m * 60 + Number(s) + start - times[0] - offset),
         text: word,
       }));
-      lines.push({
-        time: Math.max(0, minutes * 60 + Number(seconds) - offset),
-        text: text.replace(/<\d+:\d+(?:\.\d+)?>/g, '').trim(),
-        words,
-      });
+      const time = Math.max(0, start - offset);
+      const prefix = text.split('<')[0];
+      if (words.length && prefix) words.unshift({ time, text: prefix });
+      lines.push({ time, text: text.replace(/<\d+:\d+(?:\.\d+)?>/g, '').trim(), words });
     }
   }
   return lines.sort((a, b) => a.time - b.time);

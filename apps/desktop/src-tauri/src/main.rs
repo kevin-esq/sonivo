@@ -24,12 +24,15 @@ impl Current {
 }
 
 #[derive(Clone, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 struct Status {
     position: f64,
     starved: u64,
     xruns: u64,
     broken: u64,
     finished: bool,
+    channels: usize,
+    device_error: bool,
 }
 
 #[derive(serde::Serialize)]
@@ -107,8 +110,9 @@ async fn show_lyrics(app: AppHandle) -> Result<(), String> {
         .map_err(|e| e.to_string())
 }
 
+// Async: replaying a finished song reopens every file.
 #[tauri::command]
-fn play(current: State<Current>) -> Result<(), String> {
+async fn play(current: State<'_, Current>) -> Result<(), String> {
     current.with(Player::play)
 }
 
@@ -125,8 +129,9 @@ fn set_gain(track: usize, gain: f32, current: State<Current>) -> Result<(), Stri
     })
 }
 
+// Async: waiting for a seek to release the player must not freeze the window.
 #[tauri::command]
-fn status(current: State<Current>) -> Result<Status, String> {
+async fn status(current: State<'_, Current>) -> Result<Status, String> {
     current.with(|player| {
         let stats = &player.stats;
         Ok(Status {
@@ -135,6 +140,8 @@ fn status(current: State<Current>) -> Result<Status, String> {
             xruns: stats.xruns.load(Relaxed),
             broken: stats.load_errors.load(Relaxed),
             finished: stats.finished.load(Relaxed),
+            channels: player.channels,
+            device_error: stats.stream_errors.load(Relaxed) > 0,
         })
     })
 }
