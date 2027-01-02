@@ -4,7 +4,7 @@ Code-based review of `apps/desktop` and `apps/web`, done in two rounds between C
 
 ## Decision for the owner: keep Tauri 2
 
-**Recommendation: keep Tauri 2.** Status: PROPOSED.
+**Recommendation: keep Tauri 2.** Status: ACCEPTED by the owner on 2027-01-02.
 
 The slow or fragile paths found are in the audio engine and in how commands use it. Another shell would keep them.
 
@@ -39,8 +39,8 @@ Time to first paint and to first audio were not measured. macOS and Linux were n
 
 ## Next, in order
 
-1. Seek inside the running stream, keeping only the latest target. Today every seek reopens all files and the stream.
-2. Choose the output device and resume after it is unplugged. A seek currently reselects the system default.
+1. ~~Seek inside the running stream, keeping only the latest target.~~ Done. A seek still reopens the files, and it no longer switches to a new default device unless the stream has failed.
+2. Choose the output device and resume after it is unplugged. Today the app uses the system default, and moves to a new one only after the stream fails.
 3. Measure slow storage with many tracks before changing how tracks are refilled: one late track silences the whole mix.
 4. Lyric highlighting follows a 100 ms poll; interpolate if the steps are visible.
 5. Web: load Group Home cards independently instead of waiting for all requests; load only the chosen language; stop the workspace re-rendering on every playback tick; reduce layout work in stage autoscroll; self-host the default font. None of these has a measured baseline yet.

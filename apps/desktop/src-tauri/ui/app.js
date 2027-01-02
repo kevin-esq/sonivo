@@ -132,7 +132,21 @@ async function open(path) {
   }
 }
 
-const seek = (seconds) => invoke('seek', { seconds }).catch(fail);
+// One seek at a time: while it runs only the latest target is kept.
+let target = null;
+let seeking = null;
+function seek(seconds) {
+  target = seconds;
+  seeking ??= (async () => {
+    while (target !== null) {
+      const next = target;
+      target = null;
+      await invoke('seek', { seconds: next }).catch(fail);
+    }
+    seeking = null;
+  })();
+  return seeking;
+}
 
 $('language').value = locale;
 $('language').onchange = () => {
