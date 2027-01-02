@@ -2,7 +2,7 @@
 
 ## Current checkpoint — front polish and desktop audio spike (2027-01-01)
 
-**Branch:** `feature/front-polish-karaoke` from `origin/develop` at `25224bd9`. **Implementation:** IN PROGRESS (desktop phase 2 started). **Human approval:** APPROVED for the local commit. **Git checkpoint:** COMMITTED. **Remote:** NOT PUSHED. **CI:** NOT RUN.
+**Branch:** `feature/front-polish-karaoke` from `origin/develop` at `25224bd9`. **Implementation:** IN PROGRESS (desktop phase 2 started). **Human approval:** APPROVED for the local commit. **Git checkpoint:** COMMITTED. **Remote:** PUSHED; PR into `develop`. **CI:** see the PR.
 **Scope:** web layout and copy fixes; `apps/desktop` engine and Tauri window (ADR-0121).
 **Validation:** full Playwright run 116 passed, 8 failed, 5 skipped; the 8 passed on targeted reruns. Web build, app unit tests and engine tests passed. .NET tests were not run (no .NET changes).
 

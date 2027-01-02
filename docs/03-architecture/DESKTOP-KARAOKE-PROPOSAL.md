@@ -125,8 +125,7 @@ cargo run --release --manifest-path apps/desktop/src-tauri/Cargo.toml
 
 ## Open owner decisions
 
-A session relayed that the app is for the owner's group and also to be sold, and that there is no audio
-interface yet. The owner has not confirmed either in writing.
+Both are still open.
 
 1. **Audio interface.** Recommendation: 4 line outputs or more (2 for the room, 2 for click and guide), its
    own ASIO driver on Windows and macOS support. Nothing is needed to keep developing: phase 1 runs on the
